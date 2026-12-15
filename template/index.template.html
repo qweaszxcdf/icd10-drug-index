@@ -377,6 +377,17 @@
     }
     .card-feedback:hover { background: var(--chip); }
 
+    .who-previous { color: var(--muted); }
+    .who-arrow { margin-inline: .25em; }
+    .who-date { color: var(--muted); font-size: .75em; font-weight: 400; white-space: nowrap; }
+    .who-deleted { --who-removed: #b42318; color: var(--who-removed); }
+    .who-deleted :is(.en, .child-en, .code-value, .who-date, .who-archive-codes) { color: inherit; }
+    .who-deleted .child-main { cursor: default; }
+    .who-archive-codes { white-space: normal; flex: 0 1 auto; flex-wrap: wrap; gap: .5em; }
+    @media (prefers-color-scheme: dark) {
+      .who-deleted { --who-removed: #fda29b; }
+    }
+
     @media (max-width: 720px) {
       .wrap {
         padding-top: 28px;
@@ -452,6 +463,7 @@
       "use strict";
 
       const MAX_RESULTS = 200;
+      const ACTIVE_COUNT = DATA.filter((row) => !isDeleted(row)).length;
 
       const queryInput = document.getElementById("q");
       const searchButton = document.getElementById("search");
@@ -524,6 +536,7 @@
       }
 
       function referenceRowSpan(row, parts, startIndex) {
+        if (isDeleted(row)) return 0;
         const values = [row.name_en, row.name_zh]
           .map((value) => normalizeReferencePhrase(value))
           .filter(Boolean);
@@ -830,6 +843,7 @@
             row.undetermined_intent,
             row.treatment_adverse_effect,
             row.codes,
+            ...Object.values(row.who?.previous || {}),
           ].join(" "),
         );
       }
@@ -869,7 +883,7 @@
       }
 
       function recordMatches(row, terms) {
-        return terms.every((term) => row._search.includes(term));
+        return !isDeleted(row) && terms.every((term) => row._search.includes(term));
       }
 
       function findMatches(terms) {
@@ -907,12 +921,53 @@
         return `<a class="${classes}" href="${codeUrl(value)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${escapeHtml(value)}">${highlight(value, terms)}</a>`;
       }
 
-      function renderCodeCell(label, value, terms) {
+      const CODE_FIELDS = [
+        ["poisoning_chapter19", "中毒"],
+        ["accidental", "意外"],
+        ["intentional_self_harm", "自害"],
+        ["undetermined_intent", "意图不明"],
+        ["treatment_adverse_effect", "不良反应"],
+      ];
+
+      function isDeleted(row) {
+        return row?.who?.action === "delete";
+      }
+
+      function hasColumnDates(row) {
+        return Object.values(row.who?.fieldDates || {}).some((date) => date !== row.who.date);
+      }
+
+      function renderDate(date, prefix = "") {
+        if (!/^\d{4}-\d{2}$/.test(date || "")) return "";
+        return `${prefix}<time class="who-date" datetime="${date}">${date}</time>`;
+      }
+
+      function renderRowDate(row) {
+        if (!row.who || hasColumnDates(row)) return "";
+        return renderDate(row.who.date, isDeleted(row) ? "已删除 · " : "");
+      }
+
+      function renderField(row, field, renderActive) {
+        const value = row[field];
+        if (isDeleted(row)) return escapeHtml(value || "—");
+        const active = renderActive(value);
+        const previous = row.who?.previous;
+        if (!previous || !Object.hasOwn(previous, field) || previous[field] === value) return active;
+        const date = hasColumnDates(row) && renderDate(row.who.fieldDates?.[field] || row.who.date, " · ");
+        return `<span class="who-previous">${escapeHtml(previous[field] || "—")}</span><span class="who-arrow" aria-label="改为">→</span>${active || "—"}${date || ""}`;
+      }
+
+      function renderName(row, field, terms, language, linkTag = "button") {
+        const fallback = field === "name_zh" ? "（无中文名）" : "";
+        return renderField(row, field, (value) => renderSeeLinks(value || fallback, terms, language, linkTag));
+      }
+
+      function renderCodeCell(label, row, field, terms) {
         return `
           <div class="code-cell">
             <span class="code-label">${label}</span>
             <span class="code-value">
-              ${renderCodeLink(value, terms)}
+              ${renderField(row, field, (value) => renderCodeLink(value, terms))}
             </span>
           </div>
         `;
@@ -970,8 +1025,20 @@
 
                   if (!child) return "";
 
-                  const mainCode =
-                    child.poisoning_chapter19 || child.codes || "";
+                  const mainCode = child.poisoning_chapter19 || child.codes || "";
+                  if (isDeleted(child)) {
+                    const codes = CODE_FIELDS.filter(([field]) => child[field])
+                      .map(([field, label]) => `<span>${label} ${escapeHtml(child[field])}</span>`).join("");
+                    return `<div class="child who-deleted">
+                      <div class="child-main">
+                        <span class="child-zh">${escapeHtml(child.name_zh)}</span>
+                        <span class="child-en">${escapeHtml(child.name_en)}</span>
+                        ${renderRowDate(child)}
+                      </div>
+                      <span class="child-code who-archive-codes">${codes}</span>
+                    </div>`;
+                  }
+                  const poisoningDiff = Object.hasOwn(child.who?.previous || {}, "poisoning_chapter19");
 
                   return `
                     <div class="child">
@@ -982,15 +1049,18 @@
                       >
                         <span class="child-name">
                           <span class="child-zh">
-                            ${renderSeeLinks(child.name_zh || "（无中文名）", [], "zh", "span")}
+                            ${renderName(child, "name_zh", [], "zh", "span")}
                           </span>
                           <span class="child-en">
-                            ${renderSeeLinks(child.name_en || "", [], "en", "span")}
+                            ${renderName(child, "name_en", [], "en", "span")}
+                            ${renderRowDate(child)}
                           </span>
                         </span>
                       </button>
 
-                      ${mainCode
+                      ${poisoningDiff
+                        ? `<span class="child-code">${renderField(child, "poisoning_chapter19", (value) => renderCodeLink(value))}</span>`
+                        : mainCode
                         ? renderCodeLink(mainCode, [], "child-code")
                         : (extractReferenceRanges(child.name_zh, "zh").length ||
                             extractReferenceRanges(child.name_en, "en").length)
@@ -1009,45 +1079,26 @@
         const row = DATA[position];
 
         return `
-          <article class="card">
-            ${renderBreadcrumb(position)}
+          <article class="card${isDeleted(row) ? " who-deleted" : ""}">
+            ${isDeleted(row) ? "" : renderBreadcrumb(position)}
 
             <div class="title-row">
               <div class="zh">
-                ${renderSeeLinks(row.name_zh || "（无中文名）", terms, "zh")}
+                ${renderName(row, "name_zh", terms, "zh")}
+                ${renderRowDate(row)}
               </div>
               <div class="page">
                 ${row.page ? `第 ${escapeHtml(row.page)} 页` : ""}
               </div>
-              <button class="card-feedback" type="button" data-feedback-position="${position}">Report</button>
+              ${isDeleted(row) ? "" : `<button class="card-feedback" type="button" data-feedback-position="${position}">Report</button>`}
             </div>
 
             <div class="en">
-              ${renderSeeLinks(row.name_en || "", terms, "en")}
+              ${renderName(row, "name_en", terms, "en")}
             </div>
 
             <div class="codes">
-              ${renderCodeCell(
-                "中毒",
-                row.poisoning_chapter19,
-                terms,
-              )}
-              ${renderCodeCell("意外", row.accidental, terms)}
-              ${renderCodeCell(
-                "自害",
-                row.intentional_self_harm,
-                terms,
-              )}
-              ${renderCodeCell(
-                "意图不明",
-                row.undetermined_intent,
-                terms,
-              )}
-              ${renderCodeCell(
-                "不良反应",
-                row.treatment_adverse_effect,
-                terms,
-              )}
+              ${CODE_FIELDS.map(([field, label]) => renderCodeCell(label, row, field, terms)).join("")}
             </div>
 
             ${renderChildren(row)}
@@ -1071,7 +1122,8 @@
         if (
           !Number.isInteger(position) ||
           position < 0 ||
-          position >= DATA.length
+          position >= DATA.length ||
+          isDeleted(DATA[position])
         ) {
           return;
         }
@@ -1096,7 +1148,7 @@
 
       function openFeedback(position) {
         const row = DATA[position];
-        if (!row) return;
+        if (!row || isDeleted(row)) return;
         clearFeedbackCloseTimer();
         feedbackPosition = position;
         feedbackRecordName.textContent = [
@@ -1113,6 +1165,19 @@
         feedbackDialog.showModal();
       }
 
+      function withDeletedRootContext(positions) {
+        const visible = new Set(positions);
+        for (const position of positions) {
+          if (DATA[position]?.parent !== null) continue;
+          for (const step of [-1, 1]) {
+            for (let adjacent = position + step; DATA[adjacent]?.parent === null && isDeleted(DATA[adjacent]); adjacent += step) {
+              visible.add(adjacent);
+            }
+          }
+        }
+        return [...visible].sort((a, b) => a - b);
+      }
+
       function render() {
         const rawQuery = queryInput.value;
         const normalizedQuery = normalize(rawQuery);
@@ -1126,14 +1191,15 @@
             focusedPosition = null;
           } else {
             meta.textContent = "已精准定位到 1 条记录";
-            results.innerHTML = renderCard(focusedPosition, []);
+            results.innerHTML = withDeletedRootContext([focusedPosition])
+              .map((position) => renderCard(position, [])).join("");
             return;
           }
         }
 
         if (!terms.length) {
           meta.textContent =
-            `共 ${DATA.length} 条记录；输入关键词开始检索`;
+            `共 ${ACTIVE_COUNT} 条记录；输入关键词开始检索`;
           results.innerHTML = "";
           return;
         }
@@ -1151,7 +1217,7 @@
           return;
         }
 
-        results.innerHTML = visible
+        results.innerHTML = withDeletedRootContext(visible)
           .map((position) => renderCard(position, terms))
           .join("");
       }
@@ -1262,6 +1328,7 @@
 
       try {
         prepareData();
+        queryInput.value = new URLSearchParams(window.location.search).get("q") || "";
         render();
       } catch (error) {
         console.error(error);

@@ -1,9 +1,12 @@
+import { applyWho2019 } from "./who-2019.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { parse } from "csv-parse/sync";
 
 const root = process.cwd();
+const original = process.argv.includes("--original");
+const overlayPath = path.join(root, "data", "who-2019-overlay.json");
 
 const templatePath = path.join(
   root,
@@ -24,7 +27,7 @@ function toNumber(value, fallback = 0) {
 function normalizeRows(rows) {
   return rows.map((row, position) => ({
     index: position,
-    page: toNumber(row.page, 0),
+    page: row.page === null ? null : toNumber(row.page, 0),
     level: Math.max(0, toNumber(row.level, 0)),
     name_zh: row.name_zh || "",
     name_en: row.name_en || "",
@@ -37,6 +40,7 @@ function normalizeRows(rows) {
     codes: row.codes || "",
     parent: null,
     children: [],
+    ...(row.who ? { who: row.who } : {}),
   }));
 }
 
@@ -102,7 +106,8 @@ async function build() {
     trim: true,
   });
 
-  const records = buildHierarchy(normalizeRows(parsedRows));
+  const rows = original ? parsedRows : applyWho2019(parsedRows, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "drug");
+  const records = buildHierarchy(normalizeRows(rows));
   const serializedData = serializeForInlineScript(records);
   const output = template.replace(
     DATA_PLACEHOLDER,
