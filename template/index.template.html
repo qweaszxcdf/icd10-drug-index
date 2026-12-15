@@ -1118,19 +1118,51 @@
         );
       }
 
-      function focusRecord(position) {
-        if (
-          !Number.isInteger(position) ||
-          position < 0 ||
-          position >= DATA.length ||
-          isDeleted(DATA[position])
-        ) {
-          return;
+      function canFocus(position) {
+        return Number.isInteger(position) && position >= 0 &&
+          position < DATA.length && !isDeleted(DATA[position]);
+      }
+
+      function navigationParams() {
+        const { protocol, search, hash } = window.location;
+        // Standalone file: URLs may only change their fragment via pushState.
+        return new URLSearchParams(protocol === "file:" && hash.startsWith("#?") ? hash.slice(1) : search);
+      }
+
+      function navigate(query, position = null) {
+        const params = navigationParams();
+        const focus = position === null ? null : String(position);
+        if ((params.get("q") || "") !== query || params.get("focus") !== focus) {
+          if (query) params.set("q", query);
+          else params.delete("q");
+          if (focus !== null) params.set("focus", focus);
+          else params.delete("focus");
+
+          const url = new URL(window.location.href);
+          if (url.protocol === "file:") url.hash = "?" + params;
+          else url.search = params;
+          window.history.pushState(null, "", url);
         }
 
         focusedPosition = position;
-        queryInput.value = chooseFocusQuery(position);
+        queryInput.value = query;
         render();
+      }
+
+      function restoreNavigation() {
+        const params = navigationParams();
+        const query = params.get("q") || "";
+        const focus = params.get("focus");
+        const position = /^\d+$/.test(focus) ? Number(focus) : null;
+        // A stale or deleted row must not silently open a different drug.
+        focusedPosition = canFocus(position) && chooseFocusQuery(position) === query ? position : null;
+        queryInput.value = query;
+        render();
+      }
+
+      function focusRecord(position) {
+        if (!canFocus(position)) return;
+        navigate(chooseFocusQuery(position), position);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1223,8 +1255,7 @@
       }
 
       function submitSearch() {
-        focusedPosition = null;
-        render();
+        navigate(queryInput.value.trim());
       }
 
       searchButton.addEventListener("click", submitSearch);
@@ -1241,10 +1272,8 @@
       });
 
       clearButton.addEventListener("click", () => {
-        focusedPosition = null;
-        queryInput.value = "";
+        navigate("");
         queryInput.focus();
-        render();
       });
 
       results.addEventListener("click", (event) => {
@@ -1328,8 +1357,8 @@
 
       try {
         prepareData();
-        queryInput.value = new URLSearchParams(window.location.search).get("q") || "";
-        render();
+        restoreNavigation();
+        window.addEventListener("popstate", restoreNavigation);
       } catch (error) {
         console.error(error);
         meta.innerHTML =
