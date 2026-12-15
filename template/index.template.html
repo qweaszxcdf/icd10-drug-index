@@ -378,6 +378,7 @@
     .card-feedback:hover { background: var(--chip); }
 
     .who-previous { color: var(--muted); }
+    .historical-code-link { color: inherit; text-decoration: underline; }
     .who-arrow { margin-inline: .25em; }
     .who-date { color: var(--muted); font-size: .75em; font-weight: 400; white-space: nowrap; }
     .who-deleted { --who-removed: #b42318; color: var(--who-removed); }
@@ -921,6 +922,20 @@
         return `<a class="${classes}" href="${codeUrl(value)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${escapeHtml(value)}">${highlight(value, terms)}</a>`;
       }
 
+      function renderHistoricalCode(value, deleted = false) {
+        const source = String(value || "");
+        const label = deleted ? "已删除条目编码" : "原编码";
+        let output = "", cursor = 0;
+        for (const match of source.matchAll(/(?<![A-Z0-9.])[A-Z]\d{2}(?:\.(?:[A-Z0-9]+|-))?(?![A-Z0-9.])/gi)) {
+          const code = match[0];
+          const description = `${label} ${code}：在 ICD-10 类目表中查看`;
+          output += escapeHtml(source.slice(cursor, match.index));
+          output += `<a class="code-link historical-code-link" href="${codeUrl(code.toUpperCase())}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(description)}" aria-label="${escapeHtml(description)}">${escapeHtml(code)}</a>`;
+          cursor = match.index + code.length;
+        }
+        return output + escapeHtml(source.slice(cursor)) || "—";
+      }
+
       const CODE_FIELDS = [
         ["poisoning_chapter19", "中毒"],
         ["accidental", "意外"],
@@ -947,14 +962,14 @@
         return renderDate(row.who.date, isDeleted(row) ? "已删除 · " : "");
       }
 
-      function renderField(row, field, renderActive) {
+      function renderField(row, field, renderActive, renderHistorical = escapeHtml) {
         const value = row[field];
-        if (isDeleted(row)) return escapeHtml(value || "—");
+        if (isDeleted(row)) return renderHistorical(value || "—", true);
         const active = renderActive(value);
         const previous = row.who?.previous;
         if (!previous || !Object.hasOwn(previous, field) || previous[field] === value) return active;
         const date = hasColumnDates(row) && renderDate(row.who.fieldDates?.[field] || row.who.date, " · ");
-        return `<span class="who-previous">${escapeHtml(previous[field] || "—")}</span><span class="who-arrow" aria-label="改为">→</span>${active || "—"}${date || ""}`;
+        return `<span class="who-previous">${renderHistorical(previous[field] || "—")}</span><span class="who-arrow" aria-label="改为">→</span>${active || "—"}${date || ""}`;
       }
 
       function renderName(row, field, terms, language, linkTag = "button") {
@@ -967,7 +982,7 @@
           <div class="code-cell">
             <span class="code-label">${label}</span>
             <span class="code-value">
-              ${renderField(row, field, (value) => renderCodeLink(value, terms))}
+              ${renderField(row, field, (value) => renderCodeLink(value, terms), renderHistoricalCode)}
             </span>
           </div>
         `;
@@ -1028,7 +1043,7 @@
                   const mainCode = child.poisoning_chapter19 || child.codes || "";
                   if (isDeleted(child)) {
                     const codes = CODE_FIELDS.filter(([field]) => child[field])
-                      .map(([field, label]) => `<span>${label} ${escapeHtml(child[field])}</span>`).join("");
+                      .map(([field, label]) => `<span>${label} ${renderHistoricalCode(child[field], true)}</span>`).join("");
                     return `<div class="child who-deleted">
                       <div class="child-main">
                         <span class="child-zh">${escapeHtml(child.name_zh)}</span>
@@ -1059,7 +1074,7 @@
                       </button>
 
                       ${poisoningDiff
-                        ? `<span class="child-code">${renderField(child, "poisoning_chapter19", (value) => renderCodeLink(value))}</span>`
+                        ? `<span class="child-code">${renderField(child, "poisoning_chapter19", (value) => renderCodeLink(value), renderHistoricalCode)}</span>`
                         : mainCode
                         ? renderCodeLink(mainCode, [], "child-code")
                         : (extractReferenceRanges(child.name_zh, "zh").length ||

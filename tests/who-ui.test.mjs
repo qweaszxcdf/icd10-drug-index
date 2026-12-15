@@ -30,16 +30,18 @@ test("original entry contains the reviewed overlay without treating deleted rows
   const context = search("Cochineal");
   assert.match(context.summary, /找到 1 条/);
   assert.match(context.html, /Cochineal[\s\S]+who-deleted[\s\S]+Smoke NEC/);
-  assert.doesNotMatch(context.html, /href="[^"]*code=X47\.-/);
+  assert.match(context.html, /historical-code-link" href="[^"]*code=X47"/);
+  assert.match(context.html, /aria-label="已删除条目编码 X47\.-/);
 });
 
-test("an old matrix code is a search alias, not a clickable target, with actual field dates", () => {
+test("an old matrix code is a search alias and historical link, with actual field dates", () => {
   const result = search("Formalin X67.-");
   assert.match(result.summary, /找到 1 条/);
   assert.match(result.html, /datetime="2006-01"/);
   assert.match(result.html, /datetime="2019-01"/);
   assert.match(result.html, /href="[^"]*code=X67\.8/);
-  assert.doesNotMatch(result.html, /href="[^"]*code=X67\.-/);
+  assert.match(result.html, /historical-code-link" href="[^"]*code=X67"/);
+  assert.match(result.html, /aria-label="原编码 X67\.-/);
   assert.match(result.html, /child who-deleted[\s\S]+vapour/);
 });
 
