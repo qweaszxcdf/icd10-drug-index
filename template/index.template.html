@@ -486,6 +486,7 @@
 
       function normalize(value) {
         return String(value ?? "")
+          .normalize("NFKC")
           .toLowerCase()
           .replace(/[，、；;]+/g, ",")
           .replace(/\s+/g, " ")
@@ -511,24 +512,24 @@
       }
 
       function highlight(value, terms) {
-        let output = escapeHtml(value);
-
-        for (const term of terms) {
-          if (!term) continue;
-
-          output = output.replace(
-            new RegExp(`(${escapeRegex(term)})`, "ig"),
-            "<mark>$1</mark>",
-          );
+        const source = String(value ?? "");
+        const pattern = [...new Set(terms.filter(Boolean))]
+          .sort((a, b) => b.length - a.length).map(escapeRegex).join("|");
+        if (!pattern) return escapeHtml(source);
+        let output = "", cursor = 0;
+        for (const match of source.matchAll(new RegExp(pattern, "giu"))) {
+          output += escapeHtml(source.slice(cursor, match.index)) +
+            "<mark>" + escapeHtml(match[0]) + "</mark>";
+          cursor = match.index + match[0].length;
         }
-
-        return output;
+        return output + escapeHtml(source.slice(cursor));
       }
 
       const REFERENCE_TARGET_CACHE = new Map();
 
       function normalizeReferencePhrase(value) {
         return String(value ?? "")
+          .normalize("NFKC")
           .toLocaleLowerCase()
           .replace(/，/g, ",")
           .replace(/\s*,\s*/g, ",")
@@ -834,19 +835,31 @@
       }
 
       function buildSearchText(row) {
+        const previous = row.who?.action === "revise" ? row.who.previous : undefined;
         return normalize(
-          [
-            row.name_zh,
-            row.name_en,
-            row.poisoning_chapter19,
-            row.accidental,
-            row.intentional_self_harm,
-            row.undetermined_intent,
-            row.treatment_adverse_effect,
-            row.codes,
-            ...Object.values(row.who?.previous || {}),
-          ].join(" "),
+          [row.name_zh, row.name_en, previous?.name_zh, previous?.name_en].join(" "),
         );
+      }
+
+      function codeVersions(row) {
+        const fields = CODE_FIELDS.map(([field]) => field);
+        const active = fields.map((field) => normalize(row[field]));
+        const previous = row.who?.action === "revise" && row.who.previous;
+        if (!previous) return [active];
+        const revisionDates = new Map();
+        fields.forEach((field, index) => {
+          if (!Object.hasOwn(previous, field)) return;
+          const date = row.who.fieldDates?.[field] || row.who.date || "";
+          if (!revisionDates.has(date)) revisionDates.set(date, []);
+          revisionDates.get(date).push([index, normalize(previous[field])]);
+        });
+        const versions = [active];
+        for (const date of [...revisionDates.keys()].sort().reverse()) {
+          const prior = [...versions.at(-1)];
+          for (const [index, code] of revisionDates.get(date)) prior[index] = code;
+          versions.push(prior);
+        }
+        return versions;
       }
 
       function prepareData() {
@@ -857,6 +870,7 @@
         DATA.forEach((row, position) => {
           row._position = position;
           row._search = buildSearchText(row);
+          row._codeVersions = codeVersions(row);
 
           if (!Array.isArray(row.children)) {
             row.children = [];
@@ -883,27 +897,39 @@
         return ancestors;
       }
 
-      function recordMatches(row, terms) {
-        return !isDeleted(row) && terms.every((term) => row._search.includes(term));
-      }
-
-      function findMatches(terms) {
-        const visible = [];
-        let total = 0;
-
-        for (let position = 0; position < DATA.length; position += 1) {
-          const row = DATA[position];
-
-          if (!recordMatches(row, terms)) continue;
-
-          total += 1;
-
-          if (visible.length < MAX_RESULTS) {
-            visible.push(position);
+      function parseSearch(raw) {
+        const words = [], codes = [];
+        for (const term of normalize(raw).split(" ").filter(Boolean)) {
+          const pieces = term.split(/[,;+\/]+/u).filter(Boolean);
+          if (pieces.length && pieces.every((piece) => /^[txy]\d{1,2}(?:\.[\da-z]*|\.-)?$/u.test(piece))) {
+            codes.push(...pieces);
+          } else {
+            words.push(term);
           }
         }
+        return { words, codes, terms: [...words, ...codes] };
+      }
 
-        return { visible, total };
+      function searchScore(row, { words, codes }) {
+        if (isDeleted(row) || !words.every((term) => row._search.includes(term))) return 0;
+        if (!codes.length) return 1;
+        const [current, ...historical] = row._codeVersions;
+        const all = (fields, exact) => codes.every((code) => fields.some((field) => exact ? field === code : field.startsWith(code)));
+        if (all(current, true)) return 4;
+        if (historical.some((fields) => all(fields, true))) return 3;
+        if (all(current, false)) return 2;
+        if (historical.some((fields) => all(fields, false))) return 1;
+        return 0;
+      }
+
+      function findMatches(query) {
+        const matches = [];
+        for (let position = 0; position < DATA.length; position += 1) {
+          const score = searchScore(DATA[position], query);
+          if (score) matches.push({ position, score });
+        }
+        if (query.codes.length) matches.sort((a, b) => b.score - a.score || a.position - b.position);
+        return { visible: matches.slice(0, MAX_RESULTS).map(({ position }) => position), total: matches.length };
       }
 
       function codeUrl(code) {
@@ -1138,8 +1164,31 @@
           position < DATA.length && !isDeleted(DATA[position]);
       }
 
+      function focusWitness(position) {
+        const row = DATA[position];
+        const key = JSON.stringify([
+          ...getAncestors(position).map((parent) => [DATA[parent].name_zh, DATA[parent].name_en]),
+          [row.page, row.level, row.name_zh, row.name_en, row._codeVersions[0]],
+        ]);
+        let hash = 2166136261;
+        for (let index = 0; index < key.length; index += 1) hash = Math.imul(hash ^ key.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+      }
+
+      function resolveFocus(position, query, witness) {
+        if (!Number.isInteger(position)) return null;
+        const matching = (index) => canFocus(index) && chooseFocusQuery(index) === query;
+        if (witness && matching(position) && focusWitness(position) === witness) return position;
+        // Older links only identify a position and label. Reused labels
+        // cannot establish identity after a new release moves rows.
+        if (!witness && !matching(position)) return null;
+        const candidates = DATA.flatMap((_, index) =>
+          matching(index) && (!witness || focusWitness(index) === witness) ? [index] : []);
+        return candidates.length === 1 ? candidates[0] : null;
+      }
+
       function navigationParams() {
-        const { protocol, search, hash } = window.location;
+        const { protocol, search, hash = "" } = window.location;
         // Standalone file: URLs may only change their fragment via pushState.
         return new URLSearchParams(protocol === "file:" && hash.startsWith("#?") ? hash.slice(1) : search);
       }
@@ -1147,11 +1196,14 @@
       function navigate(query, position = null) {
         const params = navigationParams();
         const focus = position === null ? null : String(position);
-        if ((params.get("q") || "") !== query || params.get("focus") !== focus) {
+        const witness = position === null ? null : focusWitness(position);
+        if ((params.get("q") || "") !== query || params.get("focus") !== focus || params.get("entry") !== witness) {
           if (query) params.set("q", query);
           else params.delete("q");
           if (focus !== null) params.set("focus", focus);
           else params.delete("focus");
+          if (witness !== null) params.set("entry", witness);
+          else params.delete("entry");
 
           const url = new URL(window.location.href);
           if (url.protocol === "file:") url.hash = "?" + params;
@@ -1170,7 +1222,7 @@
         const focus = params.get("focus");
         const position = /^\d+$/.test(focus) ? Number(focus) : null;
         // A stale or deleted row must not silently open a different drug.
-        focusedPosition = canFocus(position) && chooseFocusQuery(position) === query ? position : null;
+        focusedPosition = resolveFocus(position, query, params.get("entry"));
         queryInput.value = query;
         render();
       }
@@ -1213,22 +1265,24 @@
       }
 
       function withDeletedRootContext(positions) {
-        const visible = new Set(positions);
+        const visible = new Set();
         for (const position of positions) {
-          if (DATA[position]?.parent !== null) continue;
-          for (const step of [-1, 1]) {
-            for (let adjacent = position + step; DATA[adjacent]?.parent === null && isDeleted(DATA[adjacent]); adjacent += step) {
-              visible.add(adjacent);
-            }
+          if (DATA[position]?.parent !== null) {
+            visible.add(position);
+            continue;
           }
+          let start = position, end = position;
+          while (DATA[start - 1]?.parent === null && isDeleted(DATA[start - 1])) start -= 1;
+          while (DATA[end + 1]?.parent === null && isDeleted(DATA[end + 1])) end += 1;
+          for (let adjacent = start; adjacent <= end; adjacent += 1) visible.add(adjacent);
         }
-        return [...visible].sort((a, b) => a - b);
+        return [...visible];
       }
 
       function render() {
         const rawQuery = queryInput.value;
-        const normalizedQuery = normalize(rawQuery);
-        const terms = normalizedQuery.split(" ").filter(Boolean);
+        const query = parseSearch(rawQuery);
+        const { terms } = query;
 
         clearButton.style.display = rawQuery ? "inline-flex" : "none";
 
@@ -1251,7 +1305,7 @@
           return;
         }
 
-        const { visible, total } = findMatches(terms);
+        const { visible, total } = findMatches(query);
 
         meta.textContent =
           total > MAX_RESULTS

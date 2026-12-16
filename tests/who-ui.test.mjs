@@ -6,6 +6,7 @@ import { runInNewContext } from "node:vm";
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const code = html.match(/<script>\s*([\s\S]+?)<\/script>/)?.[1];
 assert.ok(code, "built entry point includes the inline index");
+const plan = JSON.parse(await readFile(new URL("../data/who-2019-overlay.json", import.meta.url), "utf8"));
 const records = JSON.parse(code.match(/const DATA = (\[.*\]);\n/)?.[1]);
 
 function search(query) {
@@ -22,10 +23,10 @@ function search(query) {
 }
 
 test("original entry contains the reviewed overlay without treating deleted rows as active", () => {
-  assert.equal(records.length, 5537);
+  assert.equal(records.length, plan.counts.active + plan.counts.retired);
   const deleted = records.filter((row) => row.who?.action === "delete");
   assert.deepEqual(deleted.map((row) => row.name_en), ["vapour", "Smoke NEC"]);
-  assert.match(search("").summary, /共 5535 条记录/);
+  assert.match(search("").summary, new RegExp(`共 ${plan.counts.active} 条记录`));
   assert.doesNotMatch(search("Smoke NEC").html || "", /who-deleted/);
   const context = search("Cochineal");
   assert.match(context.summary, /找到 1 条/);

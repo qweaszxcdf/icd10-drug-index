@@ -130,3 +130,9 @@ const DATA = __ICD10_DATA__;
 - `npm run build -- --original` 生成未叠加修订的底本索引，仅供审计；发布前应重新执行普通构建。
 - `npm test` 核对构建、底本保留、历史搜索和展示。
 - 修订层只应用到完整匹配的源 CSV、原行和层级。变更来源见 [WHO 修订包](https://www.who.int/publications/m/item/official-who-icd-10-updates-2019-package)和[核对说明](https://github.com/qweaszxcdf/icd10-index/blob/ca32f1828429988adfdd09b3098dbf4e41be9c9a/docs/who-2019-alignment.md#外因与药物组合预览)。不替代国临或医保扩展码表。
+
+### 底表复核（2026-12）
+
+按中文版《ICD-10》第三卷原页补回跨行漏录的药物名称、别名、说明和续行。不用后版资料直接覆盖中文版底表的五个分类栏。两版对 Paint / Varnish 的分合与编码不同，尚未找到可给这次变化定年的正式 WHO 修订，本轮不把这一差异作为录入错误处理。
+
+底表勘误与 WHO 修订分开：构建以校正后 CSV 的 SHA-256、定位路径和操作计数为准。修订的实施日期及来源不变。
