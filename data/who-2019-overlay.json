@@ -5,7 +5,7 @@
     "repository": "qweaszxcdf/icd10-drug-index",
     "commit": "072a750bad9b3fd21a7758d98cc40c23f59cae35",
     "file": "data/final_rechecked.csv",
-    "sha256": "1dfbe835b6b071c9c8da47763ac4485673beeb9224c3c3a737f26f09bf56087c",
+    "sha256": "e5a89a63aa6bc5bac06360ecab581dcb49743dffe8cf85e582022965b60e9f6e",
     "data_rows": 5519,
     "row_indexing": "zero-based, header excluded, logical CSV record",
     "corrected_from": "5307435becbbded7128b18b2461cf8a6fefedf93"

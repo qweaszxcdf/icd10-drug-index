@@ -210,6 +210,13 @@
       overflow-wrap: anywhere;
     }
 
+    .edition-note {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
     .codes {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -537,11 +544,31 @@
           .trim();
       }
 
-      function referenceRowSpan(row, parts, startIndex) {
+      // Chinese index names may contain optional characters within the
+      // searchable headword, e.g. 二甲(基). Limit expansion to the initial
+      // parenthetical groups and keep the printed spelling as a candidate.
+      function referenceNameForms(value) {
+        const name = normalizeReferencePhrase(value);
+        if (!/[\p{Script=Han}]/u.test(name)) return [name];
+        const groups = [...name.matchAll(/\(([\p{Script=Han}]{1,4})\)/gu)].slice(0, 4);
+        const forms = new Set([name]);
+        for (let mask = 0; mask < 2 ** groups.length; mask += 1) {
+          let start = 0, alternative = "";
+          groups.forEach((group, i) => {
+            alternative += name.slice(start, group.index);
+            if (mask & (1 << i)) alternative += group[1];
+            start = group.index + group[0].length;
+          });
+          forms.add(alternative + name.slice(start));
+        }
+        return [...forms];
+      }
+
+      function referenceRowSpan(row, parts, startIndex, extended) {
         if (isDeleted(row)) return 0;
-        const values = [row.name_en, row.name_zh]
-          .map((value) => normalizeReferencePhrase(value))
-          .filter(Boolean);
+        const values = extended
+          ? row._expandedReferenceNames ??= [row.name_en, row.name_zh].flatMap(referenceNameForms).filter(Boolean)
+          : row._referenceNames ??= [row.name_en, row.name_zh].map(normalizeReferencePhrase).filter(Boolean);
 
         for (let span = parts.length - startIndex; span >= 1; span -= 1) {
           const target = normalizeReferencePhrase(
@@ -552,7 +579,7 @@
             if (text === target) return span;
             if (
               text.startsWith(target) &&
-              " ,-/()—–：:".includes(text[target.length] || "")
+              (extended ? " ,-/()[—–：:" : " ,-/()—–：:").includes(text[target.length] || "")
             ) {
               return span;
             }
@@ -564,9 +591,8 @@
 
       function referenceRowExact(row, target) {
         const normalizedTarget = normalizeReferencePhrase(target);
-        return [row.name_en, row.name_zh].some(
-          (value) => normalizeReferencePhrase(value) === normalizedTarget,
-        );
+        const names = row._referenceNames ??= [row.name_en, row.name_zh].map(normalizeReferencePhrase).filter(Boolean);
+        return names.includes(normalizedTarget);
       }
 
       function referenceDescendants(position) {
@@ -583,11 +609,11 @@
         return descendants;
       }
 
-      function bestReferenceMatch(positions, parts, startIndex) {
+      function bestReferenceMatch(positions, parts, startIndex, extended) {
         return positions
           .map((position) => {
             const row = DATA[position];
-            const span = row ? referenceRowSpan(row, parts, startIndex) : 0;
+            const span = row ? referenceRowSpan(row, parts, startIndex, extended) : 0;
             return {
               position,
               span,
@@ -617,6 +643,13 @@
           return REFERENCE_TARGET_CACHE.get(cacheKey);
         }
 
+        const normal = resolveReferenceTarget(cacheKey, false);
+        const position = normal >= 0 ? normal : resolveReferenceTarget(cacheKey, true);
+        REFERENCE_TARGET_CACHE.set(cacheKey, position);
+        return position;
+      }
+
+      function resolveReferenceTarget(cacheKey, extended) {
         const parts = cacheKey
           .split(",")
           .map((part) => part.trim())
@@ -624,7 +657,7 @@
 
         const candidates = DATA
           .map((row, position) => {
-            const span = referenceRowSpan(row, parts, 0);
+            const span = referenceRowSpan(row, parts, 0, extended);
             return {
               position,
               span,
@@ -653,6 +686,7 @@
               DATA[current]?.children || [],
               parts,
               consumed,
+              extended,
             );
 
             if (!next) {
@@ -660,6 +694,7 @@
                 referenceDescendants(current),
                 parts,
                 consumed,
+                extended,
               );
             }
 
@@ -669,7 +704,6 @@
           }
 
           if (consumed === parts.length) {
-            REFERENCE_TARGET_CACHE.set(cacheKey, current);
             return current;
           }
 
@@ -688,7 +722,6 @@
           bestPartial && (parts.length === 1 || bestPartial.consumed >= 2)
             ? bestPartial.position
             : -1;
-        REFERENCE_TARGET_CACHE.set(cacheKey, result);
         return result;
       }
 
@@ -871,6 +904,7 @@
           row._position = position;
           row._search = buildSearchText(row);
           row._codeVersions = codeVersions(row);
+          row._ancestorSearch = getAncestors(position).map((i) => buildSearchText(DATA[i]));
 
           if (!Array.isArray(row.children)) {
             row.children = [];
@@ -911,14 +945,19 @@
       }
 
       function searchScore(row, { words, codes }) {
-        if (isDeleted(row) || !words.every((term) => row._search.includes(term))) return 0;
-        if (!codes.length) return 1;
+        if (isDeleted(row)) return 0;
+        const direct = words.every((term) => row._search.includes(term));
+        if (!direct && !((codes.length || words.some((term) => row._search.includes(term))) &&
+            words.every((term) => row._search.includes(term) ||
+              row._ancestorSearch.some((text) => text.includes(term))))) return 0;
+        const pathPenalty = direct ? 0 : 0.5;
+        if (!codes.length) return 1 - pathPenalty;
         const [current, ...historical] = row._codeVersions;
         const all = (fields, exact) => codes.every((code) => fields.some((field) => exact ? field === code : field.startsWith(code)));
-        if (all(current, true)) return 4;
-        if (historical.some((fields) => all(fields, true))) return 3;
-        if (all(current, false)) return 2;
-        if (historical.some((fields) => all(fields, false))) return 1;
+        if (all(current, true)) return 4 - pathPenalty;
+        if (historical.some((fields) => all(fields, true))) return 3 - pathPenalty;
+        if (all(current, false)) return 2 - pathPenalty;
+        if (historical.some((fields) => all(fields, false))) return 1 - pathPenalty;
         return 0;
       }
 
@@ -928,7 +967,7 @@
           const score = searchScore(DATA[position], query);
           if (score) matches.push({ position, score });
         }
-        if (query.codes.length) matches.sort((a, b) => b.score - a.score || a.position - b.position);
+        matches.sort((a, b) => b.score - a.score || a.position - b.position);
         return { visible: matches.slice(0, MAX_RESULTS).map(({ position }) => position), total: matches.length };
       }
 
@@ -1116,6 +1155,13 @@
         `;
       }
 
+      function renderEditionNote(row) {
+        if (row.page === 1679 && row.name_en === "Carbolic acid (see Phenol)") {
+          return '<p class="edition-note">版次差异：中文版原书第 1671 页仅作转见，五栏空白；下列编码见于 WHO 英文第 5 版（2016）。</p>';
+        }
+        return "";
+      }
+
       function renderCard(position, terms) {
         const row = DATA[position];
 
@@ -1138,6 +1184,7 @@
               ${renderName(row, "name_en", terms, "en")}
             </div>
 
+            ${renderEditionNote(row)}
             <div class="codes">
               ${CODE_FIELDS.map(([field, label]) => renderCodeCell(label, row, field, terms)).join("")}
             </div>

@@ -67,3 +67,41 @@ test("new drug focus survives moved duplicate-name rows; ambiguous old positions
   stale.searchParams.delete("entry");
   assert.match(open("", fixture, stale).count(), /找到 2 条/u);
 });
+
+test("Chinese reference fallbacks reach the same target as the English source links", () => {
+  for (const [query, chinese, english, target] of [
+    ["石炭酸", "苯酚", "Phenol", "苯酚[酚]"],
+    ["凝胶", "凡士林油", "Petrolatum", "凡士林油[矿脂]"],
+    ["二甲亚砜", "二甲基, 亚砜", "Dimethyl, sulfoxide", "亚砜(非药用的)"],
+    ["氯乙烷", "乙基, 氯", "Ethyl, chloride", "氯(乙烷)(麻醉用)"],
+  ]) {
+    const tab = open(query);
+    const links = [...tab.html().matchAll(/class="crumb see-link" type="button" data-focus-position="(\d+)">([^<]+)<\/button>/gu)];
+    const cn = links.find((match) => match[2] === chinese);
+    const en = links.find((match) => match[2] === english);
+    assert.ok(cn, chinese);
+    assert.equal(cn[1], en?.[1]);
+    tab.click(Number(cn[1]), "data-focus-position");
+    assert.ok(tab.html().includes(target), target);
+  }
+});
+
+test("drug path searches match one line of ancestry without merging sibling branches", () => {
+  for (const phrase of ["吖啶 蒸气", "Acridine vapor", "Acridine T59.8"]) {
+    const tab = open(phrase);
+    assert.match(tab.count(), /找到 1 条/u, phrase);
+    assert.match(tab.html(), /code=T59\.8/u);
+  }
+  assert.match(open("Alcohol methyl T51.1").html(), /甲\(醇\)/u);
+  assert.match(open("Acridine Ofloxacin").count(), /找到 0 条/u);
+  assert.match(open("Dimethyl sulfate sulfoxide").count(), /找到 0 条/u);
+});
+
+
+test("Chinese-only carbolic cross-reference and 2016 codes are explicitly distinguished", () => {
+  const card = open("Carbolic acid").html();
+  assert.match(card, /版次差异：中文版原书第 1671 页仅作转见，五栏空白/u);
+  assert.match(card, /WHO 英文第 5 版（2016）/u);
+  assert.match(card, /code=T54\.0/u);
+  assert.doesNotMatch(card, /<time class="who-date"/u);
+});

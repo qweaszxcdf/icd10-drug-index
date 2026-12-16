@@ -15,3 +15,14 @@ test("printed continuation fragments are restored without changing poisoning fie
   assert(rows[g.parent].name_en.startsWith("Diethylene"));
   assert(!find(1605, "(monobutyl ether)"));
 });
+
+test("cross-reference row does not inherit the adjacent entry's codes; later-edition code is labeled", () => {
+  const fields = ["poisoning_chapter19", "accidental", "intentional_self_harm", "undetermined_intent", "treatment_adverse_effect"];
+  const ref = find(1648, "Chloroethane, Chlorethyl - see Ethyl, chloride");
+  const next = find(1648, "Chloroethylene");
+  const carbolic = find(1679, "Carbolic acid (see Phenol)");
+  assert.deepEqual(fields.map(f => ref[f]), ["", "", "", "", ""]);
+  assert.deepEqual(fields.map(f => next[f]), ["T53.6", "X46.-", "X66.-", "Y16.-", ""]);
+  assert.deepEqual(fields.map(f => carbolic[f]), ["T54.0", "X49.-", "X69.-", "Y19.-", ""]);
+  assert.equal(carbolic.who, undefined);
+});
