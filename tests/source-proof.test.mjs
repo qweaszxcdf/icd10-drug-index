@@ -238,3 +238,33 @@ test("p1677 antimony potassium sodium tartrate retains its five printed codes", 
     salt.undetermined_intent, salt.treatment_adverse_effect],
     ["T37.8", "X44.-", "X64.-", "Y14.-", "Y41.8"]);
 });
+
+test("restored printed drug entries keep independent names, levels and five code columns", () => {
+  const expected = [
+    [1583, 0, "倍他唑[氨乙吡啶](诊断用药)", "Betazole, Ametazole", "T50.8", "X44.-", "X64.-", "Y14.-", "Y57.6"],
+    [1585, 0, "苯扎普利氢氯化物", "Benzapril hydrochloride", "T46.5", "X44.-", "X64.-", "Y14.-", "Y52.5"],
+    [1586, 0, "吡咯他敏[吡咯布他明](抗组胺药)", "Pyrrobutamine", "T45.0", "X44.-", "X64.-", "Y14.-", "Y43.0"],
+    [1589, 0, "丙溴比妥(镇静催眠药)", "Propallylonal", "T42.3", "X41.-", "X61.-", "Y11.-", "Y47.0"],
+    [1626, 0, "甲泼尼龙[甲基强的松龙](抗炎药)", "Methylprednisolone", "T49.0", "X44.-", "X64.-", "Y14.-", "Y56.0"],
+    [1631, 0, "酒石酸锑钾[吐酒石](抗血吸虫药)", "Tartar emetic", "T37.8", "X44.-", "X64.-", "Y14.-", "Y41.8"],
+    [1633, 0, "卡前列素[甲基前列腺素E₂α]", "Carboprost", "T48.0", "X44.-", "X64.-", "Y14.-", "Y55.0"],
+    [1644, 0, "氯丙那林(支气管扩张药)", "Clorprenaline", "T48.6", "X44.-", "X64.-", "Y14.-", "Y55.6"],
+    [1644, 0, "氯丙酮", "Chloroacetone", "T59.3", "X47.-", "X67.-", "Y17.-", ""],
+    [1644, 0, "氯波必利(镇吐药)", "Clebopride", "T47.8", "X44.-", "X64.-", "Y14.-", "Y53.8"],
+    [1644, 0, "氯醋酸", "Chloroacetic acid", "T60.3", "X48.-", "X68.-", "Y18.-", ""],
+    [1655, 1, "放射性碘(¹³¹I)马尿酸(钠)(诊断用药)", "iodohippurate (¹³¹I)", "T50.8", "X44.-", "X64.-", "Y14.-", "Y57.5"],
+    [1656, 1, "硒酸(钠)", "selenate", "T60.2", "X48.-", "X68.-", "Y18.-", ""],
+    [1676, 0, "四聚乙醛(捕杀蜗牛药)NEC", "Metaldehyde (snail killer) NEC", "T60.8", "X48.-", "X68.-", "Y18.-", ""],
+    [1709, 0, "吲哚洛尔(β受体滞药)", "Pindolol", "T44.7", "X43.-", "X63.-", "Y13.-", "Y51.7"],
+  ];
+  for (const [page, level, zh, en, ...codes] of expected) {
+    const matches = rows.filter(r => r.page === page && r.name_zh === zh && r.name_en === en);
+    assert.equal(matches.length, 1, en);
+    const [r] = matches;
+    assert.equal(r.level, level, en);
+    assert.deepEqual([r.poisoning_chapter19, r.accidental, r.intentional_self_harm, r.undetermined_intent, r.treatment_adverse_effect || ""], codes, en);
+    if (level) assert.match(rows[r.parent].name_en, /^Sodium/u);
+  }
+  assert(rows.some(r => r.page === 1644 && r.name_zh === "氯苯沙明[氯苯氧胺][氯甲苯海拉明](抗震颤麻痹药)"));
+  assert(rows.some(r => r.name_en === "intravenous" && rows[r.parent]?.name_zh === "甲泼尼龙[甲基强的松龙](抗炎药)"));
+});
