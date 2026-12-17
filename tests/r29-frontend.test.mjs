@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
@@ -104,4 +105,291 @@ test("Chinese-only carbolic cross-reference and 2016 codes are explicitly distin
   assert.match(card, /WHO 英文第 5 版（2016）/u);
   assert.match(card, /code=T54\.0/u);
   assert.doesNotMatch(card, /<time class="who-date"/u);
+});
+
+test("compact iodine isotope queries select the same record as spaced forms", () => {
+  for (const n of [125, 131]) {
+    for (const [prefix, separator] of [["碘", ""], ["碘", "-"], ["iodine", "-"]]) {
+      const tab = open(prefix + separator + n);
+      assert.match(tab.count(), /找到 1 条/u);
+      assert.equal(tab.html(), open(prefix + " " + n).html());
+      assert.match(tab.html(), /code=T50\.8/u);
+    }
+  }
+  assert.doesNotMatch(open("iodine-132").html(), /code=T50\.8/u);
+});
+
+test("guarded Chinese and English references target the same exact records", () => {
+  const rows = JSON.parse(script.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
+  for (const [query, page, en, label] of [
+    ["salt-see Fluoride(s)", 1610, "Fluoride (nonmedicinal) (pesticide)(sodium) NEC", "氟化物"],
+    ["soda-see also Sodium, hypochlorite", 1655, "hypochlorite (bleach) NEC", "次氯酸钠"],
+    ["季铵 - 见 四价铵", 1675, "Quaternary ammonium", "四价铵"],
+  ]) {
+    const tab = open(query);
+    const target = rows.find(r => r.page === page && r.name_en === en);
+    const links = [...tab.html().matchAll(/class="crumb see-link" type="button" data-focus-position="(\d+)">([\s\S]*?)<\/button>/gu)]
+      .map(m => [Number(m[1]), m[2].replace(/<[^>]+>/gu, "")]);
+    assert(links.some(([id, text]) => id === target.index && text === label), query);
+    assert.equal(links.filter(([id]) => id === target.index).length, 2, query);
+    tab.click(target.index, "data-focus-position");
+    assert.match(tab.count(), /精准定位/u);
+  }
+});
+
+test("both builds accept isotope dash spacing and minus signs without broadening the rule", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    for (const n of [125, 131]) {
+      for (const [prefix, separator] of [["碘", "−"], ["Iodine", " - "], ["碘", " -"], ["碘", "- "]]) {
+        const phrase = prefix + separator + n;
+        const actual = open(phrase, inline);
+        assert.match(actual.count(), /找到 1 条/u, phrase);
+        assert.equal(actual.html(), open(prefix + " " + n, inline).html(), phrase);
+        assert.match(actual.html(), /code=T50\.8/u);
+      }
+    }
+    for (const phrase of ["碘 − 132", "iodine--125", "sodium − 125", "iodine − 1250"]) {
+      assert.match(open(phrase, inline).count(), /找到 0 条/u, phrase);
+    }
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
+  } finally { build(); }
+});
+
+test("both builds link anesthetic NEC to the distinct uncoded anesthesia root", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    const rows = JSON.parse(inline.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
+    const target = rows.find(r => r.page === 1649 && r.name_en === "Anesthesia" && r.name_zh === "麻醉");
+    const source = rows.find(r => r.page === 1649 && r.name_en === "Anesthetic NEC (see also Anesthesia)");
+    assert.equal(target.poisoning_chapter19, "");
+    assert.equal(target.parent, null);
+    assert.notEqual(source.index, target.index);
+    assert.equal(source.name_zh, "麻醉药 NEC (另见 麻醉)");
+    assert.deepEqual([source.poisoning_chapter19, source.accidental, source.intentional_self_harm,
+      source.undetermined_intent, source.treatment_adverse_effect], ["T41.4", "X44.-", "X64.-", "Y14.-", "Y48.4"]);
+    const tab = open("Anesthetic NEC", inline);
+    const links = [...tab.html().matchAll(/class="crumb see-link" type="button" data-focus-position="(\d+)">([\s\S]*?)<\/button>/gu)]
+      .map(m => [Number(m[1]), m[2].replace(/<[^>]+>/gu, "")]);
+    assert.deepEqual(links.filter(([id]) => id === target.index).map(([, text]) => text), ["麻醉", "Anesthesia"]);
+    tab.click(target.index, "data-focus-position");
+    assert.match(tab.count(), /精准定位/u);
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
+  } finally { build(); }
+});
+
+test("both builds keep fumes cross-references as siblings and link only the concrete metal target", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    const rows = JSON.parse(inline.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
+    const fumes = rows.find(r => r.page === 1699 && r.name_en === "Fumes (from)");
+    const target = rows.find(r => r.page === 1630 && r.name_en === "Metals (heavy)(nonmedicinal)");
+    assert.equal(target.poisoning_chapter19, "T56.9");
+    assert.deepEqual(fumes.children.map(i => rows[i].name_en), [
+      "carbon monoxide", "corrosive NEC", "coke (in domestic stoves, fireplaces)",
+      "metal - see Metals, or the specified metal", "charcoal (domestic use)", "lead - see Lead",
+      "specified source NEC", "ether - see Ether",
+    ]);
+    for (const r of fumes.children.map(i => rows[i])) {
+      assert.equal(r.parent, fumes.index);
+      assert.equal(r.level, 1);
+      assert.equal(r.children.length, 0);
+    }
+    const tab = open("Fumes (from)", inline);
+    const markup = tab.html();
+    for (const [label, trailing] of [["金属", "，或特指的金属"], ["Metals", ", or the specified metal"]]) {
+      assert(markup.includes('data-focus-position="' + target.index + '">' + label + "</span>" + trailing), label);
+    }
+    tab.click(target.index, "data-focus-position");
+    assert.match(tab.count(), /精准定位/u);
+    assert.match(tab.html(), /code=T56\.9/u);
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
+  } finally { build(); }
+});
+
+test("restored p1658 source branches and WHO gas fields survive both builds", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline, amended) => {
+    const rows = JSON.parse(inline.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
+    const parent = rows.find(r => r.page === 1666 && r.name_en === "Prostaglandin (I2)");
+    assert.deepEqual(parent.children.map(i => {
+      const r = rows[i];
+      assert.equal(r.parent, parent.index);
+      return [r.name_zh, r.name_en, r.poisoning_chapter19, r.accidental, r.intentional_self_harm, r.undetermined_intent, r.treatment_adverse_effect];
+    }), [["E1", "E1", "T46.7", "X44.-", "X64.-", "Y14.-", "Y52.7"],
+      ["E2", "E2", "T48.0", "X44.-", "X64.-", "Y14.-", "Y55.0"],
+      ["F2α", "F2alpha", "T48.0", "X44.-", "X64.-", "Y14.-", "Y55.0"]]);
+    const gas = rows.find(r => r.page === 1666 && r.name_en === "from wood or coal-burning stove or fireplace");
+    assert.equal(gas.name_zh, "用木柴或煤燃烧的火炉或壁炉产生的");
+    assert.equal(gas.poisoning_chapter19, "T58");
+    assert.equal(gas.accidental, amended ? "X47.2" : "X47.-");
+    assert.equal(gas.who?.date, amended ? "2019-01" : undefined);
+    const lead = rows.find(r => r.page === 1666 && r.name_en === "Lead (dust)(fumes)(vapor) NEC");
+    const arsenic = lead.children.map(i => rows[i]).find(r => r.name_en === "arsenate, arsenite (dust) (herbicide)(insecticide)(vapor)");
+    assert.equal(arsenic.name_zh, "砷酸(铅)，亚砷酸(铅)(粉尘)(除草剂)(杀虫药)(蒸气)");
+    assert.equal(arsenic.poisoning_chapter19, "T57.0");
+    assert.equal(rows.find(r => r.page === 1666 && r.name_en === "liquefied - see Butane").level, 2);
+    assert.match(open("Prostaglandin F2alpha", inline).html(), /F2α/u);
+  };
+  check(script, true);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1], false);
+  } finally { build(); }
+});
+
+test("both builds find restored p1691 continuations and preserve indexed ancestry", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline, amended) => {
+    const rows = JSON.parse(inline.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
+    const monoxide = rows.find(r => r.page === 1699 && r.name_en === "carbon monoxide");
+    assert.equal(monoxide.name_zh, "一氧化碳");
+    assert.equal(monoxide.poisoning_chapter19, "T58");
+    assert.equal(monoxide.who?.date, amended ? "2019-01" : undefined);
+    assert.equal(rows[monoxide.parent].name_en, "Fumes (from)");
+    const acid = rows.find(r => r.page === 1699 && r.name_en === "Hydrochloric acid (liquid), Muriatic acid");
+    const vapor = acid.children.map(i => rows[i]).find(r => r.name_en === "vapor");
+    assert.equal(vapor.parent, acid.index);
+    assert.equal(vapor.who?.date, amended ? "2019-01" : undefined);
+    for (const [query, displayed, code] of [
+      ["Fumes 一氧化碳", "一氧化碳", "T58"],
+      ["Salt-retaining mineralocorticoid", "盐-保留的盐", "T50.0"],
+      ["Muriatic acid", "盐酸", "T54.2"],
+    ]) {
+      const markup = open(query, inline).html();
+      assert(markup.includes(displayed), query);
+      assert(markup.includes("code=" + code), query);
+    }
+  };
+  check(script, true);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1], false);
+  } finally { build(); }
+});
+
+test("both builds find restored aliases on their exact printed head rows", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    for (const [query, displayed, code] of [
+      ["Proxymetacaine", "丙美卡因", "T41.3"],
+      ["Suxamethonium", "琥珀胆碱[丁二酰胆碱]", "T48.1"],
+      ["Cyclobarbitone", "环己巴比妥", "T42.3"],
+      ["Thiopentone sodium", "硫喷妥钠", "T41.1"],
+      ["丙己君 食欲抑制药", "丙己君", "T48.5"],
+      ["Propionate calcium sodium", "丙酸盐", "T49.0"],
+      ["琥珀酰磺胺噻唑 磺胺药", "琥磺噻唑", "T37.0"],
+      ["Thiouracil benzyl methyl propyl", "硫脲嘧啶", "T38.2"],
+      ["硫酸鱼精蛋白 抗凝药", "精蛋白硫酸盐", "T45.7"],
+    ]) {
+      const markup = open(query, inline).html();
+      assert(markup.includes(displayed), query);
+      assert(markup.includes("code=" + code), query);
+    }
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
+  } finally { build(); }
+});
+
+test("both builds find restored p1621 English continuations and their original codes", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    for (const [query, heading, poisoning, adverse] of [
+      ["Tuberculin PPD", "结核菌素", "T50.8", "Y57.6"],
+      ["Extended insulin zinc suspension", "结晶性胰岛素锌混悬液", "T38.3", "Y42.3"],
+      ["Detoxifying agent NEC", "解毒剂NEC", "T50.6", "Y57.2"],
+    ]) {
+      const markup = open(query, inline).html();
+      assert(markup.replace(/<[^>]+>/gu, "").includes(heading), query);
+      for (const code of [poisoning, adverse]) assert(markup.includes("code=" + code), query + " " + code);
+    }
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
+  } finally { build(); }
+});
+
+test("both builds find restored p1565 English continuations and their original codes", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    for (const [query, heading, codes] of [
+      ["Dichlorophenoxyacetic acid", "2,4-二氯苯氧乙酸", ["T60.3", "X48.-", "X68.-", "Y18.-"]],
+      ["Alpha-adrenergic blocking drug", "α-肾上腺素能阻断药", ["T44.6", "Y51.6"]],
+      ["Beta-adrenergic blocking agent heart", "β-肾上腺素能阻断剂，心脏", ["T44.7", "Y51.7"]],
+      ["GABA", "γ-氨酪酸", ["T43.8", "Y49.8"]],
+    ]) {
+      const markup = open(query, inline).html();
+      assert(markup.replace(/<[^>]+>/gu, "").includes(heading), query);
+      for (const code of codes) assert(markup.includes("code=" + code.replace(/\.-$/u, "")), query + " " + code);
+    }
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
+  } finally { build(); }
+});
+
+test("both builds allow optional spaces around separators between valid code tokens only", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline, amended) => {
+    const expected = open("Formalin X47.- X67.-", inline).html();
+    assert.match(expected, /Formalin/u);
+    for (const sep of ["/", "+", ",", ";", "／", "＋", "，", "；"]) {
+      for (const [left, right] of [["", ""], [" ", ""], ["", " "], [" ", " "]]) {
+        const query = "Formalin X47.-" + left + sep + right + "X67.-";
+        assert.equal(open(query, inline).html(), expected, query);
+      }
+    }
+    const fullwidth = "Ｆｏｒｍａｌｉｎ Ｘ４７．－ ／ Ｘ６７．－ ＋ Ｙ１７．－";
+    const triple = open("Formalin X47.- X67.- Y17.-", inline).html();
+    assert.match(triple, /Formalin/u);
+    assert.equal(open(fullwidth, inline).html(), triple);
+    assert.equal(open("Formalin X47.- / X67.- ; Y17.-", inline).html(), triple);
+    assert.doesNotMatch(open("Formalin X47.- / X67.8", inline).html(), /<article/u);
+    if (amended) assert.match(open("Formalin X47.8 / X67.8 + Y17.8", inline).html(), /Formalin/u);
+    assert.doesNotMatch(open("Formalin / X47.-", inline).html(), /<article/u);
+    assert.doesNotMatch(open("Acridine / vapor", inline).html(), /<article/u);
+    assert.match(open("Acridine vapor", inline).html(), /code=T59\.8/u);
+  };
+  check(script, true);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1], false);
+  } finally { build(); }
 });

@@ -780,7 +780,38 @@
         return /[\s\-—–(（；;，,:：]/u.test(text[index - 1]);
       }
 
-      function extractReferenceRanges(value, language) {
+      const SOURCE_REFERENCE_CORRECTIONS = [
+        { source: [1699, "金属——见金属，或特指的金属", "metal - see Metals, or the specified metal", "", "Fumes (from)"],
+          target: [1630, "金属(重的)(非药用)", "Metals (heavy)(nonmedicinal)", "T56.9", null],
+          labels: ["金属", "Metals"],
+          plainRemainders: ["，或特指的金属", ", or the specified metal"] },
+        { source: [1609, "盐-见 氟化物", "salt-see Fluoride(s)", "", "Fluorine (gas)"],
+          target: [1610, "氟化物(非药用)(杀虫药)(钠) NEC", "Fluoride (nonmedicinal) (pesticide)(sodium) NEC", "T60.8", null],
+          labels: ["氟化物", "Fluoride(s)"] },
+        { source: [1645, "苏打—另见次氯酸钠", "soda-see also Sodium, hypochlorite", "", "Chlorinated"],
+          target: [1655, "次氯酸(钠)(漂白剂)NEC", "hypochlorite (bleach) NEC", "T54.3", "Sodium"],
+          labels: ["次氯酸钠", "Sodium, hypochlorite"] },
+        { source: [1623, "季铵 - 见 四价铵", "Quaternary ammonium - see Quaternary ammonium", "", null],
+          target: [1675, "四价铵[季铵]", "Quaternary ammonium", "", null],
+          labels: ["四价铵", "Quaternary ammonium"] },
+      ];
+
+      function matchesReferenceIdentity(row, [page, zh, en, code, parent]) {
+        return row && !isDeleted(row) && row.page === page &&
+          row.name_zh === zh && row.name_en === en && row.poisoning_chapter19 === code &&
+          (parent === null ? row.parent === null : DATA[row.parent]?.name_en === parent);
+      }
+
+      function correctedReferencePosition(row, label, language) {
+        if (!row) return -1;
+        const correction = SOURCE_REFERENCE_CORRECTIONS.find(({ source, labels }) =>
+          labels[language === "zh" ? 0 : 1] === label && matchesReferenceIdentity(row, source));
+        if (!correction) return -1;
+        const candidates = DATA.filter((candidate) => matchesReferenceIdentity(candidate, correction.target));
+        return candidates.length === 1 ? candidates[0].index : -1;
+      }
+
+      function extractReferenceRanges(value, language, row) {
         const text = String(value ?? "");
         const ranges = [];
         const markerPattern =
@@ -804,7 +835,11 @@
           }
           if (start >= text.length) continue;
 
-          let rangeEnd = referenceTargetEnd(text, start);
+          const languageIndex = language === "zh" ? 0 : 1;
+          const scoped = row && SOURCE_REFERENCE_CORRECTIONS.find(({ source, labels, plainRemainders }) =>
+            plainRemainders && text.slice(start) === labels[languageIndex] + plainRemainders[languageIndex] &&
+            matchesReferenceIdentity(row, source));
+          let rangeEnd = scoped ? start + scoped.labels[languageIndex].length : referenceTargetEnd(text, start);
           while (
             rangeEnd > start &&
             /[\s\]】。，、；;,.:：*]/u.test(text[rangeEnd - 1])
@@ -818,18 +853,21 @@
             start,
             end: rangeEnd,
             target,
-            position: locateReferenceTarget(target),
+            position: (() => {
+              const corrected = correctedReferencePosition(row, target, language);
+              return corrected >= 0 ? corrected : locateReferenceTarget(target);
+            })(),
           });
         }
 
         return ranges;
       }
 
-      function renderSeeLinks(value, terms, language, linkTag = "button") {
+      function renderSeeLinks(value, terms, language, linkTag, row) {
         const source = String(value ?? "");
         if (!source) return "";
 
-        const ranges = extractReferenceRanges(source, language);
+        const ranges = extractReferenceRanges(source, language, row);
         if (!ranges.length) return highlight(source, terms);
 
         let output = "";
@@ -931,21 +969,33 @@
         return ancestors;
       }
 
+      const DRUG_CODE_TOKEN = String.raw`[txy]\d{1,2}(?:\.[\da-z]*|\.-)?`;
+      const EXACT_DRUG_CODE = new RegExp(`^${DRUG_CODE_TOKEN}$`, "u");
+      const CODE_DELIMITER = new RegExp(
+        String.raw`(?<![^ ,;+/])(${DRUG_CODE_TOKEN})\s*([,;+/])\s*(?=${DRUG_CODE_TOKEN}(?:$|[ ,;+/]))`, "gu",
+      );
+
       function parseSearch(raw) {
         const words = [], codes = [];
-        for (const term of normalize(raw).split(" ").filter(Boolean)) {
+        const query = normalize(raw)
+          .replace(/(?<![\p{L}\p{N}])(碘|iodine)(?:\s*[-‐‑–—−]\s*)?(125|131)(?![\p{L}\p{N}])/gu, "$1 $2")
+          .replace(CODE_DELIMITER, "$1$2");
+        for (const term of query.split(" ").filter(Boolean)) {
           const pieces = term.split(/[,;+\/]+/u).filter(Boolean);
-          if (pieces.length && pieces.every((piece) => /^[txy]\d{1,2}(?:\.[\da-z]*|\.-)?$/u.test(piece))) {
+          if (pieces.length && pieces.every((piece) => EXACT_DRUG_CODE.test(piece))) {
             codes.push(...pieces);
           } else {
             words.push(term);
           }
         }
-        return { words, codes, terms: [...words, ...codes] };
+        const isotope = /^(?:碘|iodine) (125|131)$/u.exec(query)?.[1];
+        return { words, codes, isotope, terms: [...words, ...codes] };
       }
 
-      function searchScore(row, { words, codes }) {
+      function searchScore(row, { words, codes, isotope }) {
         if (isDeleted(row)) return 0;
+        if (isotope && !(row.page === 1597 && row.name_zh === isotope && row.name_en === isotope &&
+            row.poisoning_chapter19 === "T50.8" && DATA[row.parent]?.name_en === "Iodine (antiseptic, external) (tincture) NEC")) return 0;
         const direct = words.every((term) => row._search.includes(term));
         if (!direct && !((codes.length || words.some((term) => row._search.includes(term))) &&
             words.every((term) => row._search.includes(term) ||
@@ -1039,7 +1089,7 @@
 
       function renderName(row, field, terms, language, linkTag = "button") {
         const fallback = field === "name_zh" ? "（无中文名）" : "";
-        return renderField(row, field, (value) => renderSeeLinks(value || fallback, terms, language, linkTag));
+        return renderField(row, field, (value) => renderSeeLinks(value || fallback, terms, language, linkTag, row));
       }
 
       function renderCodeCell(label, row, field, terms) {

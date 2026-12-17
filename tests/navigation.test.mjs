@@ -111,3 +111,55 @@ test("see links restore the original search; malformed or stale positions fall b
     assert.match(page.summary, /找到 1 条/);
   }
 });
+
+test("source-verified English aliases and thorium spelling resolve in the built search", () => {
+  const cases = [
+    ["Oxycodone", "羟考酮", ["T40.2", "X42.-", "X62.-", "Y12.-", "Y45.0"]],
+    ["Hydroxyurea", "羟基脲", ["T45.1", "X44.-", "X64.-", "Y14.-", "Y43.3"]],
+    ["二氧化钍混悬液", "Thorium dioxide suspension", ["T50.8", "X44.-", "X64.-", "Y14.-", "Y57.5"]],
+  ];
+  for (const [query, heading, codes] of cases) {
+    const page = openPage("https://index.invalid/?q=" + encodeURIComponent(query));
+    assert.match(page.summary, /找到 1 条/);
+    const markup = page.element("results").innerHTML;
+    assert(markup.includes(heading));
+    for (const code of codes) assert(markup.includes(code), code);
+  }
+});
+
+test("restored print continuations and synonyms are searchable in the built index", () => {
+  for (const [query, heading, code] of [
+    ["Cerous oxalate", "草酸铈", "T45.0"],
+    ["Intestinal motility control drug", "肠蠕动调节药", "T47.6"],
+    ["Hydroxyamfetamine", "羟苯丙胺", "T49.5"],
+    ["Dibromopropamidine isethionate", "羟乙磺酸双溴丙脒", "T49.0"],
+    ["Nightshade deadly solanum", "茄属植物", "T62.2"],
+    ["Cefalotin", "头孢噻吩", "T36.1"],
+    ["Dialysis solution intraperitoneal", "透析溶液", "T50.3"],
+    ["长春地辛 抗肿瘤药", "Vindesine", "T45.1"],
+    ["长春西丁 脑血管扩张药", "Vinpocetine", "T46.7"],
+    ["百复佳", "Rt-PA", "T45.6"],
+  ]) {
+    const markup = openPage("https://index.invalid/?q=" + encodeURIComponent(query)).element("results").innerHTML;
+    assert(markup.includes(heading), query);
+    assert(markup.includes(code), query + " " + code);
+  }
+});
+
+test("restored print continuations resolve to original codes in the built search", () => {
+  for (const [query, heading, code] of [
+    ["Desmethylimipramine", "地昔帕明", "T43.0"],
+    ["Iodine 125", "125", "T50.8"],
+    ["Iodine 131", "131", "Y57.6"],
+    ["Dibromomannitol", "二溴甘露醇", "T45.1"],
+    ["Folinic acid", "甲酰四氢叶酸", "T45.8"],
+    ["Octatropine methylbromide", "甲溴辛托品", "T44.3"],
+    ["Acetaminophen Paracetamol", "对乙酰氨基酚", "T39.1"],
+    ["Parachlorophenol camphorated", "对氯酚", "T49.0"],
+    ["Grain alcohol", "酒精", "T51.0"],
+  ]) {
+    const markup = openPage("https://index.invalid/?q=" + encodeURIComponent(query)).element("results").innerHTML;
+    assert(markup.includes(heading), query);
+    assert(markup.includes(code), query + " " + code);
+  }
+});
