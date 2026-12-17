@@ -502,6 +502,7 @@
         return String(value ?? "")
           .normalize("NFKC")
           .toLowerCase()
+          .replace(/[‘’]/gu, "'")
           .replace(/[，、；;]+/g, ",")
           .replace(/\s+/g, " ")
           .trim();
@@ -532,8 +533,10 @@
         if (!pattern) return escapeHtml(source);
         let output = "", cursor = 0;
         // Search normalizes isotope and vitamin digits. Fold only one-unit
-        // digits here so offsets and the original typography stay intact.
-        const searchable = source.replace(/[⁰¹²³⁴-⁹₀-₉０-９]/gu, (digit) => digit.normalize("NFKC"));
+        // digits and apostrophes here so offsets and original typography stay intact.
+        const searchable = source
+          .replace(/[⁰¹²³⁴-⁹₀-₉０-９]/gu, (digit) => digit.normalize("NFKC"))
+          .replace(/[‘’]/gu, "'");
         for (const match of searchable.matchAll(new RegExp(pattern, "giu"))) {
           output += escapeHtml(source.slice(cursor, match.index)) +
             "<mark>" + escapeHtml(source.slice(match.index, match.index + match[0].length)) + "</mark>";

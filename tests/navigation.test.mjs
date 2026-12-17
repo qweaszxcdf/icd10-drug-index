@@ -356,3 +356,24 @@ test("typographical category dashes and a space after the dot preserve code sear
     assert.match(search(query).summary, /找到 0 条/, query);
   }
 });
+
+test("smart apostrophes find and highlight printed English names without changing their code matches", () => {
+  const search = query => openPage("https://index.invalid/?q=" + encodeURIComponent(query));
+  for (const [stem, rest, code, count] of [
+    ["Dakin", "solution", "T49.0", 1],
+    ["Hartmann", "solution", "T50.3", 2],
+    ["Scheele", "green", "T57.0", 3],
+  ]) {
+    const canonical = search(stem + "'s " + rest + " " + code);
+    assert.equal(canonical.summary, "找到 " + count + " 条");
+    assert.ok(canonical.element("results").innerHTML.includes("<mark>" + stem + "&#039;s</mark>"));
+    for (const apostrophe of ["’", "‘", "＇"]) {
+      const alternate = search(stem + apostrophe + "s " + rest + " " + code);
+      assert.equal(alternate.summary, canonical.summary);
+      assert.equal(alternate.element("results").innerHTML, canonical.element("results").innerHTML);
+    }
+  }
+  assert.equal(search("Dakin’s solution T50.3").summary, "找到 0 条");
+  assert.equal(search("Dakins solution").summary, "找到 0 条");
+  assert.equal(search("氦(非药用) T59.8 X47.− X67.8").summary, "找到 0 条");
+});
