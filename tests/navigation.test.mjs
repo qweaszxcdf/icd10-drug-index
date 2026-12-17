@@ -339,3 +339,20 @@ test("normalized vitamin and isotope digits highlight the printed glyphs in the 
     assert.doesNotMatch(html, /<mark>[^<]*<mark>/);
   }
 });
+
+test("typographical category dashes and a space after the dot preserve code searches", () => {
+  const search = query => openPage("https://index.invalid/?q=" + encodeURIComponent(query));
+  const baseline = search("Formalin X47.- / X67.-");
+  assert.match(baseline.summary, /找到 1 条/);
+  for (const suffix of ["X47.− / X67.–", "X47. — / X67.‐", "Ｘ４７． － / Ｘ６７．‑", "X47. - / X67. -", "X47.−+X67.–"]) {
+    const page = search("Formalin " + suffix);
+    assert.equal(page.summary, baseline.summary);
+    assert.equal(page.element("results").innerHTML, baseline.element("results").innerHTML);
+  }
+  const category = search("X47.-");
+  assert.match(category.summary, /找到 \d+ 条/);
+  assert.equal(search("X47.−").summary, category.summary);
+  for (const query of ["Formalin X44.− / X67.–", "Formalin X47.–1", "Formalin Q47.−", "氦(非药用) T59.8 X44.− X64.− Y14.−"]) {
+    assert.match(search(query).summary, /找到 0 条/, query);
+  }
+});
