@@ -1244,7 +1244,7 @@
 1605,0,二乙碳酰嗪-现译名乙胺嗪,Diethylcarbamazine,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1605,0,二乙烯,Diethylene,,,,,
 1605,1,二氧化物[二噁烷],dioxide,T52.8,X46.-,X66.-,Y16.-,
-1605,1,乙二醇[二甘醇](单乙酸盐)(单丁基乙醚)(单乙基乙醚),glycol (monoacetate) (monobutyl ether) (monoethyl ether),T52.8,X46.-,X66.-,Y16.-,
+1605,1,乙二醇[二甘醇](单乙酸盐)(单丁基乙醚)(单乙基乙醚),glycol (monoacetate) (monobutyl ether) (monoethyl ether),T52.3,X46.-,X66.-,Y16.-,
 1605,0,二乙酰吗啡[二醋吗啡],"Diamorphine, Diacetylmorphine",T40.1,X42.-,X62.-,Y12.-,Y45.0
 1605,0,二乙酰吗啡 - 现译名 二醋吗啡,Diamorphine,T40.1,X42.-,X62.-,Y12.-,Y45.0
 1605,0,二乙溴乙酰脲-现译名卡溴脲,Carbromal,T42.6,X41.-,X61.-,Y11.-,Y47.4
@@ -3671,15 +3671,14 @@
 1667,0,羟甲雄酮- 现译名 屈他雄酮,Drostanolone,T38.7,X44.-,X64.-,Y14.-,Y42.7
 1667,0,羟甲唑啉(血管收缩药),Oxymetazoline,T48.5,X44.-,X64.-,Y14.-,Y55.5
 1667,0,羟考酮[二氢羟基可待酮],Dihydrohydroxycodeinone,T40.2,X42.-,X62.-,Y12.-,Y45.0
-1667,0,羟喹啉(衍生物)NEC,Hydroxyquinoline,T37.8,X44.-,X64.-,Y14.-,Y41.8
-1667,0,羟丙酮(抗寄生虫药),Hydroxyquinoline (derivatives) NEC,T37.8,X44.-,X64.-,Y14.-,Y41.8
+1667,0,羟喹啉(衍生物)NEC(抗寄生虫药),"Hydroxyquinoline (derivatives) NEC, Oxyquinoline (derivatives)",T37.8,X44.-,X64.-,Y14.-,Y41.8
 1667,0,羟氯喹(抗疟药),Hydroxychloroquine,T37.8,X44.-,X64.-,Y14.-,Y41.8
 1667,0,羟吗啡酮[氧吗啡酮](镇痛药),Oxymorphone,T40.2,X42.-,X62.-,Y12.-,Y45.0
 1667,0,羟萘苄芬宁[灭虫宁](抗蠕虫药),Bephenium hydroxynaphthoate,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1667,0,羟哌氯丙嗪-现译名奋乃静,Perphenazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1667,0,羟芪巴脒(抗感染药),Hydroxystilbamidine,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1667,0,羟嗪(安定药),Hydroxyzine,T43.5,X41.-,X61.-,Y11.-,Y49.5
-1667,0,羟色氨酸(抗抑郁药，镇癫痈药),Oxitriptan,T43.2,X41.-,X61.-,Y11.-,Y49.2
+1667,0,羟色氨酸(抗抑郁药，镇癫痫药),Oxitriptan,T43.2,X41.-,X61.-,Y11.-,Y49.2
 1667,0,羟脱水孕酮-现译名炔孕酮,Ethisterone,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1667,0,羟乙磷酸-现译名依替膦酸,"Etidronic acid, Etidronate",T50.9,X44.-,X64.-,Y14.-,Y54.7
 1667,0,羟乙桂胺(肌肉松弛药),Idrocilamide,T42.8,X41.-,X61.-,Y11.-,Y46.8
