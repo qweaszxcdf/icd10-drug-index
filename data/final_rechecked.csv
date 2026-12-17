@@ -114,7 +114,7 @@
 1576,0,阿司匹林钙 - 现译名 钙，乙酰水杨酸甲酯,Calcium acetylsalicylate,T39.0,X40.-,X60.-,Y10.-,Y45.1
 1576,0,阿糖胞苷[胞嘧啶阿拉伯糖苷] (抗病毒药，抗肿瘤药),"Ara-C, Cytarabine, Cytosine arabinoside",T45.1,X44.-,X64.-,Y14.-,Y43.1
 1576,0,阿糖脑苷酶[阿尔葡西酶],Alglucerase,T45.3,X44.-,X64.-,Y14.-,Y43.6
-1576,0,阿糖腺苷(抗病毒药),"Adenine arabinoside, Ara-A",T37.5,X44.-,X64.-,Y14.-,Y41.5
+1576,0,阿糖腺苷(抗病毒药),"Adenine arabinoside, Ara-A, Vidarabine",T37.5,X44.-,X64.-,Y14.-,Y41.5
 1576,0,阿替卡因(局部麻醉药),Articaine,T41.3,X44.-,X64.-,Y14.-,Y48.3
 1576,0,阿替洛尔(β受体阻滞剂),Atenolol,T44.7,X43.-,X63.-,Y13.-,Y51.7
 1576,0,阿替普酶(纤维蛋白溶酶原激活药),Alteplase,T45.6,X44.-,X64.-,Y14.-,Y44.5
@@ -137,7 +137,7 @@
 1576,0,阿扎他定(抗过敏药),Azatadine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1576,0,阿扎替派(抗肿瘤药),Azatepa,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1576,0,阿扎硝唑(抗滴虫药),Azanidazole,T37.3,X44.-,X64.-,Y14.-,Y41.3
-1576,0,癌化学治疗药物方案,Cancer chemotherapy drug,T45.1,X44.-,X64.-,Y14.-,Y43.3
+1576,0,癌化学治疗药物方案,Cancer chemotherapy drug regimen,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1576,0,艾芬地尔(血管扩张药),Ifenprodil,T46.7,X44.-,X64.-,Y14.-,Y52.7
 1576,0,艾氟洛芬(抗炎镇痛药),Esflurbiprofen,T39.3,X40.-,X60.-,Y10.-,Y45.2
 1576,0,艾氏剂[阿尔德林][氯甲桥萘],Aldrin (dust),T60.1,X48.-,X68.-,Y18.-,
@@ -188,7 +188,7 @@
 1577,0,安莎霉素-现译名利福布汀,Ansamycin,T36.6,X44.-,X64.-,Y14.-,Y40.6
 1577,0,"安他唑林(抗心律失常, 抗组胺药)",Antazolin(e),T45.0,X44.-,X64.-,Y14.-,Y43.0
 1577,0,安体舒通-现译名螺内酯,Spironolactone,T50.0,X44.-,X64.-,Y14.-,Y54.1
-1578,0,安替比林[非那宗](解热镇痛药),Fenazone,T39.2,X40.-,X60.-,Y10.-,Y45.8
+1578,0,安替比林[非那宗](解热镇痛药),"Antipyrine, Phenazone, Fenazone",T39.2,X40.-,X60.-,Y10.-,Y45.8
 1578,0,安妥(α-萘硫脲),ANTU (alpha naphthylthiourea),T60.4,X48.-,X68.-,Y18.-,
 1578,0,安妥明 - 现译名 氯贝丁酯,Clofibrate,T46.6,X44.-,X64.-,Y14.-,Y52.6
 1578,0,安西奈德 - 现译名 安西缩松,Amcinonide,T49.0,X44.-,X64.-,Y14.-,Y56.0
@@ -203,7 +203,7 @@
 1578,0,氨吖啶(抗生素),Aminoacridine,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1578,0,氨苯蝶啶[三氨苯喋啶](利尿剂),Triamterene,T50.2,X44.-,X64.-,Y14.-,Y54.5
 1578,0,氨苯丁酯(局麻药),Butamben,T41.3,X44.-,X64.-,Y14.-,Y48.3
-1578,0,氨苯砜[二氨基二苯砜],"Dapsone, DADPS",T37.1,X44.-,X64.-,Y14.-,Y41.1
+1578,0,氨苯砜[二氨基二苯砜],"Dapsone, DADPS, Diaminodiphenylsulfone",T37.1,X44.-,X64.-,Y14.-,Y41.1
 1578,0,氨苯砜(抗麻风药),Diaphenylsulfone,T37.0,X44.-,X64.-,Y14.-,Y41.0
 1578,0,氨苯磺胺 NEC - 现译名 磺胺,"Sulfonamide,Sulfanilamide",T37.0,X44.-,X64.-,Y14.-,Y41.0
 1578,0,氨苯酞胺(抗真菌药),Amphotalide,T37.4,X44.-,X64.-,Y14.-,Y41.4
@@ -211,7 +211,7 @@
 1578,0,氨苯噁唑啉-现译名阿米雷司,Aminorex,T50.5,X44.-,X64.-,Y14.-,Y57.0
 1578,0,氨苄青霉素-现译名氨苄西林,Ampicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1578,0,氨苄西林[氨苄青霉素](抗生素),Ampicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
-1578,0,氨茶碱(平滑肌松弛药),Aminophylline,T48.6,X44.-,X64.-,Y14.-,Y55.6
+1578,0,氨茶碱(平滑肌松弛药),"Aminophylline, Theophyllamine",T48.6,X44.-,X64.-,Y14.-,Y55.6
 1578,0,氨蝶呤钠[白血宁],Aminopterin sodium,T45.1,X44.-,X64.-,Y14.-,Y43.1
 1578,0,氨丁三醇(酸碱平衡药),"Tromethamine, Trometamol",T50.2,X44.-,X64.-,Y14.-,Y54.5
 1578,0,氨芬酸(抗炎镇痛药),Amfenac,T39.3,X40.-,X60.-,Y10.-,Y45.3
@@ -221,7 +221,7 @@
 1578,0,氨磺丁脲[依凡诺](降血糖药),Carbutamide,T38.3,X44.-,X64.-,Y14.-,Y42.3
 1578,0,氨基苯酚,Aminophenol,T54.0,X49.-,X69.-,Y19.-,
 1578,0,氨基苯甲酸乙酯-现译名 苯佐卡因,Benzocaine,T41.3,X44.-,X64.-,Y14.-,Y48.3
-1578,0,氨基比林[匹拉米酮],Amidopyrine,T39.2,X40.-,X60.-,Y10.-,Y45.8
+1578,0,氨基比林[匹拉米酮],"Amidopyrine, Aminofenazone, Aminophen-azone, Aminopyrine",T39.2,X40.-,X60.-,Y10.-,Y45.8
 1578,0,氨基比林异丙酯,Isopropylaminophenazone,T39.2,X40.-,X60.-,Y10.-,Y45.8
 1578,0,氨基己酸(止血药),Aminocaproic acid,T45.6,X44.-,X64.-,Y14.-,Y44.3
 1578,0,氨基甲酸酯(杀虫药),Carbamate (insecticide),T60.0,X48.-,X68.-,Y18.-,
@@ -307,7 +307,7 @@
 1581,0,巴比妥类NEC,Barbiturate NEC,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1581,1,伴有镇静剂,with tranquillizer,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1581,0,巴坎西林[巴氨西林],Bacampicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
-1581,0,巴黎绿(染料),Paris green,T57.0,X49.-,X69.-,Y19.-,
+1581,0,巴黎绿(染料),"Paris green, Schweinfurth green",T57.0,X49.-,X69.-,Y19.-,
 1581,1,杀虫药,insecticide,T57.0,X48.-,X68.-,Y18.-,
 1581,0,巴龙霉素(抗生素),Paromomycin,T36.5,X44.-,X64.-,Y14.-,Y40.5
 1581,0,巴氯芬(解痉药),Baclofen,T42.8,X41.-,X61.-,Y11.-,Y46.8
@@ -364,7 +364,7 @@
 1582,0,贝诺酯[扑炎痛](抗炎镇痛药),Benorilate,T39.0,X40.-,X60.-,Y10.-,Y45.1
 1582,0,贝齐米特(镇痛药),Bezitramide,T40.4,X42.-,X62.-,Y12.-,Y45.0
 1582,0,贝托卡因(局部麻醉药),Betoxycaine,T41.3,X44.-,X64.-,Y14.-,Y48.3
-1582,0,钡(碳酸盐)(氯化物)(亚硫酸盐),Barium (carbonate),T57.8,X49.-,X69.-,Y19.-,
+1582,0,钡(碳酸盐)(氯化物)(亚硫酸盐),Barium (carbonate) (chloride)(sulfite),T57.8,X49.-,X69.-,Y19.-,
 1582,1,硫酸(钡)(药用),sulfate (medicinal),T50.8,X44.-,X64.-,Y14.-,Y57.5
 1582,1,杀虫药,pesticide,T60.4,X48.-,X68.-,Y18.-,
 1582,0,倍硫磷(杀虫药),Fenthion,T60.0,X48.-,X68.-,Y18.-,
@@ -377,9 +377,9 @@
 1582,0,倍他司汀[倍他啶](血管扩张药),Betahistine,T46.7,X44.-,X64.-,Y14.-,Y52.7
 1582,0,倍他啶-现译名倍他司汀,Betahistine,T46.7,X44.-,X64.-,Y14.-,Y52.7
 1583,0,苯,"Benzol, benzene",T52.1,X46.-,X66.-,Y16.-,
-1583,1,同种组织(乙酰)(二甲基),homologues (acetyl),T52.2,X46.-,X66.-,Y16.-,
+1583,1,同种组织(乙酰)(二甲基),homologues (acetyl) (dimethyl) (methyl) (solvent),T52.2,X46.-,X66.-,Y16.-,
 1583,1,蒸气,vapor,T52.0,X46.-,X66.-,Y16.-,
-1583,0,苯胺[阿尼林](染剂)(液体),"Aniline, Benzenamine (dye)",T65.3,X49.-,X69.-,Y19.-,
+1583,0,苯胺[阿尼林](染剂)(液体),"Aniline, Benzenamine (dye) (liquid)",T65.3,X49.-,X69.-,Y19.-,
 1583,0,苯巴氨酯(安定药),Difebarbamate,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1583,0,苯巴比妥(镇静催眠药),"Phenobarbital, Fenobarbital, Phenobarbitone, Phenemal",T42.3,X41.-,X61.-,Y11.-,Y47.0
 1583,1,伴有,with,,,,,
@@ -454,7 +454,7 @@
 1584,0,苯哌啶醋酸甲酯 - 现译名 哌甲酯,Methylphenidate,T43.6,X41.-,X61.-,Y11.-,Y49.7
 1584,0,苯哌利定(镇痛药),Phenoperidine,T40.4,X42.-,X62.-,Y12.-,Y45.0
 1584,0,苯哌利多(抗精神病药),Benperidol,T43.4,X41.-,X61.-,Y11.-,Y49.4
-1584,0,苯沙酸钙,Calcium benzamidosalicylate,T37.1,X44.-,X64.-,Y14.-,Y41.1
+1584,0,苯沙酸钙,"Calcium benzamidosalicylate, Benzoylpas calcium",T37.1,X44.-,X64.-,Y14.-,Y41.1
 1584,0,苯双甲吗啉-现译名苯甲曲秦,Phendimetrazine,T50.5,X44.-,X64.-,Y14.-,Y57.0
 1584,0,苯他西泮(精神兴奋药),Bentazepam,T42.4,X41.-,X61.-,Y11.-,Y47.1
 1584,0,苯替酪胺[苯酪肽](诊断用药),Bentiromide,T50.8,X44.-,X64.-,Y14.-,Y57.6
@@ -557,7 +557,7 @@
 1587,0,苄达酸(抗炎镇痛药),Bendazac,T39.3,X40.-,X60.-,Y10.-,Y45.3
 1587,0,苄二甲胍-现译名倍他尼定,Bethanidine,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1587,0,苄非他明(食欲抑制药),Benzfetamine,T50.5,X44.-,X64.-,Y14.-,Y57.0
-1587,0,苄氟噻嗪(利尿降压药),Bendroflumethiazide,T50.2,X44.-,X64.-,Y14.-,Y54.3
+1587,0,苄氟噻嗪(利尿降压药),"Bendroflumethiazide, Bendrofluazide",T50.2,X44.-,X64.-,Y14.-,Y54.3
 1587,0,苄环烷(解痉药),Bencyclane,T46.7,X44.-,X64.-,Y14.-,Y52.7
 1587,0,苄基[苯甲基],Benzyl,,,,,
 1587,1,(邻苄基)苯甲酸,benzoic acid,T49.0,X44.-,X64.-,Y14.-,Y56.0
@@ -640,7 +640,7 @@
 1589,0,丙酰马嗪(抗过敏药),Propiomazine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1589,0,丙亚胺-现译名雷佐生,Razoxane,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1589,0,丙氧卡因(局部麻醉药),Propoxycaine,T41.3,X44.-,X64.-,Y14.-,Y48.3
-1589,0,丙种六六六(药用的),Gamma-benzene,T49.0,X44.-,X64.-,Y14.-,Y56.0
+1589,0,丙种六六六(药用的),"Gamma-benzene hexachloride, Gamma-BHC (medicinal)",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1589,1,非药用的，蒸气,"nonmedicinal, vapor",T53.6,X46.-,X66.-,Y16.-,
 1589,0,丙种球蛋白NEC,Gamma globulin NEC,T50.9,X44.-,X64.-,Y14.-,Y59.3
 1589,0,病毒疫苗NEC,Viral vaccine NEC,T50.9,X44.-,X64.-,Y14.-,Y59.0
@@ -728,7 +728,7 @@
 1591,0,臭氧,Ozone,T59.8,X47.-,X67.-,Y17.-,
 1591,0,除草剂NEC,Herbicide NEC,T60.3,X48.-,X68.-,Y18.-,
 1591,0,除虫菊浸膏,Pyrethrum extract,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1592,0,除虫菊素，除虫菊(非药用的),"Pyrethrin, pyrethrum",T60.2,X48.-,X68.-,Y18.-,
+1592,0,除虫菊素，除虫菊(非药用的),"Pyrethrin, pyrethrum (nonmedicinal)",T60.2,X48.-,X68.-,Y18.-,
 1592,0,除虫脲,Diflubenzuron,T60.1,X48.-,X68.-,Y18.-,
 1592,0,垂体后叶,"Hypophysis, posterior",T38.8,X44.-,X64.-,Y14.-,Y42.8
 1592,0,垂体后叶素NEC,Posterior pituitary hormone NEC,T38.8,X44.-,X64.-,Y14.-,Y42.8
@@ -768,15 +768,15 @@
 1592,0,次氯酸盐,Hypochlorite,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1592,0,促蛋白合成的同类药,"Congenor, anabolic",T38.7,X44.-,X64.-,Y14.-,Y42.7
 1592,0,促蛋白合成甾类(促蛋白合成类固醇),Anabolic steroid,T38.7,X44.-,X64.-,Y14.-,Y42.7
-1592,0,促黑素细胞激素,Melanocyte-stimulating,T38.8,X44.-,X64.-,Y14.-,Y42.8
+1592,0,促黑素细胞激素,Melanocyte-stimulating hormone,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1592,0,促红细胞生成素,EPO,T45.8,X44.-,X64.-,Y14.-,Y44.1
-1593,0,促甲状腺激素,"Thyrotropic hormone, TSH",T38.8,X44.-,X64.-,Y14.-,Y42.8
-1593,0,促卵泡激素[卵泡刺激素]，人,Follicle-stimulating hormone,T38.8,X44.-,X64.-,Y14.-,Y42.8
+1593,0,促甲状腺激素,"Thyrotropic hormone, TSH, Thyreotrophic hormone, Thyrotrophin",T38.8,X44.-,X64.-,Y14.-,Y42.8
+1593,0,促卵泡激素[卵泡刺激素]，人,"Follicle-stimulating hormone [FSH], human",T38.8,X44.-,X64.-,Y14.-,Y42.8
 1593,0,促凝血酶原激酶(止血药),Thromboplastin,T45.7,X44.-,X64.-,Y14.-,Y44.3
 1593,0,促皮质素[促肾上腺皮质激素],Corticotrophin,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1593,1,长效,long-acting,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1593,1,氢氧化锌,zinc hydroxide,T38.8,X44.-,X64.-,Y14.-,Y42.8
-1593,0,促肾上腺皮质激素,Adrenocorticotrophic,T38.8,X44.-,X64.-,Y14.-,Y42.8
+1593,0,促肾上腺皮质激素,"Adrenocorticotrophic hormone, ACTH, Adrenocorticotrophin",T38.8,X44.-,X64.-,Y14.-,Y42.8
 1593,1,长效,long-acting,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1593,0,促性腺激素,Gonadotrophin,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1593,1,绒(毛)膜,chorionic,T38.8,X44.-,X64.-,Y14.-,Y42.8
@@ -805,7 +805,7 @@
 1593,0,醋克利定[喹核醇乙酸酯],Aceclidine,T44.1,X43.-,X63.-,Y13.-,Y51.1
 1593,0,醋氢可酮(血管扩张药),Thebacon,T48.3,X44.-,X64.-,Y14.-,Y55.3
 1593,0,醋羟胺酸[乙酸氧肟酸],Acetohydroxamic acid,T50.9,X44.-,X64.-,Y14.-,Y43.5
-1593,0,醋酸氟轻松-又称 氟轻松,Fluocinolone (acetonide),T49.0,X44.-,X64.-,Y14.-,Y56.0
+1593,0,醋酸氟轻松-又称 氟轻松,"Fluocinolone (acetonide), Fluocinonide",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1593,0,醋酸环己酯(香料),Cyclohexyl acetate,T52.8,X46.-,X66.-,Y16.-,
 1594,0,醋酸麦迪霉素 - 现译名 米卡霉素,Miokamycin,T36.3,X44.-,X64.-,Y14.-,Y40.3
 1594,0,醋酸乙酯,Ethyl acetate,T52.8,X46.-,X66.-,Y16.-,
@@ -833,7 +833,7 @@
 1595,0,大黄,Rhubarb,,,,,
 1595,1,酊剂，复合物,"tincture, compound",T47.2,X44.-,X64.-,Y14.-,Y53.2
 1595,1,干浸膏,dry extract,T47.2,X44.-,X64.-,Y14.-,Y53.2
-1595,0,大麻,"Marihuana, Marijuana",T40.7,X42.-,X62.-,Y12.-,Y49.6
+1595,0,大麻,"Marihuana, Marijuana, Bhang, Ganja",T40.7,X42.-,X62.-,Y12.-,Y49.6
 1595,0,大麻酚(镇吐药),Cannabinol,T40.7,X42.-,X62.-,Y12.-,Y49.6
 1595,0,大麻隆(抗焦虑药),Nabilone,T40.7,X42.-,X62.-,Y12.-,Y49.6
 1595,0,大麻属(衍生物),Cannabis (derivatives),T40.7,X42.-,X62.-,Y12.-,Y49.6
@@ -842,7 +842,7 @@
 1595,0,丹蒽醌(导泻药),"Danthron, Dantron",T47.2,X44.-,X64.-,Y14.-,Y53.2
 1595,0,单胺氧化酶抑制剂NEC,Monoamine oxidase inhibitor NEC,T43.1,X41.-,X61.-,Y11.-,Y49.1
 1595,1,肼[联胺],hydrazine,T43.1,X41.-,X61.-,Y11.-,Y49.1
-1595,0,单苯保泰松-现译名莫非布宗,Monophenylbutazone,T39.2,X40.-,X60.-,Y10.-,Y45.8
+1595,0,单苯保泰松-现译名莫非布宗,"Monophenylbutazone, Mofebutazone",T39.2,X40.-,X60.-,Y10.-,Y45.8
 1595,0,单乙醇胺,Monoethanolamine,T46.8,X44.-,X64.-,Y14.-,Y52.8
 1595,1,油酸盐(硬化药),oleate,T46.8,X44.-,X64.-,Y14.-,Y52.8
 1595,0,胆茶碱(利尿剂),Oxtriphylline,T48.6,X44.-,X64.-,Y14.-,Y55.6
@@ -853,7 +853,7 @@
 1595,1,枸橼酸二氢盐,dihydrogen citrate,T50.9,X44.-,X64.-,Y14.-,Y57.1
 1595,1,水杨酸盐,salicylate,T39.0,X40.-,X60.-,Y10.-,Y45.1
 1595,0,胆碱能(药)NEC,Cholinergic (drug)NEC,T44.1,X43.-,X63.-,Y13.-,Y51.1
-1595,1,三甲基铵丙二醇,trimethyl ammonium,T44.1,X43.-,X63.-,Y13.-,Y51.1
+1595,1,三甲基铵丙二醇,trimethyl ammonium propanediol,T44.1,X43.-,X63.-,Y13.-,Y51.1
 1595,1,肌肉紧张增强剂,muscle tone enhancer,T44.1,X43.-,X63.-,Y13.-,Y51.1
 1595,1,有机磷,organophosphorus,T44.0,X43.-,X63.-,Y13.-,Y51.0
 1595,0,胆碱酯酶活化药,Cholinesterase reactivator,T50.6,X44.-,X64.-,Y14.-,Y57.2
@@ -871,13 +871,13 @@
 1596,1,芥,mustard,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1596,1,氧化(氮)(气体),oxide (gas),T59.0,X47.-,X67.-,Y17.-,
 1596,0,氮丙啶(螯合剂),Aziridine(chelating),T54.1,X49.-,X69.-,Y19.-,
-1596,0,氮芥(抗肿瘤药),Chlormethine,T45.1,X44.-,X64.-,Y14.-,Y43.3
+1596,0,氮芥(抗肿瘤药),"Chlormethine, Mechlorethamine, Mustine",T45.1,X44.-,X64.-,Y14.-,Y43.3
 1596,0,氮芥+长春新碱+泼尼松+丙卡巴肼,MOPP (mechlorethamine + vincristine + prednisone + procarbazine),T45.1,X44.-,X64.-,Y14.-,Y43.3
 1596,0,氮烯咪胺-现译名达卡巴嗪,"Dacarbazine, DTIC",T45.1,X44.-,X64.-,Y14.-,Y43.3
 1596,0,氮草斯汀(抗组胺药),Azelastine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1596,0,道诺霉素,Daunomycin,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1596,0,低血压的NEC,Hypotensive NEC,T46.5,X44.-,X64.-,Y14.-,Y52.5
-1596,0,滴滴涕(粉尘)(杀虫药),Chlorophenothane,T60.1,X48.-,X68.-,Y18.-,
+1596,0,滴滴涕(粉尘)(杀虫药),"Chlorophenothane, DDT (dust), Clofenotane, Dicophane",T60.1,X48.-,X68.-,Y18.-,
 1596,0,狄帕洛东-现译名 地哌冬,Diperodon,T41.3,X44.-,X64.-,Y14.-,Y48.3
 1596,0,狄氏剂(蒸气),Dieldrin (vapor),T60.1,X48.-,X68.-,Y18.-,
 1596,0,敌百虫-现译名美曲膦酯,"Trichlorfon, Metrifonate",T60.0,X48.-,X68.-,Y18.-,
@@ -971,7 +971,7 @@
 1598,0,碘化,Iodinated,,,,,
 1598,1,对比剂,contrast medium,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1598,1,甘油,glycerol,T48.4,X44.-,X64.-,Y14.-,Y55.4
-1598,1,人血清白蛋白(131I),human serum albumin,T50.8,X44.-,X64.-,Y14.-,Y57.6
+1598,1,人血清白蛋白(131I),human serum albumin (¹³¹I),T50.8,X44.-,X64.-,Y14.-,Y57.6
 1598,0,碘甲磺钠(诊断用药),Methiodal sodium,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1598,0,碘卡酸(诊断用药),Iocarmic acid,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1598,0,碘克沙酸(诊断用药),"Ioxaglate, Ioxaglic acid",T50.8,X44.-,X64.-,Y14.-,Y57.5
@@ -1058,7 +1058,7 @@
 1600,0,毒芹素,Cicutoxin,T62.2,X49.-,X69.-,Y19.-,
 1600,0,毒杀芬(杀虫药),Chlorinated camphene,T53.6,X48.-,X68.-,Y18.-,
 1600,0,毒死蜱[克洛皮洛福](杀虫药),Chloropyrifos,T60.0,X48.-,X68.-,Y18.-,
-1600,0,毒素，白喉(锡克试验),"Toxin, diphtheria",T50.8,X44.-,X64.-,Y14.-,Y57.6
+1600,0,毒素，白喉(锡克试验),"Toxin, diphtheria (Schick test)",T50.8,X44.-,X64.-,Y14.-,Y57.6
 1600,0,毒物NEC,Poison NEC,T65.9,X49.-,X69.-,Y19.-,
 1600,0,毒液(蜈蚣)(昆虫)(爬行动物)(蛇),Venom (centipede) (insect)(reptile)(snake),T63.9,,,,
 1600,0,杜博酶- 现译名 短杆菌素,Tyrothricin,T49.6,X44.-,X64.-,Y14.-,Y56.6
@@ -1071,8 +1071,8 @@
 1600,0,短杆菌肽,Gramicidin,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1600,0,短小棒状杆菌菌苗(免疫增强药),Corynebacterium parvum,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1600,0,对氨苯酸二丁氨丙酯-现译名 布他卡因,Butacaine,T41.3,X44.-,X64.-,Y14.-,Y48.3
-1600,0,对氨基苯甲酸(防晒药),Aminobenzoic acid (-p),T49.3,X44.-,X64.-,Y14.-,Y56.3
-1601,0,对氨基水杨酸(抗结核药),Para-aminosalicylic Acid,T37.1,X44.-,X64.-,Y14.-,Y41.1
+1600,0,对氨基苯甲酸(防晒药),"Aminobenzoic acid (-p), Para-aminobenzoic acid",T49.3,X44.-,X64.-,Y14.-,Y56.3
+1601,0,对氨基水杨酸(抗结核药),"Para-aminosalicylic Acid, PAS, Aminosalicylic acid, Aminosalylum",T37.1,X44.-,X64.-,Y14.-,Y41.1
 1601,0,对氨马尿酸 - 现译名 氨马尿酸,Aminohippuric acid,T50.8,X44.-,X64.-,Y14.-,Y57.6
 1601,0,对比介质，放射照相术,"Contrast medium, radiography",T50.8,X44.-,X64.-,Y14.-,Y57.5
 1601,0,对草快 - 现译名 百草枯,Paraquat,T60.3,X48.-,X68.-,Y18.-,
@@ -1109,14 +1109,14 @@
 1601,0,多西拉敏[抗敏安](抗组胺药),Doxylamine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1601,0,多溴联苯（PBB）,PBB (polybrominated biphenyls),T65.8,X49.-,X69.-,Y19.-,
 1601,0,多元酯烟雾,Polyester fumes,T59.8,X47.-,X67.-,Y17.-,
-1602,0,二氨二苯砜- 现译名 氨苯砜,Diaminodiphenylsulfone,T37.1,X44.-,X64.-,Y14.-,Y41.1
+1602,0,二氨二苯砜- 现译名 氨苯砜,"Diaminodiphenylsulfone, DADPS",T37.1,X44.-,X64.-,Y14.-,Y41.1
 1602,0,二苯胺(杀虫药),Diphenylamine,T65.3,X49.-,X69.-,Y19.-,
 1602,0,二乙甲苯酰胺,Diethyltoluamide,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1602,0,二苯甲酮类[苯酮类],Benzophenones,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1602,0,二苯甲烷染料,Diphenylmethane dye,T52.1,X46.-,X66.-,Y16.-,
 1602,0,二苯甲氧哌啶-现译名 二苯拉林,Diphenylpyraline,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1602,0,二苯拉林[二苯甲氧哌啶] (抗组胺药),Diphenylpyraline,T45.0,X44.-,X64.-,Y14.-,Y43.0
-1602,0,二苯氯胂，非战争中,Diphenylchloroarsine,T57.0,X49.-,X69.-,Y19.-,
+1602,0,二苯氯胂，非战争中,"Diphenylchloroarsine, not in war",T57.0,X49.-,X69.-,Y19.-,
 1602,0,二苯马尼(抗胆碱药),Diphemanil,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1602,1,甲硫酸盐,metilsulfate,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1602,0,二苯美仑(脑功能改善药),Bifemelane,T43.2,X41.-,X61.-,Y11.-,Y49.2
@@ -1126,7 +1126,7 @@
 1602,0,二苯乙酸莨菪酯- 现译名 托巴辛,Tropacine,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1602,0,二苯茚酮[双苯茚酮](抗凝药),"Diphenadione, Diphacinone",T45.5,X44.-,X64.-,Y14.-,Y44.2
 1602,1,灭鼠剂,rodenticide,T60.4,X48.-,X68.-,Y18.-,
-1602,0,二醋吗啡[二乙酰吗啡],Diamorphine,T40.1,X42.-,X62.-,Y12.-,Y45.0
+1602,0,二醋吗啡[二乙酰吗啡],"Diamorphine, Diacetylmorphine",T40.1,X42.-,X62.-,Y12.-,Y45.0
 1602,0,二氮嗪[氯甲苯噻嗪](降压药),Diazoxide,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1602,0,二碘羟基喹啉 - 现译名 双碘喹啉,Diiodohydroxyquinoline,T37.8,X44.-,X64.-,Y14.-,Y41.8
 1602,0,二氟甲基多巴,Difluoromethyldopa,T42.8,X41.-,X61.-,Y11.-,Y46.7
@@ -1182,7 +1182,7 @@
 1603,0,二氯甲烷,Dichloromethane,T53.4,X46.-,X66.-,Y16.-,
 1603,1,蒸气,vapor,T53.4,X46.-,X66.-,Y16.-,
 1604,0,二氯甲氧苯酸-现译名麦草畏,Dicamba,T60.3,X48.-,X68.-,Y18.-,
-1604,0,二氯萘醌(农用杀真菌药),Dichlone,T60.3,X48.-,X68.-,Y18.-,
+1604,0,二氯萘醌(农用杀真菌药),"Dichlone, Dichloronaphthoquinone",T60.3,X48.-,X68.-,Y18.-,
 1604,0,二氯尼特[二氯散](抗阿米巴药),Diloxanide,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1604,0,二氯尼辛(抗炎镇痛药),Diclonixine,T39.8,X40.-,X60.-,Y10.-,Y45.8
 1604,0,二氯羟基喹啉,Dichlorhydroxyquinoline,T37.8,X44.-,X64.-,Y14.-,Y41.8
@@ -1302,8 +1302,8 @@
 1607,0,防脱落剂(防结痂),Desloughing agent,T49.4,X44.-,X64.-,Y14.-,Y56.4
 1607,0,纺锤体灭活剂,Spindle inactivator,T50.4,X44.-,X64.-,Y14.-,Y54.8
 1607,0,放射性制剂NEC,Radioactive drugNEC,T50.8,X44.-,X64.-,Y14.-,Y57.6
-1607,0,放线菌素C,Actinomycin C,T45.1,X44.-,X64.-,Y14.-,Y43.3
-1607,0,放线菌素D[更生霉素],Actinomycin D,T45.1,X44.-,X64.-,Y14.-,Y43.3
+1607,0,放线菌素C,"Actinomycin C, Cactinomycin",T45.1,X44.-,X64.-,Y14.-,Y43.3
+1607,0,放线菌素D[更生霉素],"Actinomycin D, Dactinomycin",T45.1,X44.-,X64.-,Y14.-,Y43.3
 1607,0,放线菌酮[环己酰亚胺],Cycloheximide,T60.3,X48.-,X68.-,Y18.-,
 1607,0,非巴氨酯(镇癫痫-镇静催眠药),Febarbamate,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1607,0,非类固醇性抗炎药NEC,NSAID NEC,T39.3,X40.-,X60.-,Y10.-,Y45.3
@@ -1315,7 +1315,7 @@
 1607,0,非那可明(冠脉扩张药),Fenalcomine,T46.3,X44.-,X64.-,Y14.-,Y52.3
 1607,0,非那米柳(护结核药),Fenamisal,T37.1,X44.-,X64.-,Y14.-,Y41.1
 1608,0,非那西丁[乙酰对氨苯乙醚]（解热镇痛药）,"Phenacetin, Acetophenetedin",T39.1,X40.-,X60.-,Y10.-,Y45.5
-1608,0,非那宗 - 现译名 安替比林,"Phenazone, Fenazone",T39.2,X40.-,X60.-,Y10.-,Y45.8
+1608,0,非那宗 - 现译名 安替比林,"Phenazone, Fenazone, Antipyrine",T39.2,X40.-,X60.-,Y10.-,Y45.8
 1608,0,非那佐辛(镇痛药),Phenazocine,T40.4,X42.-,X62.-,Y12.-,Y45.0
 1608,0,非奈西林[苯氧乙基青霉素],"Pheneticillin, Phenthicillin",T36.0,X44.-,X64.-,Y14.-,Y40.0
 1608,0,非脑乐-现译名氯美扎酮,Chlormezanone,T42.6,X41.-,X61.-,Y11.-,Y47.8
@@ -1445,7 +1445,7 @@
 1611,0,曲安西龙（肾上腺皮质激素类）,Triamcinolone,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1611,0,氟嗪酸-现译名 氧氟沙星,Ofloxacin,T36.8,X44.-,X64.-,Y14.-,Y40.8
 1611,0,氟轻松[氟西奈德][醋酸氟轻松],Fluocinolone (acetonide),T49.0,X44.-,X64.-,Y14.-,Y56.0
-1611,0,氟氢可的松,Fluorhydrocortisone,T50.0,X44.-,X64.-,Y14.-,Y54.0
+1611,0,氟氢可的松,"Fluorhydrocortisone, Fludrocortisone",T50.0,X44.-,X64.-,Y14.-,Y54.0
 1611,0,氟氢缩松(肾上腺皮质激素类),Fludroxycortide,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1611,0,氟溶胶,Fluorosol,T46.3,X44.-,X64.-,Y14.-,Y52.3
 1611,0,氟司必林(抗精神病药),Fluspirilene,T43.5,X41.-,X61.-,Y11.-,Y49.5
@@ -1532,8 +1532,8 @@
 1613,1,依地酸钠(钙)(解毒药),disodium edetate,T45.8,X44.-,X64.-,Y14.-,Y43.8
 1613,1,乙酰水杨酸甲酯(钙),acetylsalicylate,T39.0,X40.-,X60.-,Y10.-,Y45.1
 1613,0,钙通道阻滞剂,"Blockers, calcium-channel",T46.1,X44.-,X64.-,Y14.-,Y52.1
-1613,0,干扰素(α)(β)(γ),Interferon (alpha)(beta),T37.5,X44.-,X64.-,Y14.-,Y41.5
-1613,0,甘氨酸[氨基乙酸](衍生物),Aminoacetic acid,T50.3,X44.-,X64.-,Y14.-,Y54.6
+1613,0,干扰素(α)(β)(γ),Interferon (alpha)(beta)(gamma),T37.5,X44.-,X64.-,Y14.-,Y41.5
+1613,0,甘氨酸[氨基乙酸](衍生物),Aminoacetic acid (derivatives),T50.3,X44.-,X64.-,Y14.-,Y54.6
 1613,0,甘铋胂(抗阿米巴药),Glycobiarsol,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1613,0,甘草,"Liquorice, Glycyrrhiza extract",T48.4,X44.-,X64.-,Y14.-,Y55.4
 1613,1,浸膏,extract,T47.8,X44.-,X64.-,Y14.-,Y53.8
@@ -1606,7 +1606,7 @@
 1615,0,格隆溴铵[溴环扁吡酯](抗消化性溃疡药，抗胆碱药),"Glycopyrronium bromide, Glycopyrrolate",T44.3,X43.-,X63.-,Y13.-,Y51.3
 1615,0,格鲁米特[多睡丹](催眠药),Glutethimide,T42.6,X41.-,X61.-,Y11.-,Y47.8
 1615,0,蛤贝[贝壳类]，有毒的,"Mussel, noxious",T61.2,X49.-,X69.-,Y19.-,
-1615,0,镉(氯化物)(烟雾)(氧化物),Cadmium (chloride),T56.3,X49.-,X69.-,Y19.-,
+1615,0,镉(氯化物)(烟雾)(氧化物),Cadmium (chloride) (fumes)(oxide),T56.3,X49.-,X69.-,Y19.-,
 1615,0,铬,"Chromium, Chromic",T56.2,X49.-,X69.-,Y19.-,
 1615,1,化合物 - 见 铬酸盐,compounds - see Chromate,,,,,
 1615,1,磷酸(铬)32P,phosphate 32P,T45.1,X44.-,X64.-,Y14.-,Y43.3
@@ -1641,7 +1641,7 @@
 1616,0,骨化醇 - 现译名 维生素D₂,Calciferol,T45.2,X44.-,X64.-,Y14.-,Y54.7
 1616,0,骨化二醇(钙代谢调节药),Calcifediol,T45.2,X44.-,X64.-,Y14.-,Y54.7
 1616,0,骨化三醇(钙代谢调节药),Calcitriol,T45.2,X44.-,X64.-,Y14.-,Y54.7
-1616,0,钴(非药用)(烟雾)(工业用),Cobalt (nonmedicinal),T56.8,X49.-,X69.-,Y19.-,
+1616,0,钴(非药用)(烟雾)(工业用),Cobalt (nonmedicinal) (fumes)(industrial),T56.8,X49.-,X69.-,Y19.-,
 1616,1,药用(微量)(氯化物),medicinal (trace)(chloride),T45.8,X44.-,X64.-,Y14.-,Y44.1
 1616,0,钴胺素[钴维生素],Cobalamine,T45.2,X44.-,X64.-,Y14.-,Y44.1
 1616,0,鼓风炉气体(含有一氧化碳),Blast furnace gas (carbon monoxide from),T58,X47.-,X67.-,Y17.-,
@@ -1711,7 +1711,7 @@
 1617,0,河豚毒素,Tetradotoxin,T61.2,X49.-,X69.-,Y19.-,
 1617,0,核黄素-现译名维生素B2,Riboflavin,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1617,0,核糖霉素[力普霉素],Ribostamycin,T36.5,X44.-,X64.-,Y14.-,Y40.5
-1617,0,褐霉酸[夫西地酸](乙醇胺)(钠),Fusidate (ethanolamine),T36.8,X44.-,X64.-,Y14.-,Y40.8
+1617,0,褐霉酸[夫西地酸](乙醇胺)(钠),Fusidate (ethanolamine) (sodium),T36.8,X44.-,X64.-,Y14.-,Y40.8
 1617,0,红比霉素,Rubidomycin,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1617,0,红汞-现译名汞溴红,"Merbromin,Mercurochrome",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1617,0,红海葱(红海葱苷),Red squill (scilliroside),T60.4,X48.-,X68.-,Y18.-,
@@ -1797,15 +1797,15 @@
 1619,0,黄酮哌酯(解痉药),Flavoxate,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1619,0,黄酮酸(毛细血管保护药),Flavodic acid,T46.9,X44.-,X64.-,Y14.-,Y52.9
 1619,0,磺胺[氨苯磺胺]NEC,"Sulfanilamide, Sulfonamide NEC",T37.0,X44.-,X64.-,Y14.-,Y41.0
-1619,0,磺胺苯吡唑,Sulfaphenazole,T37.0,X44.-,X64.-,Y14.-,Y41.0
+1619,0,磺胺苯吡唑,"Sulfaphenazole, Sulphaphenazole",T37.0,X44.-,X64.-,Y14.-,Y41.0
 1619,0,磺胺苯砜钠(磺胺药),Sulfadiasulfone sodium,T37.0,X44.-,X64.-,Y14.-,Y41.0
-1619,0,磺胺吡啶(磺胺药),Sulphapyridine,T37.0,X44.-,X64.-,Y14.-,Y41.0
-1619,0,磺胺对甲氧嘧啶(磺胺药),Sulfameter,T37.0,X44.-,X64.-,Y14.-,Y41.0
+1619,0,磺胺吡啶(磺胺药),"Sulphapyridine, Sulfapyridine",T37.0,X44.-,X64.-,Y14.-,Y41.0
+1619,0,磺胺对甲氧嘧啶(磺胺药),"Sulfameter, Sulfamethoxydiazine, Sulfametoxydiazine",T37.0,X44.-,X64.-,Y14.-,Y41.0
 1619,0,磺胺多辛[周效磺胺](磺胺药),Sulfadoxine,T37.0,X44.-,X64.-,Y14.-,Y41.0
 1619,1,伴有乙胺嘧啶,with pyrimethamine,T37.2,X44.-,X64.-,Y14.-,Y41.2
 1619,0,磺胺二甲基异噁唑-现译名 磺胺异噁唑,Sulfisoxazole,T37.0,X44.-,X64.-,Y14.-,Y41.0
 1619,0,磺胺地索辛,Sulfadimethoxine,T37.0,X44.-,X64.-,Y14.-,Y41.0
-1619,0,磺胺二甲嘧啶,Sulphadimidine,T37.0,X44.-,X64.-,Y14.-,Y41.0
+1619,0,磺胺二甲嘧啶,"Sulphadimidine, Sulfamerazine",T37.0,X44.-,X64.-,Y14.-,Y41.0
 1620,0,磺胺二甲异嘧啶 - 现译名 磺胺索嘧啶,"Sulfisomidine, Sulfadimidine",T37.0,X44.-,X64.-,Y14.-,Y41.0
 1620,0,磺胺脒[克痢定](磺胺药),Sulfaguanidine,T37.0,X44.-,X64.-,Y14.-,Y41.0
 1620,0,磺胺甲二唑,Sulfamethizole,T37.0,X44.-,X64.-,Y14.-,Y41.0
@@ -1826,19 +1826,19 @@
 1620,0,磺胺普罗林,Sulfaproxyline,T37.0,X44.-,X64.-,Y14.-,Y41.0
 1620,0,磺胺噻唑,Sulfathiazole,T37.0,X44.-,X64.-,Y14.-,Y41.0
 1620,0,磺胺索嘧啶[磺胺二甲异嘧啶],"Sulfisomidine, Sulfadimidine",T37.0,X44.-,X64.-,Y14.-,Y41.0
-1620,0,磺胺噁唑(抗菌药),Sulfamethoxazole,T37.0,X44.-,X64.-,Y14.-,Y41.0
+1620,0,磺胺噁唑(抗菌药),"Sulfamethoxazole, Sulfamoxole",T37.0,X44.-,X64.-,Y14.-,Y41.0
 1620,1,伴有甲氧苄啶,with trimethoprim,T36.8,X44.-,X64.-,Y14.-,Y40.8
 1620,1,眼,eye,T49.5,X44.-,X64.-,Y14.-,Y56.5
 1620,0,磺胺西汀(磺胺药),Sulfacitine,T37.0,X44.-,X64.-,Y14.-,Y41.0
-1620,0,磺胺异噁唑[磺胺二甲基异噁唑],"Sulfafurazole, Sulphafurazole",T37.0,X44.-,X64.-,Y14.-,Y41.0
-1620,0,磺吡酮(抗痛风药),Sulfinpyrazone,T50.4,X44.-,X64.-,Y14.-,Y54.8
+1620,0,磺胺异噁唑[磺胺二甲基异噁唑],"Sulfafurazole, Sulphafurazole, Sulfisoxazole",T37.0,X44.-,X64.-,Y14.-,Y41.0
+1620,0,磺吡酮(抗痛风药),"Sulfinpyrazone, Sulphinpyrazone",T50.4,X44.-,X64.-,Y14.-,Y54.8
 1620,0,磺苄西林[硫代苯基青霉素] (抗生素),Sulbenicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1620,0,磺醋酰胺 - 现译名 磺胺醋酰,Sulfacetamide,T49.5,X44.-,X64.-,Y14.-,Y56.5
 1620,0,磺胺醋酰[磺醋酰胺](磺胺药),Sulfacetamide,T49.5,X44.-,X64.-,Y14.-,Y56.5
 1620,0,磺达嗪(抗精神病药),Sulforidazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1620,0,磺酚丁(导泻药),Sulisatin,T47.2,X44.-,X64.-,Y14.-,Y53.2
 1620,0,磺乙酸十二脂,Lauryl sulfoacetate,T49.2,X44.-,X64.-,Y14.-,Y56.2
-1620,0,磺溴酞(钠)(诊断用药),Bromsulfophthalein,T50.8,X44.-,X64.-,Y14.-,Y57.6
+1620,0,磺溴酞(钠)(诊断用药),"Bromsulfophthalein, Sulfobromphthalein, Sulfobromophthalein (sodium)",T50.8,X44.-,X64.-,Y14.-,Y57.6
 1620,0,灰黄霉素(抗生素),Griseofulvin,T36.7,X44.-,X64.-,Y14.-,Y40.7
 1620,0,回苏灵-现译名二甲弗林,Dimefline,T50.7,X44.-,X64.-,Y14.-,Y50.0
 1620,0,茴香胺,Anisidine,T65.3,X49.-,X69.-,Y19.-,
@@ -1894,7 +1894,7 @@
 1623,0,己酮可可碱(血管扩张药),Pentoxifylline,T46.7,X44.-,X64.-,Y14.-,Y52.7
 1623,0,己烷雌酚[己雌酚],Hexestrol,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1623,0,己芴溴铵[溴化己芴铵](解痉药),Hexafluronium (bromide),T48.1,X44.-,X64.-,Y14.-,Y55.1
-1623,0,己烯雌酚,"Stilboestrol, Stilbestrol",T38.5,X44.-,X64.-,Y14.-,Y42.5
+1623,0,己烯雌酚,"Stilboestrol, Stilbestrol, Diethylstilboestrol, Diethylstilbestrol, Diaethylstilboestrolum",T38.5,X44.-,X64.-,Y14.-,Y42.5
 1623,0,脊髓灰质炎疫苗(生物制品),Poliomyelitis vaccine,T50.9,X44.-,X64.-,Y14.-,Y59.0
 1623,0,季铵 - 见 四价铵,Quaternary ammonium - see Quaternary ammonium,,,,,
 1623,0,加贝酯(蛋白酶抑制药),Gabexate,T45.6,X44.-,X64.-,Y14.-,Y44.3
@@ -1949,7 +1949,7 @@
 1624,1,蒸气,vapor,T52.2,X46.-,X66.-,Y16.-,
 1624,0,甲苯胺[氨基甲苯],Toluidine,T65.8,X49.-,X69.-,Y19.-,
 1624,1,蒸气,vapor,T59.8,X47.-,X67.-,Y17.-,
-1624,0,甲苯比妥(镇静催眠药),"Mephobarbital, Phemitone",T42.3,X41.-,X61.-,Y11.-,Y47.0
+1624,0,甲苯比妥(镇静催眠药),"Mephobarbital, Phemitone, Mephebarbital, Methylphenobarbital",T42.3,X41.-,X61.-,Y11.-,Y47.0
 1624,0,甲苯醇胺(抗组胺药),Mephenhydramine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1624,0,甲苯哒唑(抗蠕虫药),Mebendazole,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1624,0,甲苯丁酯,Butyltoluene,T52.2,X46.-,X66.-,Y16.-,
@@ -1958,7 +1958,7 @@
 1624,0,甲苯噁酮-现译名托洛沙酮,Toloxatone,T42.6,X41.-,X61.-,Y11.-,Y47.8
 1624,0,甲吡酮-现译名美替拉酮,Metyrapone,T50.8,X44.-,X64.-,Y14.-,Y57.6
 1624,0,甲苄咔啉-现译名美海屈林,Mebhydrolin,T45.0,X44.-,X64.-,Y14.-,Y43.0
-1624,0,甲苄索氯铵(消毒防腐剂),Methylbenzethonium,T49.0,X44.-,X64.-,Y14.-,Y56.0
+1624,0,甲苄索氯铵(消毒防腐剂),Methylbenzethonium chloride,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1624,0,甲丙氨酯[氨甲丙二酯],Meprobamate,T43.5,X41.-,X61.-,Y11.-,Y49.5
 1624,0,甲醇(蒸气),"Methanol, Carbinol (vapor)",T51.1,X45.-,X65.-,Y15.-,
 1624,0,甲醋唑胺-现译名醋甲唑胺,Methazolamide,T50.2,X44.-,X64.-,Y14.-,Y54.2
@@ -2014,7 +2014,7 @@
 1625,0,甲硫米特(抗组胺药),Metiamide,T47.1,X44.-,X64.-,Y14.-,Y53.1
 1625,0,甲硫噻丙铵,Thiazinamium metilsulfate,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1625,0,甲硫氧嘧啶[甲基硫脲嘧啶],Methylthiouracil,T38.2,X44.-,X64.-,Y14.-,Y42.2
-1625,0,甲氯苯氧乙酸,Methylchlorophenoxyacetic,T60.3,X48.-,X68.-,Y18.-,
+1625,0,甲氯苯氧乙酸,Methylchlorophenoxyacetic acid [MCPA],T60.3,X48.-,X68.-,Y18.-,
 1625,0,甲氯芬那酸(抗炎镇痛药),Meclofenamic acid,T39.3,X40.-,X60.-,Y10.-,Y45.3
 1626,0,甲氯芬酯(精神兴奋药),Meclofenoxate,T43.6,X41.-,X61.-,Y11.-,Y49.7
 1626,0,甲氯环素,Meclocycline,T36.4,X44.-,X64.-,Y14.-,Y40.4
@@ -2026,7 +2026,7 @@
 1626,0,甲萘醌[维生素K3](止血药),"Menaphthone, Menadione",T45.7,X44.-,X64.-,Y14.-,Y44.3
 1626,1,亚硫酸氢钠,sodium bisulfite,T45.7,X44.-,X64.-,Y14.-,Y44.3
 1626,0,甲萘氢醌[甲萘二酚](止血药),Menadiol,T45.7,X44.-,X64.-,Y14.-,Y44.3
-1626,0,甲诺酮(孕激素类),Methylestrenolone,T38.5,X44.-,X64.-,Y14.-,Y42.5
+1626,0,甲诺酮(孕激素类),"Methylestrenolone, Normethandrone",T38.5,X44.-,X64.-,Y14.-,Y42.5
 1626,0,甲帕霉素-现译名美帕曲星,Mepartricin,T36.7,X44.-,X64.-,Y14.-,Y40.7
 1626,0,甲哌卡因(局部麻醉药),Mepivacaine,T41.3,X44.-,X64.-,Y14.-,Y48.3
 1626,1,硬膜外的,epidural,T41.3,X44.-,X64.-,Y14.-,Y48.3
@@ -2039,7 +2039,7 @@
 1626,0,甲醛(溶液)、气体或蒸气,"Formaldehyde (solution), gas or vapor",T59.2,X47.-,X67.-,Y17.-,
 1626,0,甲糖宁(钠)- 现译名甲苯磺丁脲,Tolbutamide (sodium),T38.3,X44.-,X64.-,Y14.-,Y42.3
 1626,0,甲烷[沼气],"Methane, Firedamp",T59.8,X47.-,X67.-,Y17.-,
-1626,0,甲戊炔醇(镇静催眠药),"Meparfynol, Methylpentynol",T42.6,X41.-,X61.-,Y11.-,Y47.8
+1626,0,甲戊炔醇(镇静催眠药),"Meparfynol, Methylpentynol, methylpenthynol, Methylparafynol",T42.6,X41.-,X61.-,Y11.-,Y47.8
 1626,0,甲烯二氧苯丙胺,Methylenedioxyamphetamine,T43.6,X41.-,X61.-,Y11.-,Y49.7
 1626,0,甲烯土霉素-现译名美他环素,Metacycline,T36.4,X44.-,X64.-,Y14.-,Y40.4
 1626,0,甲酰四氢叶酸[亚叶酸](因子)(抗贫血药),"Leucovorin (factor), Folinic acid",T45.8,X44.-,X64.-,Y14.-,Y44.1
@@ -2076,7 +2076,7 @@
 1627,0,甲状球蛋白,Thyroglobulin,T38.1,X44.-,X64.-,Y14.-,Y42.1
 1627,0,甲状腺(激素),Thyroid (hormone),T38.1,X44.-,X64.-,Y14.-,Y42.1
 1627,0,甲状腺素,Thyroxine,T38.1,X44.-,X64.-,Y14.-,Y42.1
-1627,0,甲紫[结晶紫][龙胆紫],Methylrosanilinium chloride,T49.0,X44.-,X64.-,Y14.-,Y56.0
+1627,0,甲紫[结晶紫][龙胆紫],"Methylrosanilinium chloride, Crystal violet",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1627,0,钾(盐)NEC,Potassium (salts) NEC,T50.3,X44.-,X64.-,Y14.-,Y54.9
 1627,1,氨苯甲酸(钾),aminobenzoate,T45.8,X44.-,X64.-,Y14.-,Y43.8
 1627,1,对氨水杨酸(钾),aminosalicylate,T37.1,X44.-,X64.-,Y14.-,Y41.1
@@ -2101,13 +2101,13 @@
 1628,0,钾——续前页,Potassium——continued,,,,,
 1628,1,硝酸(钾)(利尿剂),nitrate,T57.8,X49.-,X69.-,Y19.-,
 1628,1,溴化(钾)(镇静药),bromide,T42.6,X41.-,X61.-,Y11.-,Y47.4
-1628,1,亚铁氰化(钾)(药用),ferric hexacyanoferrate,T50.6,X44.-,X64.-,Y14.-,Y57.2
+1628,1,亚铁氰化(钾)(药用),ferric hexacyanoferrate (medicinal),T50.6,X44.-,X64.-,Y14.-,Y57.2
 1628,2,非药用,nonmedicinal,T65.8,X49.-,X69.-,Y19.-,
 1628,1,重铬酸(钾),bichromate,T56.2,X49.-,X69.-,Y19.-,
 1628,1,重硫酸(钾),bisulfate,T47.3,X44.-,X64.-,Y14.-,Y53.3
 1628,0,钾碱(苛性的),Potash (caustic),T54.3,X49.-,X69.-,Y19.-,
 1628,0,假麻黄碱 - 现译名 伪麻黄碱,Pseudoephedrine,T44.9,X43.-,X63.-,Y13.-,Y51.9
-1628,0,间苯二酚[雷琐辛](非药用),"Resorcin, resorcinol",T65.8,X49.-,X69.-,Y19.-,
+1628,0,间苯二酚[雷琐辛](非药用),"Resorcin, resorcinol (nonmedicinal)",T65.8,X49.-,X69.-,Y19.-,
 1628,1,药用,medicinal,T49.4,X44.-,X64.-,Y14.-,Y56.4
 1628,0,间二氮杂茚 - 现译名 苯并咪唑,Benzimidazole,T60.3,X48.-,X68.-,Y18.-,
 1628,0,间羟胺(升压药),Metaraminol,T44.4,X43.-,X63.-,Y13.-,Y51.4
@@ -2133,7 +2133,7 @@
 1628,0,胶粘剂NEC,Adhesive NEC,T65.8,X49.-,X69.-,Y19.-,
 1628,0,胶原酶[胶原蛋白醇](烧伤清创，抗表面溃疡、褥疮药),Collagenase,T49.4,X44.-,X64.-,Y14.-,Y56.4
 1628,0,焦没食子酸[连苯三酚],"Pyrogallol, Pyrogallic acid",T49.0,X44.-,X64.-,Y14.-,Y56.0
-1628,0,焦炭烟雾或气体(一氧化碳),Coke fumes or gas,T58,X47.-,X67.-,Y17.-,
+1628,0,焦炭烟雾或气体(一氧化碳),Coke fumes or gas (carbon monoxide),T58,X47.-,X67.-,Y17.-,
 1628,1,工业用,industrial use,T58,X47.-,X67.-,Y17.-,
 1628,0,焦油NEC,Tar NEC,T52.0,X46.-,X66.-,Y16.-,
 1628,1,软膏,ointment,T49.1,X44.-,X64.-,Y14.-,Y56.1
@@ -2213,12 +2213,14 @@
 1630,0,肼屈嗪[肼苯哒嗪](降压药),Hydralazine,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1630,0,净司他丁(抗肿瘤药),Zinostatin,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1630,0,静脉机能不全-现译名 脂质体-前列地尔,Lipo-alprostadil,T46.7,X44.-,X64.-,Y14.-,Y52.7
+1630,0,静脉内的,Intravenous,,,,,
 1630,1,氨基酸,amino acids,T50.9,X44.-,X64.-,Y14.-,Y57.8
 1630,1,脂混悬液,fat suspension,T50.9,X44.-,X64.-,Y14.-,Y57.8
 1630,0,静脉硬化药NEC,Venous sclerosing drug NEC,T46.8,X44.-,X64.-,Y14.-,Y52.8
 1630,0,酒精[醑剂](中性的)NEC,"Spirit(s) (neutral), Alcohol, Grain alcohol, NEC",T51.0,X45.-,X65.-,Y15.-,
 1630,1,工业用,industrial,T51.0,X45.-,X65.-,Y15.-,
 1630,1,外科用,surgical,T51.0,X45.-,X65.-,Y15.-,
+1630,1,盐的 - 见 盐酸,of salt - see Hydrochloric acid,,,,,
 1630,0,酒石酸(药用辅料),Tartaric acid,T65.8,X49.-,X69.-,Y19.-,
 1630,0,酒石酸，轻泻药,"Tartrate, laxative",T47.4,X44.-,X64.-,Y14.-,Y53.4
 1630,1,耳、鼻或咽喉,"ear, nose or throat",T49.6,X44.-,X64.-,Y14.-,Y56.6
@@ -2234,14 +2236,14 @@
 1631,0,菊糖[土木香粉],Inulin,T50.8,X44.-,X64.-,Y14.-,Y57.6
 1631,0,枸橼酸-现译名柠檬酸,Citric acid,T47.5,X44.-,X64.-,Y14.-,Y53.5
 1631,0,枸橼酸镓(诊断用药),Gallium citrate,T50.9,X44.-,X64.-,Y14.-,Y54.7
-1631,0,聚氨(基)乙醇烷基硫酸盐,Polyethanolamine alkyl,T49.2,X44.-,X64.-,Y14.-,Y56.2
+1631,0,聚氨(基)乙醇烷基硫酸盐,Polyethanolamine alkyl sulfate,T49.2,X44.-,X64.-,Y14.-,Y56.2
 1631,0,聚桂醇,Polidocanol,T46.8,X44.-,X64.-,Y14.-,Y52.8
 1631,0,聚卡波非(导泻药),Polycarbophil,T47.4,X44.-,X64.-,Y14.-,Y53.4
 1631,0,聚磷酸雌二醇(雌激素类),Polyestradiol phosphate,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1631,0,聚马醚铁(治缺铁性贫血药),Ferropolimaler,T45.4,X44.-,X64.-,Y14.-,Y44.0
 1631,0,聚明胶肽(血容量补充药),Polygeline,T45.8,X44.-,X64.-,Y14.-,Y44.7
 1631,0,聚诺昔林(抗真菌药),Polynoxylin,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1631,0,聚四氟乙烯(吸入),Polytetrafluoroethylene,T59.8,X47.-,X67.-,Y17.-,
+1631,0,聚四氟乙烯(吸入),Polytetrafluoroethylene (inhaled),T59.8,X47.-,X67.-,Y17.-,
 1631,0,聚维酮[聚乙烯吡咯酮],"Povidone, Polyvidone",T45.8,X44.-,X64.-,Y14.-,Y44.7
 1631,1,碘(消毒防腐剂),iodine,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1631,0,聚西托醇(用药辅料),Cetomacrogol,T50.9,X44.-,X64.-,Y14.-,Y57.4
@@ -2252,7 +2254,7 @@
 1632,0,咖啡,Coffee,T62.8,X49.-,X69.-,Y19.-,
 1632,0,咖啡因(利尿剂，中枢兴奋药),Caffeine,T43.6,X41.-,X61.-,Y11.-,Y50.2
 1632,0,卡巴胆碱[碳酰胆碱](拟胆碱药),Carbachol,T44.1,X43.-,X63.-,Y13.-,Y51.1
-1632,0,卡巴克络(水杨酸盐)(磺化钠),Carbazochrome (salicylate),T49.4,X44.-,X64.-,Y14.-,Y56.4
+1632,0,卡巴克络(水杨酸盐)(磺化钠),Carbazochrome (salicylate) (sodium sulfonate),T49.4,X44.-,X64.-,Y14.-,Y56.4
 1632,0,卡巴立[甲氨甲酸萘酯](杀虫药),"Carbaril, Carbaryl",T60.0,X48.-,X68.-,Y18.-,
 1632,0,卡巴明树脂[羧丙烯胺],Carbacrylamine (resin),T50.3,X44.-,X64.-,Y14.-,Y54.6
 1632,0,卡巴匹林钙(解热镇痛药),Carbasalate calcium,T39.0,X40.-,X60.-,Y10.-,Y45.1
@@ -2365,7 +2367,7 @@
 1634,1,吩噻嗪,phenothiazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1634,0,抗静脉曲张药,Antivaricose drug,T46.8,X44.-,X64.-,Y14.-,Y52.8
 1634,0,抗菌素 NEC - 现译名 抗生素,Antibiotic NEC,T36.9,X44.-,X64.-,Y14.-,Y40.9
-1634,0,抗狂犬病超免疫血清,Antirabies hyperimmune,T50.9,X44.-,X64.-,Y14.-,Y59.3
+1634,0,抗狂犬病超免疫血清,Antirabies hyperimmune serum,T50.9,X44.-,X64.-,Y14.-,Y59.3
 1634,0,抗利尿激素,Antidiuretic hormone,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1634,0,抗毛滴虫药,Antitrichomonal drug,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1634,0,抗真菌药,Antifungal,,,,,
@@ -2374,7 +2376,7 @@
 1634,1,抗生素（全身性）,antibiotic (systemic),T36.7,X44.-,X64.-,Y14.-,Y40.7
 1634,1,消毒剂，局部,"disinfectant, local",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1634,0,抗(人)免疫球蛋白D,Anti-D immunoglobulin (human),T50.9,X44.-,X64.-,Y14.-,Y59.3
-1634,0,抗D免疫球蛋白,Anti-D immunoglobulin,T50.9,X44.-,X64.-,Y14.-,Y59.3
+1634,0,抗D免疫球蛋白,Anti-D immunoglobulin (human),T50.9,X44.-,X64.-,Y14.-,Y59.3
 1634,0,抗敏安-现译名多西拉敏,Doxylamine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1634,0,抗尿钾排泄药,Antikaliuretic,T50.3,X44.-,X64.-,Y14.-,Y54.6
 1634,0,抗凝血药NEC,Anticoagulant NEC,T45.5,X44.-,X64.-,Y14.-,Y44.2
@@ -2383,7 +2385,7 @@
 1635,1,嘧啶衍生物,pyrimidine derivative,T37.2,X44.-,X64.-,Y14.-,Y41.2
 1635,1,预防用药NEC,prophylactic NEC,T37.2,X44.-,X64.-,Y14.-,Y41.2
 1635,0,抗帕金森病药 NEC,Antiparkinsonism drug NEC,T42.8,X41.-,X61.-,Y11.-,Y46.7
-1635,0,抗贫血(药)(制剂),Anti-anemic (drug),T45.8,X44.-,X64.-,Y14.-,Y44.9
+1635,0,抗贫血(药)(制剂),Anti-anemic (drug) (preparation),T45.8,X44.-,X64.-,Y14.-,Y44.9
 1635,0,抗破伤风免疫球蛋白,Antitetanus immunoglobulin,T50.9,X44.-,X64.-,Y14.-,Y59.3
 1635,0,抗强直药 NEC,Antirigidity drug NEC,T42.8,X41.-,X61.-,Y11.-,Y46.8
 1635,0,抗人体淋巴细胞球蛋白,"AHLG, Anti-human",T50.9,X44.-,X64.-,Y14.-,Y59.3
@@ -2511,12 +2513,12 @@
 1637,0,喹西特(抗疟药),Quinocide,T37.2,X44.-,X64.-,Y14.-,Y41.2
 1637,0,喹乙宗(利尿剂),Quinethazone,T50.2,X44.-,X64.-,Y14.-,Y54.5
 1637,0,昆虫(螫伤)，有毒的,"Insect (sting), venomous",T63.4,,,,
-1638,0,六六六[六氯环己烷](杀虫药),"HCH, Hexachlorocyclohexane",T53.6,X46.-,X66.-,Y16.-,
+1638,0,六六六[六氯环己烷](杀虫药),"HCH, Hexachlorocyclohexane, BHC",T53.6,X46.-,X66.-,Y16.-,
 1638,1,非药用(蒸气),nonmedicinal (vapor),T53.6,X46.-,X66.-,Y16.-,
 1638,1,药用,medicinal,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1638,0,六甲密胺(抗肿瘤药),Hexamethylmelamine,T45.1,X44.-,X64.-,Y14.-,Y43.3
+1638,0,六甲密胺(抗肿瘤药),"Hexamethylmelamine, Altretamine",T45.1,X44.-,X64.-,Y14.-,Y43.3
 1638,0,六甲溴铵[溴己双铵](降血压药),Hexamethonium bromide,T44.2,X43.-,X63.-,Y13.-,Y51.2
-1638,0,六氯苯(蒸气),Hexachlorobenzene,T60.3,X48.-,X68.-,Y18.-,
+1638,0,六氯苯(蒸气),"Hexachlorobenzene, HCB (vapor)",T60.3,X48.-,X68.-,Y18.-,
 1638,0,六氯酚(消毒防腐剂),Hexachlorophene,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1638,0,六氯环己烷- 现译名六六六,Hexachlorocyclohexane,T53.6,X46.-,X66.-,Y16.-,
 1638,0,六氢苯,Hexahydrobenzol,T52.8,X46.-,X66.-,Y16.-,
@@ -2574,7 +2576,7 @@
 1639,2,雌激素,estrogen,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1639,1,雄激素性,androgenic,T38.7,X44.-,X64.-,Y14.-,Y42.7
 1639,1,同化激素,anabolic,T38.7,X44.-,X64.-,Y14.-,Y42.7
-1639,0,冷冻气体(含氯氟烃),Refrigerant gas,T53.5,X46.-,X66.-,Y16.-,
+1639,0,冷冻气体(含氯氟烃),Refrigerant gas (chlorofluorocarbon),T53.5,X46.-,X66.-,Y16.-,
 1639,1,不含氯氟烃,not chlorofluorocarbon,T59.8,X47.-,X67.-,Y17.-,
 1639,0,离子交换树脂,Ion exchange resin,,,,,
 1639,1,肠道,intestinal,T47.8,X44.-,X64.-,Y14.-,Y53.8
@@ -2646,7 +2648,7 @@
 1641,0,邻二氯苯,Orthodichlorobenzene,T53.7,X46.-,X66.-,Y16.-,
 1641,0,邻氯苯丁胺- 现译名 氯特胺,Clortermine,T50.5,X44.-,X64.-,Y14.-,Y57.0
 1641,0,邻氯青霉素 -现译名 氯唑西林,Cloxacillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
-1641,0,林旦(杀虫药)(非药用)(蒸气),Lindane (insecticide),T53.6,X46.-,X66.-,Y16.-,
+1641,0,林旦(杀虫药)(非药用)(蒸气),Lindane (insecticide) (nonmedicinal)(vapor),T53.6,X46.-,X66.-,Y16.-,
 1641,1,药用,medicinal,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1641,0,林可霉素[洁霉素],Lincomycin,T36.8,X44.-,X64.-,Y14.-,Y40.8
 1641,0,膦[磷化氢],Phosphine,T57.1,X49.-,X69.-,Y19.-,
@@ -2750,7 +2752,7 @@
 1643,1,氯贝酸(铝),clofibrate,T46.6,X44.-,X64.-,Y14.-,Y52.6
 1643,1,氯化(铝),chloride,T49.2,X44.-,X64.-,Y14.-,Y56.2
 1643,1,氢氧化(铝)(凝胶)[胃舒平],hydroxide (gel),T47.1,X44.-,X64.-,Y14.-,Y53.1
-1643,1,氢氧化镁碳酸(铝)凝胶,hydroxide-magnesium,T47.1,X44.-,X64.-,Y14.-,Y53.1
+1643,1,氢氧化镁碳酸(铝)凝胶,hydroxide-magnesium carb. gel,T47.1,X44.-,X64.-,Y14.-,Y53.1
 1643,1,鞣酸(铝),tannate,T47.6,X44.-,X64.-,Y14.-,Y53.6
 1643,1,双(阿司匹林(铝)),bis (acetylsalicylate),T39.0,X40.-,X60.-,Y10.-,Y45.1
 1643,1,双醋酸(铝),diacetate,T49.2,X44.-,X64.-,Y14.-,Y56.2
@@ -2769,7 +2771,7 @@
 1644,1,漂白剂,bleach,T54.3,X49.-,X69.-,Y19.-,
 1644,1,释放剂NEC,releasing agents NEC,T59.4,X47.-,X67.-,Y17.-,
 1644,1,消毒剂,disinfectant,T59.4,X47.-,X67.-,Y17.-,
-1644,0,氯胺T钠(消毒防腐剂),Tosylchloramide sodium,T49.8,X44.-,X64.-,Y14.-,Y56.8
+1644,0,氯胺T钠(消毒防腐剂),"Tosylchloramide sodium, Chloramine (-T)",T49.8,X44.-,X64.-,Y14.-,Y56.8
 1644,0,氯胺酮(麻醉药),Ketamine,T41.2,X44.-,X64.-,Y14.-,Y48.2
 1644,0,氯巴占(安定药),Clobazam,T42.4,X41.-,X61.-,Y11.-,Y47.1
 1644,0,氯贝胺(降血脂药),Clofibride,T46.6,X44.-,X64.-,Y14.-,Y52.6
@@ -2778,7 +2780,7 @@
 1644,0,氯贝酸,Clotibric acid,T46.6,X44.-,X64.-,Y14.-,Y52.6
 1644,0,氯贝特-现译名氯贝丁酯,Clofibrate,T46.6,X44.-,X64.-,Y14.-,Y52.6
 1644,0,氯倍他索(肾上腺皮质激素类),"Clobetasol, Clobetasone",T49.0,X44.-,X64.-,Y14.-,Y56.0
-1644,0,氯苯,"Chlorobenzene, chlorobenzol",T53.7,X46.-,X66.-,Y16.-,
+1644,0,氯苯,"Chlorobenzene, chlorobenzol, Chlorbenzene, chlorbenzol",T53.7,X46.-,X66.-,Y16.-,
 1644,0,氯苯氨啶(抗肿瘤药),Metoprine,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1644,0,氯苯胺,Chloroaniline,T53.7,X49.-,X69.-,Y19.-,
 1644,0,氯苯醇酸铵乙酯(扩瞳药，睫状肌麻痹药),Lachesine,T49.5,X44.-,X64.-,Y14.-,Y56.5
@@ -2810,7 +2812,7 @@
 1645,0,氯丁醇-现译名 三氯叔丁醇,"Chlorobutanol, Chlorbutol",T42.6,X41.-,X61.-,Y11.-,Y47.2
 1645,0,氯丁替诺(镇咳药),Clobutinol,T48.3,X44.-,X64.-,Y14.-,Y55.3
 1645,0,氯二甲酚(消毒防腐剂),Chloroxylenol,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1645,0,氯二甲箭毒,Dimethyltubocurarinium,T48.1,X44.-,X64.-,Y14.-,Y55.1
+1645,0,氯二甲箭毒,Dimethyltubocurarinium chloride,T48.1,X44.-,X64.-,Y14.-,Y55.1
 1645,0,氯二乙基苯甲酰胺,Chlordiethyl benzamide,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1645,0,氯法齐明(抗麻风、抗结核药),Clofazimine,T37.1,X44.-,X64.-,Y14.-,Y41.1
 1645,0,氯仿(烟雾)(蒸气),Chloroform (fumes)(vapor),T53.1,X46.-,X66.-,Y16.-,
@@ -2877,8 +2879,8 @@
 1646,0,氯硫磷(杀虫药),Chlorthion,T60.0,X48.-,X68.-,Y18.-,
 1646,0,氯马克仑(抗抑郁药),Clomacran,T43.0,X41.-,X61.-,Y11.-,Y49.0
 1646,0,氯马斯汀[克立马丁](抗组胺药),Clemastine,T45.0,X44.-,X64.-,Y14.-,Y43.0
-1646,0,氯霉素,Chloramphenicol,T36.2,X44.-,X64.-,Y14.-,Y40.2
-1646,0,氯美噻唑(镇静催眠药),Chlormethiazole,T42.6,X41.-,X61.-,Y11.-,Y47.8
+1646,0,氯霉素,"Chloramphenicol, Chloramphenicolum, Cloramfenicol",T36.2,X44.-,X64.-,Y14.-,Y40.2
+1646,0,氯美噻唑(镇静催眠药),"Chlormethiazole, Clomethiazole",T42.6,X41.-,X61.-,Y11.-,Y47.8
 1646,0,氯美辛(抗炎镇痛药),Clometacin,T39.3,X40.-,X60.-,Y10.-,Y45.3
 1646,0,氯美扎酮[芬那露][非脑乐],Chlormezanone,T42.6,X41.-,X61.-,Y11.-,Y47.8
 1646,0,氯米芬[克罗米酚](抗不育药),Clomifene,T38.5,X44.-,X64.-,Y14.-,Y42.5
@@ -2910,7 +2912,7 @@
 1647,0,氯醛甜菜碱(镇静催眠药),Cloral betaine,T42.6,X41.-,X61.-,Y11.-,Y47.2
 1647,0,氯噻平(抗精神病药),Clotiapine,T43.5,X41.-,X61.-,Y11.-,Y49.5
 1647,0,氯噻嗪(利尿剂),"Chlorothiazide, Saluretic",T50.2,X44.-,X64.-,Y14.-,Y54.3
-1647,0,氯噻酮(利尿剂),Chlortalidone,T50.2,X44.-,X64.-,Y14.-,Y54.5
+1647,0,氯噻酮(利尿剂),"Chlortalidone, Chlorthalidone",T50.2,X44.-,X64.-,Y14.-,Y54.5
 1647,0,氯噻西泮(安定药),Clotiazepam,T42.4,X41.-,X61.-,Y11.-,Y47.1
 1647,0,氯麝酚(杀菌药),Chlorothymol,T49.4,X44.-,X64.-,Y14.-,Y56.4
 1647,0,氯鼠酮(灭鼠药),Chlorophacinone,T60.4,X48.-,X68.-,Y18.-,
@@ -2925,7 +2927,7 @@
 1647,0,氯烯雌醚(雌激素类),Chlorotrianisene,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1647,0,氯硝柳胺(抗蠕虫药),Niclosamide,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1647,0,氯硝西泮(抗惊厥药),Clonazepam,T42.4,X41.-,X61.-,Y11.-,Y47.1
-1647,0,氯溴甲烷(灭火剂),Chlorobromomethane,T53.6,X46.-,X66.-,Y16.-,
+1647,0,氯溴甲烷(灭火剂),Chlorobromomethane (fire extinguisher),T53.6,X46.-,X66.-,Y16.-,
 1647,0,氯烟贝特(降血脂药),Ronifibrate,T46.6,X44.-,X64.-,Y14.-,Y52.6
 1648,0,氯乙苯噁嗪-现译名依替福嗪,Etifoxine,T42.6,X41.-,X61.-,Y11.-,Y47.8
 1648,0,氯乙啡啶(蒸气),Ethidium chloride (vapor),T59.8,X46.-,X66.-,Y16.-,
@@ -3031,7 +3033,7 @@
 1650,0,麦角副酸二乙酰胺,LSD,T40.8,X42.-,X62.-,Y12.-,Y49.6
 1650,0,麦角钙化醇- 现译名维生素D2,Ergocalciferol,T45.2,X44.-,X64.-,Y14.-,Y54.7
 1650,0,麦角托辛-现译名麦角新碱,Ergotocine,T48.0,X44.-,X64.-,Y14.-,Y55.0
-1650,0,麦角新碱[麦角托辛](子宫收缩药),"Ergometrine, Ergotocine",T48.0,X44.-,X64.-,Y14.-,Y55.0
+1650,0,麦角新碱[麦角托辛](子宫收缩药),"Ergometrine, Ergotocine, Ergonovine",T48.0,X44.-,X64.-,Y14.-,Y55.0
 1650,0,麦角酸二乙胺(致幻剂),Lysergic acid diethylamide,T40.8,X42.-,X62.-,Y12.-,Y49.6
 1650,0,麦角乙脲-现译名利舒脲,Lisuride,T42.8,X41.-,X61.-,Y11.-,Y46.7
 1650,0,麦拉乳酸(抗原虫药),Myralact,T49.0,X44.-,X64.-,Y14.-,Y56.0
@@ -3044,7 +3046,7 @@
 1650,0,毛花洋地黄苷,Lanatosides,T46.0,X44.-,X64.-,Y14.-,Y52.0
 1650,0,毛细管活性药NEC,Capillary-active drug NEC,T46.9,X44.-,X64.-,Y14.-,Y52.9
 1650,0,"茅草枯[2,2-二氯丙酸](钠)",Dalapon (sodium),T60.3,X48.-,X68.-,Y18.-,
-1650,0,玫瑰红钠(131I),Rose bengal sodium,T50.8,X44.-,X64.-,Y14.-,Y57.6
+1650,0,玫瑰红钠(131I),Rose bengal sodium (¹³¹I),T50.8,X44.-,X64.-,Y14.-,Y57.6
 1650,0,梅坎米胺-现译名美卡拉明,Mecamylamine,T44.2,X43.-,X63.-,Y13.-,Y51.2
 1650,0,"煤(一氧化碳,产生于)",Coal (carbon monoxide from),T58,X47.-,X67.-,Y17.-,
 1650,1,焦油,tar,T49.1,X44.-,X64.-,Y14.-,Y56.1
@@ -3087,7 +3089,7 @@
 1651,0,美拉鲁利[莫鲁来](利尿剂),Meralluride,T50.2,X44.-,X64.-,Y14.-,Y54.5
 1651,0,美拉胂醇(抗感染药),Melarsoprol,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1651,0,美拉胂钾,Melarsonyl potassium,T37.3,X44.-,X64.-,Y14.-,Y41.3
-1651,0,美蓝-现译名亚甲蓝,Methylthionine chloride,T50.6,X44.-,X64.-,Y14.-,Y57.2
+1651,0,美蓝-现译名亚甲蓝,"Methylthionine chloride, Methylthioninium chloride",T50.6,X44.-,X64.-,Y14.-,Y57.2
 1651,0,美利曲辛(抗抑郁药),Melitracen,T43.0,X41.-,X61.-,Y11.-,Y49.0
 1651,0,美洛西林(抗生素),Mezlocillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1651,0,美帕曲星[甲帕霉素](抗生素),Mepartricin,T36.7,X44.-,X64.-,Y14.-,Y40.7
@@ -3136,7 +3138,7 @@
 1652,0,美西律[脉律定](抗心律失常药),Mexiletine,T46.2,X44.-,X64.-,Y14.-,Y52.2
 1652,0,美西麦角(抗蠕虫药),Methysergide,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1652,0,美雄醇(雄激素，同化激素类),Methandriol,T38.7,X44.-,X64.-,Y14.-,Y42.7
-1652,0,美雄诺龙(雄激素，同化激素类),"Mestanolone,Metandienone",T38.7,X44.-,X64.-,Y14.-,Y42.7
+1652,0,美雄诺龙(雄激素，同化激素类),"Mestanolone,Metandienone, Methandienone, Methandrostenolone",T38.7,X44.-,X64.-,Y14.-,Y42.7
 1652,0,美雄烷(抗肿瘤药),Mepitiostane,T38.7,X44.-,X64.-,Y14.-,Y42.7
 1652,0,美远志糖浆,Senega syrup,T48.4,X44.-,X64.-,Y14.-,Y55.4
 1653,0,镁NEC,Magnesium NEC,T56.8,X49.-,X69.-,Y19.-,
@@ -3191,16 +3193,16 @@
 1654,0,免疫制剂,Immunological agent,T50.9,X44.-,X64.-,Y14.-,Y59.9
 1654,1,特指的NEC,specified NEC,T50.9,X44.-,X64.-,Y14.-,Y59.8
 1654,0,灭草隆,Monuron,T60.3,X48.-,X68.-,Y18.-,
-1654,0,灭虫宁-现译名羟萘苄芬宁,Bephenium,T37.4,X44.-,X64.-,Y14.-,Y41.4
+1654,0,灭虫宁-现译名羟萘苄芬宁,Bephenium hydroxynaphthoate,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1654,0,灭滴灵-现译名 甲硝唑,Metronidazole,T37.8,X44.-,X64.-,Y14.-,Y41.8
 1654,0,灭菌丹,Folpet,T60.3,X48.-,X68.-,Y18.-,
 1654,0,灭鼠剂NEC,Rodenticide NEC,T60.4,X48.-,X68.-,Y18.-,
 1654,0,灭鼠优,Pyriminil,T60.4,X48.-,X68.-,Y18.-,
 1654,0,灭蚁灵[全氯五环癸烷](杀昆虫药),Mirex,T60.1,X48.-,X68.-,Y18.-,
 1654,0,明矾(药用),Alum (medicinal),T49.4,X44.-,X64.-,Y14.-,Y56.4
-1654,1,非药用(铵)(钾),nonmedicinal(ammonium),T56.8,X49.-,X69.-,Y19.-,
+1654,1,非药用(铵)(钾),nonmedicinal(ammonium) (potassium),T56.8,X49.-,X69.-,Y19.-,
 1654,0,蘑菇，有毒的,"Mushroom, noxious",T62.0,X49.-,X69.-,Y19.-,
-1654,0,莫非布宗[单苯保泰松](抗炎药),Monophenylbutazone,T39.2,X40.-,X60.-,Y10.-,Y45.8
+1654,0,莫非布宗[单苯保泰松](抗炎药),"Monophenylbutazone, Mofebutazone",T39.2,X40.-,X60.-,Y10.-,Y45.8
 1654,0,莫鲁来-现译名美拉鲁利,Meralluride,T50.2,X44.-,X64.-,Y14.-,Y54.5
 1654,0,莫罗单抗-CD3-现译名 鼠源 CD3 单克隆抗体,Muromonab-CD3,T45.1,X44.-,X64.-,Y14.-,Y43.4
 1654,0,莫米松(肾上腺皮质激素类),Mometasone,T49.0,X44.-,X64.-,Y14.-,Y56.0
@@ -3214,7 +3216,7 @@
 1654,0,莫西芬辛(抗震颤麻痹药),Moxifensine,T43.2,X41.-,X61.-,Y11.-,Y49.2
 1654,0,莫西赛利(血管扩张药),"Moxisylyte,Thymoxamine",T46.7,X44.-,X64.-,Y14.-,Y52.7
 1654,0,墨斯卡灵-现译名美司卡林,Mescaline,T40.9,X42.-,X62.-,Y12.-,Y49.6
-1654,0,牡蛎，有毒的，非细菌,"Shellfish, noxious",T61.2,X49.-,X69.-,Y19.-,
+1654,0,牡蛎，有毒的，非细菌,"Shellfish, noxious, Nonbacterial",T61.2,X49.-,X69.-,Y19.-,
 1654,0,木材防腐剂,Wood preservatives,T60.9,X48.-,X68.-,Y18.-,
 1654,0,木醇或酒精,Wood alcohol or spirit,T51.1,X45.-,X65.-,Y15.-,
 1654,0,木瓜酶[番木瓜酶],Papain,T47.5,X44.-,X64.-,Y14.-,Y53.5
@@ -3243,12 +3245,12 @@
 1655,1,碘泊酸(钠),iopodate,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1655,1,淀粉硫酸(钠),amylosulfate,T47.8,X44.-,X64.-,Y14.-,Y53.8
 1655,1,靛胭脂(用于肾功能试验),indigotin disulfonate,T50.8,X44.-,X64.-,Y14.-,Y57.6
-1655,1,多羟基铝单碳酸(钠),polyhydroxyaluminium,T47.1,X44.-,X64.-,Y14.-,Y53.1
+1655,1,多羟基铝单碳酸(钠),polyhydroxyaluminium monocarbonate,T47.1,X44.-,X64.-,Y14.-,Y53.1
 1655,1,泛影(钠)(诊断用药),amidotrizoate,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1655,1,放射性高锝酸(钠)Tc99m,pertechnetate Tc99m,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1655,1,夫西地酸(钠),fusidate,T36.8,X44.-,X64.-,Y14.-,Y40.8
-1655,1,氟乙酸(钠)(杀鼠药),monofluoroacetate,T60.1,X48.-,X68.-,Y18.-,
-1655,1,氟乙酸(钠)(粉尘)(杀虫药),fluoroacetate (dust),T60.4,X48.-,X68.-,Y18.-,
+1655,1,氟乙酸(钠)(杀鼠药),monofluoroacetate (pesticide),T60.1,X48.-,X68.-,Y18.-,
+1655,1,氟乙酸(钠)(粉尘)(杀虫药),fluoroacetate (dust) (pesticide),T60.4,X48.-,X68.-,Y18.-,
 1655,1,高硼酸(钠)(非药用)NEC,perborate (nonmedicinal) NEC,T65.8,X49.-,X69.-,Y19.-,
 1655,2,药用,medicinal,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1655,1,铬酸(钠),chromate,T65.8,X49.-,X69.-,Y19.-,
@@ -3284,7 +3286,7 @@
 1656,1,匹可硫酸(钠),picosulfate,T47.2,X44.-,X64.-,Y14.-,Y53.2
 1656,1,偏硅酸(钠),metasilicate,T65.8,X49.-,X69.-,Y19.-,
 1656,1,葡萄糖酸二羟铝(钠),glucaldrate,T47.1,X44.-,X64.-,Y14.-,Y53.1
-1656,1,葡萄糖酸锑(钠),antimony gluconate,T37.3,X44.-,X64.-,Y14.-,Y41.3
+1656,1,葡萄糖酸锑(钠),"antimony gluconate, stibogluconate",T37.3,X44.-,X64.-,Y14.-,Y41.3
 1656,1,羟丁酸(钠),oxybate,T41.2,X44.-,X64.-,Y14.-,Y48.2
 1656,1,氢氧化(钠),hydroxide,T54.3,X49.-,X69.-,Y19.-,
 1656,1,氰化(钠),cyanide,T65.0,X49.-,X69.-,Y19.-,
@@ -3297,7 +3299,7 @@
 1656,1,双泛酰铁,dipantoyl ferrate,T45.8,X44.-,X64.-,Y14.-,Y44.0
 1656,1,水杨酸(钠),salicylate,T39.0,X40.-,X60.-,Y10.-,Y45.1
 1656,1,碳酸(钠)NEC,carbonate NEC,T54.3,X49.-,X69.-,Y19.-,
-1656,1,碳酸氢(钠)(抗酸药),bicarbonate,T47.1,X44.-,X64.-,Y14.-,Y53.1
+1656,1,碳酸氢(钠)(抗酸药),"bicarbonate, hydrogen carbonate",T47.1,X44.-,X64.-,Y14.-,Y53.1
 1656,1,铁依地酸(钠),feredetate,T45.8,X44.-,X64.-,Y14.-,Y44.0
 1656,1,硝普(钠),nitroprusside,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1656,1,硝酸(钠)(氧化剂),nitrate (oxidizing agent),T65.8,X49.-,X69.-,Y19.-,
@@ -3314,7 +3316,7 @@
 1657,1,重铬酸(钠),bichromate,T57.8,X49.-,X69.-,Y19.-,
 1657,0,奶蓟素-现译名 水飞蓟素,Silymarin,T50.9,X44.-,X64.-,Y14.-,Y57.1
 1657,0,萘(氯化的),Naphthalene (chlorinated),T60.1,X48.-,X68.-,Y18.-,
-1657,1,杀虫药或蛀虫驱除药,insecticide or moth,T60.1,X48.-,X68.-,Y18.-,
+1657,1,杀虫药或蛀虫驱除药,insecticide or moth repellent,T60.1,X48.-,X68.-,Y18.-,
 1657,1,蒸气,vapor,T60.1,X48.-,X68.-,Y18.-,
 1657,0,萘胺,Naphthylamine,T65.8,X49.-,X69.-,Y19.-,
 1657,0,萘丁美酮(抗炎镇痛药),Nabumetone,T39.3,X40.-,X60.-,Y10.-,Y45.3
@@ -3346,7 +3348,7 @@
 1657,0,尼阿拉米- 现译名尼亚拉胺,Nialamide,T43.1,X41.-,X61.-,Y11.-,Y49.1
 1657,0,尼芬那宗(解热镇痛药),Nifenazone,T39.2,X40.-,X60.-,Y10.-,Y45.8
 1657,0,尼氟酸(抗炎镇痛药),Niflumic acid,T39.3,X40.-,X60.-,Y10.-,Y45.3
-1658,0,尼古丁(杀虫药)(喷雾)(硫酸盐),Nicotine (insecticide),T60.2,X48.-,X68.-,Y18.-,
+1658,0,尼古丁(杀虫药)(喷雾)(硫酸盐),Nicotine (insecticide) (spray)(sulfate) NEC,T60.2,X48.-,X68.-,Y18.-,
 1658,1,烟草产生的,from tobacco,T65.2,X49.-,X69.-,Y19.-,
 1658,0,尼卡地平(血管扩张药),Nicardipine,T46.1,X44.-,X64.-,Y14.-,Y52.1
 1658,0,尼可地尔(冠脉扩张药),Nicorandil,T46.3,X44.-,X64.-,Y14.-,Y52.3
@@ -3412,11 +3414,11 @@
 1659,0,诺乙雄龙(雄激素，同化激素类),Norethandrolone,T38.7,X44.-,X64.-,Y14.-,Y42.7
 1659,0,诺孕烯酮(孕激素类),Norgestrienone,T38.4,X44.-,X64.-,Y14.-,Y42.4
 1660,0,欧薄荷(油),Peppermint (oil),T47.5,X44.-,X64.-,Y14.-,Y53.5
-1660,0,欧车前亲水胶,Psyllium hydrophilic,T47.4,X44.-,X64.-,Y14.-,Y53.4
+1660,0,欧车前亲水胶,Psyllium hydrophilic mucilloid,T47.4,X44.-,X64.-,Y14.-,Y53.4
 1660,0,欧夹竹桃苷,Oleandrin,T46.0,X44.-,X64.-,Y14.-,Y52.0
 1660,0,偶氮苯烟,Azobenzene smoke,T65.8,X48.-,X68.-,Y18.-,
 1660,0,偶氮蓝-现译名伊文思蓝,Evans blue,T50.8,X44.-,X64.-,Y14.-,Y57.6
-1660,0,偶合雌激素物质,Conjugated estrogenic,T38.5,X44.-,X64.-,Y14.-,Y42.5
+1660,0,偶合雌激素物质,Conjugated estrogenic substances,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1661,0,帕地马酯(防晒药),Padimate,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1661,0,帕吉林(降压药),Pargyline,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1661,0,帕拉米松(肾上腺皮质激素类),Paramethasone,T38.0,X44.-,X64.-,Y14.-,Y42.0
@@ -3448,7 +3450,7 @@
 1661,0,哌嗪(抗蠕虫药),Piperazine,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1661,0,哌氰嗪(抗精神病药),Periciazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1661,0,哌沙酯(抗焦虑药，抗胆碱药),Pipethanate,T44.3,X43.-,X63.-,Y13.-,Y51.3
-1661,0,哌替啶[度冷丁](镇痛药),"Pethidine, Isonipecaine",T40.4,X42.-,X62.-,Y12.-,Y45.0
+1661,0,哌替啶[度冷丁](镇痛药),"Pethidine, Isonipecaine, Meperidine",T40.4,X42.-,X62.-,Y12.-,Y45.0
 1661,0,哌西他嗪(抗精神病药),Piperacetazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1661,0,哌异丙肼(抗抑郁药),Safrazine,T43.1,X41.-,X61.-,Y11.-,Y49.1
 1661,0,哌唑嗪(降压药),Prazosin,T44.6,X43.-,X63.-,Y13.-,Y51.6
@@ -3473,7 +3475,7 @@
 1662,0,喷他脒[戊双脒](抗感染药),Pentamidine,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1662,0,喷他佐辛(镇痛药),Pentazocine,T40.4,X42.-,X62.-,Y12.-,Y45.0
 1662,0,喷替茶碱[己可可碱],Pentifylline,T46.7,X44.-,X64.-,Y14.-,Y52.7
-1662,0,喷托维林[咳必清](镇咳药),Carbetapentane,T48.3,X44.-,X64.-,Y14.-,Y55.3
+1662,0,喷托维林[咳必清](镇咳药),"Carbetapentane, Pentoxyverine",T48.3,X44.-,X64.-,Y14.-,Y55.3
 1662,0,喷雾(气雾剂),Spray (aerosol),T65.9,X49.-,X69.-,Y19.-,
 1662,1,特指内含物 - 见特指的物质,specified content - see specific substance,,,,,
 1662,0,硼,Boron,T57.8,X49.-,X69.-,Y19.-,
@@ -3495,7 +3497,7 @@
 1662,0,铍(化合物),Beryllium (compounds),T56.7,X49.-,X69.-,Y19.-,
 1662,0,匹氨西林(抗生素),Pivampicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1662,0,匹考哌林(镇咳药),Picoperine,T48.3,X44.-,X64.-,Y14.-,Y55.3
-1662,0,匹拉米酮-现译名氨基比林,"Amidopyrine, Aminofenazone",T39.2,X40.-,X60.-,Y10.-,Y45.8
+1662,0,匹拉米酮-现译名氨基比林,"Amidopyrine, Aminofenazone, Aminophenazone, Aminopyrine",T39.2,X40.-,X60.-,Y10.-,Y45.8
 1662,0,匹鲁卡品-现译名毛果芸香碱,Pilocarpine,T44.1,X43.-,X63.-,Y13.-,Y51.1
 1662,0,匹美噻吨,Pimethixene,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1662,0,匹美西林(抗生素),Pivmecillinam,T36.0,X44.-,X64.-,Y14.-,Y40.0
@@ -3509,7 +3511,7 @@
 1663,0,偏二氯乙烯,Vinylidene chloride,T65.8,X49.-,X69.-,Y19.-,
 1663,0,漂白剂,Bleach,T54.9,X49.-,X69.-,Y19.-,
 1663,0,漂白剂(药用),Bleaching agent (medicinal),T49.4,X44.-,X64.-,Y14.-,Y56.4
-1663,0,嘌呤类似物(抗肿瘤的),Purine analogue,T45.1,X44.-,X64.-,Y14.-,Y43.1
+1663,0,嘌呤类似物(抗肿瘤的),Purine analogue (antineoplastic),T45.1,X44.-,X64.-,Y14.-,Y43.1
 1663,0,苹婆(属),Sterculia,T47.4,X44.-,X64.-,Y14.-,Y53.4
 1663,0,泼尼卡酯(肾上腺皮质激素类),Prednicarbate,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1663,0,泼尼立定,Prednylidene,T38.0,X44.-,X64.-,Y14.-,Y42.0
@@ -3608,11 +3610,11 @@
 1665,1,"公用设施产生的(为烹饪, 取暖,或照明)","from utility (for cooking, heating, or lighting)",T58,X47.-,X67.-,Y17.-,
 1665,1,鼓风炉,blast furnace,T58,X47.-,X67.-,Y17.-,
 1665,1,火炉,stove,T58,X47.-,X67.-,Y17.-,
-1665,1,机动车辆排出的，非运输中,"motor exhaust, not",T58,X47.-,X67.-,Y17.-,
+1665,1,机动车辆排出的，非运输中,"motor exhaust, not in transit",T58,X47.-,X67.-,Y17.-,
 1665,1,家用的,domestic,T58,X47.-,X67.-,Y17.-,
 1665,1,芥子，非战争中,"mustard, not in war",T59.8,X47.-,X67.-,Y17.-,
 1665,1,"空气污染物, 未特指来源或类型的","Air contaminants, source or type not specified",T59.9,X47.-,X67.-,Y17.-,
-1665,1,冷冻的(含氯氟烃),refrigerant,T53.5,X47.-,X67.-,Y17.-,
+1665,1,冷冻的(含氯氟烃),refrigerant (chlorofluorocarbon),T53.5,X47.-,X67.-,Y17.-,
 1665,2,不含氯氟烃,not chlorofluorocarbon,T59.8,X47.-,X67.-,Y17.-,
 1665,1,氯,chlorine,T59.4,X47.-,X67.-,Y17.-,
 1665,1,麻醉的,anesthetic,T41.0,X44.-,X64.-,Y14.-,Y48.0
@@ -3789,7 +3791,7 @@
 1669,0,曲金刚胺(抗病毒药),Tromantadine,T37.5,X44.-,X64.-,Y14.-,Y41.5
 1669,0,曲克芦丁[维生素P4],Troxerutin,T46.9,X44.-,X64.-,Y14.-,Y52.9
 1669,0,曲磷胺(抗肿瘤药),Trofosfamide,T45.1,X44.-,X64.-,Y14.-,Y43.3
-1669,0,曲硫嗪[三甲硫苯嗪][舒美吗啉],"Tritiozine, Trithiozine",T44.3,X43.-,X63.-,Y13.-,Y51.3
+1669,0,曲硫嗪[三甲硫苯嗪][舒美吗啉],"Tritiozine, Trithiozine, Sulmetozine",T44.3,X43.-,X63.-,Y13.-,Y51.3
 1670,0,曲洛司坦(肾上腺皮质激素类),Trilostane,T38.9,X44.-,X64.-,Y14.-,Y42.9
 1670,0,曲马多(镇痛药),Tramadol,T40.4,X42.-,X62.-,Y12.-,Y45.0
 1670,0,曲马唑啉(血管收缩药),Tramazoline,T48.5,X44.-,X64.-,Y14.-,Y55.5
@@ -3806,7 +3808,7 @@
 1670,0,曲匹地尔(冠脉扩张药),Trapidil,T46.3,X44.-,X64.-,Y14.-,Y52.3
 1670,0,曲普利啶(抗组胺药),Triprolidine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1670,0,曲司氯铵(解痉药),Trospium chloride,T44.3,X43.-,X63.-,Y13.-,Y51.3
-1670,0,曲他胺[三乙烯亚胺三嗪],Tretamine,T45.1,X44.-,X64.-,Y14.-,Y43.3
+1670,0,曲他胺[三乙烯亚胺三嗪],"Tretamine, Triethylenemelamine",T45.1,X44.-,X64.-,Y14.-,Y43.3
 1670,0,曲托喹酚(平喘药),Tretoquinol,T48.6,X44.-,X64.-,Y14.-,Y55.6
 1670,0,曲托喹啉[酞茂异喹](抗组胺药),Tritoqualine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1670,0,曲张静脉复原药,Varicose reduction drug,T46.8,X44.-,X64.-,Y14.-,Y52.8
@@ -3818,18 +3820,18 @@
 1670,0,屈他维林[氢喹维林](解痉药),Drotaverine,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1670,0,屈他雄酮[羟甲雄酮](雄激素类),Drostanolone,T38.7,X44.-,X64.-,Y14.-,Y42.7
 1670,0,祛痰药NEC,Expectorant NEC,T48.4,X44.-,X64.-,Y14.-,Y55.4
-1670,0,祛下呼吸道粘痰药,Sputum viscosity-lowering,T48.4,X44.-,X64.-,Y14.-,Y55.4
+1670,0,祛下呼吸道粘痰药,Sputum viscosity-lowering drug,T48.4,X44.-,X64.-,Y14.-,Y55.4
 1670,0,去氨加压素(抗利尿剂),Desmopressin,T38.8,X44.-,X64.-,Y14.-,Y42.8
-1670,0,去甘草甜素甘草浸膏,Deglycyrrhizinized extract,T48.4,X44.-,X64.-,Y14.-,Y55.4
+1670,0,去甘草甜素甘草浸膏,Deglycyrrhizinized extract of liquorice,T48.4,X44.-,X64.-,Y14.-,Y55.4
 1670,0,去甲氨基比林-现译名安乃近,Noramidopyrine,T39.2,X40.-,X60.-,Y10.-,Y45.8
 1670,0,去甲苯福林(升压药),Norfenefrine,T44.4,X43.-,X63.-,Y13.-,Y51.4
 1670,0,去甲丙咪嗪-现译名地昔帕明,Desmethylimipramine,T43.0,X41.-,X61.-,Y11.-,Y49.0
-1670,0,去甲睾酮-现译名诺龙,Nortestosterone,T38.7,X44.-,X64.-,Y14.-,Y42.7
+1670,0,去甲睾酮-现译名诺龙,Nortestosterone (furanpropionate),T38.7,X44.-,X64.-,Y14.-,Y42.7
 1670,0,去甲金霉素[地美环素](抗生素),Demethylchlortetracycline,T36.4,X44.-,X64.-,Y14.-,Y40.4
 1670,0,去甲羟安定-现译名奥沙西泮,Oxazepam,T42.4,X41.-,X61.-,Y11.-,Y47.1
-1670,0,去甲肾上腺素[降肾上腺素],"Levarterenol, Noradrenaline",T44.4,X43.-,X63.-,Y13.-,Y51.4
+1670,0,去甲肾上腺素[降肾上腺素],"Levarterenol, Noradrenaline, Norepinephrine",T44.4,X43.-,X63.-,Y13.-,Y51.4
 1670,0,去甲替林(抗抑郁药),Nortriptyline,T43.0,X41.-,X61.-,Y11.-,Y49.0
-1670,0,去甲伪麻黄碱,Cathine,T50.5,X44.-,X64.-,Y14.-,Y57.0
+1670,0,去甲伪麻黄碱,"Cathine, Norpseudoephedrine",T50.5,X44.-,X64.-,Y14.-,Y57.0
 1671,0,去甲西泮(安定药),Nordazepam,T42.4,X41.-,X61.-,Y11.-,Y47.1
 1671,0,去甲氧基柔红霉素,Idarubicin,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1671,0,去甲氧利血平 -现译名 地舍平,Deserpidine,T46.5,X44.-,X64.-,Y14.-,Y52.5
@@ -3854,14 +3856,14 @@
 1671,0,全氯五环癸烷 - 现译名 灭蚁灵,Mirex,T60.1,X48.-,X68.-,Y18.-,
 1671,0,全血(人),Whole blood (human),T45.8,X44.-,X64.-,Y14.-,Y44.6
 1671,0,醛甾酮[醛固酮](肾上腺皮质激素类),Aldosterone,T50.0,X44.-,X64.-,Y14.-,Y54.0
-1671,0,炔雌醇，乙炔雌二醇,Ethinylestradiol,T38.5,X44.-,X64.-,Y14.-,Y42.5
+1671,0,炔雌醇，乙炔雌二醇,"Ethinylestradiol, ethinyloestradiol",T38.5,X44.-,X64.-,Y14.-,Y42.5
 1671,1,伴有,with,,,,,
 1671,2,炔诺酮,norethisterone,T38.4,X44.-,X64.-,Y14.-,Y42.4
 1671,2,左炔诺孕酮,levonorgestrel,T38.4,X44.-,X64.-,Y14.-,Y42.4
 1671,0,炔己蚁胺(催眠药),Ethinamate,T42.6,X41.-,X61.-,Y11.-,Y47.8
-1671,0,炔诺醇(孕激素类),"Ethynodiol, Etinodiol",T38.4,X44.-,X64.-,Y14.-,Y42.4
+1671,0,炔诺醇(孕激素类),"Ethynodiol, Etinodiol, Etynodiol",T38.4,X44.-,X64.-,Y14.-,Y42.4
 1671,1,伴有双醋美雌醇,with mestranol diacetate,T38.4,X44.-,X64.-,Y14.-,Y42.4
-1671,0,炔诺孕酮(孕激素类),"Norgestrel, Norethindrone",T38.4,X44.-,X64.-,Y14.-,Y42.4
+1671,0,炔诺孕酮(孕激素类),"Norgestrel, Norethindrone, Norethisterone (acetate) (enantate)",T38.4,X44.-,X64.-,Y14.-,Y42.4
 1671,1,伴有炔雌醇,with ethinylestradiol,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1671,0,炔孕酮(孕激素类),Ethisterone,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1672,0,燃料,Fuel,,,,,
@@ -3884,7 +3886,7 @@
 1672,0,人生长激素,HGH (human growth hormone),T38.8,X44.-,X64.-,Y14.-,Y42.8
 1672,0,壬苯醇醚(表面活性药),Nonoxinol,T49.8,X44.-,X64.-,Y14.-,Y56.8
 1672,0,壬二酸[杜鹃花酸],Azelaic acid,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1672,0,壬基苯氧(聚乙氧基乙醇),Nonylphenoxy,T49.8,X44.-,X64.-,Y14.-,Y56.8
+1672,0,壬基苯氧(聚乙氧基乙醇),Nonylphenoxy (polyethoxyethanol),T49.8,X44.-,X64.-,Y14.-,Y56.8
 1672,0,溶剂，工业用NEC,"Solvent, industrial NEC",T52.9,X46.-,X66.-,Y16.-,
 1672,0,溶解(结)石药,Stone-dissolvingdrug,T50.9,X44.-,X64.-,Y14.-,Y57.8
 1672,0,溶菌酶(粘多糖分解酶),Lysozyme,T49.0,X44.-,X64.-,Y14.-,Y56.0
@@ -3896,7 +3898,7 @@
 1672,0,鞣酸石榴碱,Pelletierine tannate,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1672,0,肉，有毒的,"Meat, noxious",T62.8,X49.-,X69.-,Y19.-,
 1672,0,肉豆蔻醚,Myristicin,T65.8,X49.-,X69.-,Y19.-,
-1672,0,肉毒杆菌抗毒素(甲、乙型),Botulinus antitoxin,T50.9,X44.-,X64.-,Y14.-,Y59.3
+1672,0,肉毒杆菌抗毒素(甲、乙型),"Botulinus antitoxin (type A, B)",T50.9,X44.-,X64.-,Y14.-,Y59.3
 1672,0,乳果糖(导泻药),Lactulose,T47.3,X44.-,X64.-,Y14.-,Y53.3
 1672,0,乳酸,Lactic acid,T49.8,X44.-,X64.-,Y14.-,Y56.8
 1672,0,乳酸林格液,Ringer (lactate) solution,T50.3,X44.-,X64.-,Y14.-,Y54.6
@@ -3953,7 +3955,7 @@
 1674,1,疫苗，包括百日咳,"vaccine, including pertussis",T50.9,X44.-,X64.-,Y14.-,Y58.6
 1674,0,三硫磷[卡波硫磷](杀虫药),Carbophenothion,T60.0,X48.-,X68.-,Y18.-,
 1675,0,三氯丙烷,Trichloropropane,T53.6,X46.-,X66.-,Y16.-,
-1675,0,三氯醋酸,Trichloroacetic acid,T54.2,X49.-,X69.-,Y19.-,
+1675,0,三氯醋酸,"Trichloroacetic acid, trichloracetic acid,TCA",T54.2,X49.-,X69.-,Y19.-,
 1675,1,药用,medicinal,T49.4,X44.-,X64.-,Y14.-,Y56.4
 1675,0,三氯氮芥(抗肿瘤药),Trichlormethine,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1675,0,三氯氟甲烷[氟利昂11]NEC,Trichlorofluoromethane NEC,T53.5,X46.-,X66.-,Y16.-,
@@ -3965,7 +3967,7 @@
 1675,0,三氯叔丁醇[氯丁醇](局麻药，镇静催眠药),Chlorobutanol,T42.6,X41.-,X61.-,Y11.-,Y47.2
 1675,0,三氯乙醛-现译名水合氯醛,Chloral,T42.6,X41.-,X61.-,Y11.-,Y47.2
 1675,0,三氯乙烷,Trichloroethane,T53.2,X46.-,X66.-,Y16.-,
-1675,0,三氯乙烯,Trichloroethylene,T53.2,X46.-,X66.-,Y16.-,
+1675,0,三氯乙烯,"Trichloroethylene, Trichlorethylene",T53.2,X46.-,X66.-,Y16.-,
 1675,1,蒸气NEC,vapor NEC,T41.0,X44.-,X64.-,Y14.-,
 1675,0,三嗪(除草剂),Triazine (herbicide),T60.3,X48.-,X68.-,Y18.-,
 1675,0,三氢化砷(气体)-现译名胂,Arsine (gas),T57.0,X49.-,X69.-,Y19.-,
@@ -3993,7 +3995,7 @@
 1675,1,副交感神经阻滞药,parasympatholytic,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1675,1,抗感染药,anti-infective,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1675,1,神经节阻滞药,ganglion blocking,T44.2,X43.-,X63.-,Y13.-,Y51.2
-1676,0,四磷酸六乙酯[六乙基四磷酸],Hexaethyl tetraphosphate,T60.0,X48.-,X68.-,Y18.-,
+1676,0,四磷酸六乙酯[六乙基四磷酸],"Hexaethyl tetraphosphate, HETP",T60.0,X48.-,X68.-,Y18.-,
 1676,0,四氯二苯并-对-二噁英,TCDD,T65.8,X49.-,X69.-,Y19.-,
 1676,0,四氯二苯砜(杀恙虫疥虫药),Tetradifon,T60.8,X48.-,X68.-,Y18.-,
 1676,0,四氯二氰苯(杀菌药),Chlorothalonil,T60.3,X48.-,X68.-,Y18.-,
@@ -4001,14 +4003,14 @@
 1676,0,四氯噻嗪(利尿剂),Teclothiazide,T50.2,X44.-,X64.-,Y14.-,Y54.3
 1676,0,四氯乙烷,Tetrachloroethane,T53.3,X46.-,X66.-,Y16.-,
 1676,1,蒸气,vapor,T53.3,X46.-,X66.-,Y16.-,
-1676,0,四氯乙烯(液体),Tetrachloroethylene (liquid),T53.3,X46.-,X66.-,Y16.-,
+1676,0,四氯乙烯(液体),"Tetrachloroethylene (liquid), Perchloroethylene, Tetrachlorethylene",T53.3,X46.-,X66.-,Y16.-,
 1676,1,药用(抗蠕虫药),medicinal,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1676,1,蒸气,vapor,T53.3,X46.-,X66.-,Y16.-,
 1676,0,四米唑(抗蠕虫药),Tetramisole,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1676,0,四喃唑嗪 -现译名 特拉唑嗪,Terazosin,T44.6,X43.-,X63.-,Y13.-,Y51.6
 1676,0,四氢大麻酚,Tetrahydrocannabinol,T40.7,X42.-,X62.-,Y12.-,Y49.6
 1676,0,四氢呋喃,Tetrahydrofuran,T52.8,X46.-,X66.-,Y16.-,
-1676,0,四氢化萘,Tetrahydronaphthalene,T52.8,X46.-,X66.-,Y16.-,
+1676,0,四氢化萘,"Tetrahydronaphthalene, Tetralin",T52.8,X46.-,X66.-,Y16.-,
 1676,0,四氢西泮(安定药),Tetrazepam,T42.4,X41.-,X61.-,Y11.-,Y47.1
 1676,0,四氢唑林(血管收缩药),"Tetrahydrozoline,Tetryzoline",T49.5,X44.-,X64.-,Y14.-,Y56.5
 1676,0,四烯甲萘醌[维生素K2](止血药),"Menatetrenone,Menaquinone",T45.7,X44.-,X64.-,Y14.-,Y44.3
@@ -4020,9 +4022,9 @@
 1676,0,四乙基二硫代焦磷酸酯(有机磷杀虫药),TEPP,T60.0,X48.-,X68.-,Y18.-,
 1676,0,四乙氯铵,Tetrylammonium chloride,T44.2,X43.-,X63.-,Y13.-,Y51.2
 1676,0,四唑硫蒽酮(过敏介质阻释药),Doxantrazole,T48.6,X44.-,X64.-,Y14.-,Y55.6
-1676,0,十氢化萘(萘烷),Decahydronaphthalene,T52.8,X46.-,X66.-,Y16.-,
+1676,0,十氢化萘(萘烷),"Decahydronaphthalene, Decalin, Dekalin",T52.8,X46.-,X66.-,Y16.-,
 1676,0,十烃季铵(溴化物),Decamethonium (bromide),T48.1,X44.-,X64.-,Y14.-,Y55.1
-1676,0,十一烯酸(衍生物)(抗真菌药),Undecylenic [Undecenoic],T49.0,X44.-,X64.-,Y14.-,Y56.0
+1676,0,十一烯酸(衍生物)(抗真菌药),Undecylenic [Undecenoic] acid (derivatives),T49.0,X44.-,X64.-,Y14.-,Y56.0
 1676,0,撒利汞-现译名汞撒利,Mersalyl,T50.2,X44.-,X64.-,Y14.-,Y54.5
 1676,0,萨罗[水杨酸苯酯],Salol,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1676,0,塞克硝唑(抗阿米巴药),Secnidazole,T37.3,X44.-,X64.-,Y14.-,Y41.3
@@ -4046,7 +4048,7 @@
 1677,0,噻萘普汀(抗抑郁药),Tianeptine,T43.0,X41.-,X61.-,Y11.-,Y49.0
 1677,0,噻帕米(冠脉扩张药),Tiapamil,T46.1,X44.-,X64.-,Y14.-,Y52.1
 1677,0,噻哌溴铵(抗胆碱药),Timepidium bromide,T44.3,X43.-,X63.-,Y13.-,Y51.3
-1677,0,噻替派(抗肿瘤药),Thiotepa,T45.1,X44.-,X64.-,Y14.-,Y43.3
+1677,0,噻替派(抗肿瘤药),"Thiotepa, Triethylenethiophosphoramide",T45.1,X44.-,X64.-,Y14.-,Y43.3
 1677,0,赛庚啶(抗组胺药),Cyproheptadine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1677,0,赛克立明(抗震颤麻痹药),Cycrimine,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1677,0,赛克力嗪(抗吐剂),Cyclizine,T45.0,X44.-,X64.-,Y14.-,Y43.0
@@ -4065,7 +4067,7 @@
 1677,1,有机氯,organochlorine,T60.1,X48.-,X68.-,Y18.-,
 1677,0,杀精子剂,Spermicide,T49.8,X44.-,X64.-,Y14.-,Y56.8
 1677,0,杀裂殖体剂(血)(组织),Schizontozide (blood)(tissue),T37.2,X44.-,X64.-,Y14.-,Y41.2
-1677,0,杀真菌剂 NEC(非药用),Fungicide NEC,T60.3,X48.-,X68.-,Y18.-,
+1677,0,杀真菌剂 NEC(非药用),Fungicide NEC (nonmedicinal),T60.3,X48.-,X68.-,Y18.-,
 1677,0,沙丁胺醇[舒喘灵],"Salbutamol, Albuterol",T48.6,X44.-,X64.-,Y14.-,Y55.6
 1677,0,沙可来新[溶肉瘤素](抗肿瘤药),Sarcolysin,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1677,0,沙拉新(降压药),Saralasin,T46.5,X44.-,X64.-,Y14.-,Y52.5
@@ -4077,7 +4079,7 @@
 1678,0,山楂浸膏,Crataegus extract,T46.0,X44.-,X64.-,Y14.-,Y52.0
 1678,0,伤寒-副伤寒疫苗,Typhoid-paratyphoid vaccine,T50.9,X44.-,X64.-,Y14.-,Y58.1
 1678,0,商陆(任何部分)(中药),Pokeweed (any part),T62.2,X49.-,X69.-,Y19.-,
-1678,0,烧窑气体或蒸气(一氧化碳),Kiln gas or vapor,T58,X47.-,X67.-,Y17.-,
+1678,0,烧窑气体或蒸气(一氧化碳),Kiln gas or vapor (carbon monoxide),T58,X47.-,X67.-,Y17.-,
 1678,0,蛇毒液或咬伤,Snake venom or bite,T63.0,,,,
 1678,1,血凝酶,hemocoagulase,T45.7,X44.-,X64.-,Y14.-,Y44.3
 1678,0,蛇根混合碱 - 现译名 阿舍西隆,Alseroxylon,T46.5,X44.-,X64.-,Y14.-,Y52.5
@@ -4085,7 +4087,7 @@
 1678,0,舍雷肽酶(蛋白分解酶),Serrapeptase,T45.3,X44.-,X64.-,Y14.-,Y43.6
 1678,0,舍莫瑞林(生长素释放素),Sermorelin,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1678,0,麝香草酚(抗菌、抗真菌驱虫药),Thymol,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1678,0,砷[砒霜]，砷剂(化合物)(粉尘),"Arsenic, arsenicals NEC",T57.0,X48.-,X68.-,Y18.-,
+1678,0,砷[砒霜]，砷剂(化合物)(粉尘),"Arsenic, arsenicals NEC (compounds)(dust)(vapor)",T57.0,X48.-,X68.-,Y18.-,
 1678,0,砷酸铅,Arsenate of lead,T57.0,X48.-,X68.-,Y18.-,
 1678,0,神经毒气，非战争中,"Nerve gas, not in war",T59.9,X47.-,X67.-,Y17.-,
 1678,0,神经肌肉阻断药,Neuromuscular blocking drug,T48.1,X44.-,X64.-,Y14.-,Y55.1
@@ -4116,7 +4118,7 @@
 1678,1,液体(药用),liquid (medicinal),T47.4,X44.-,X64.-,Y14.-,Y53.4
 1678,2,非药用,nonmedicinal,T52.0,X46.-,X66.-,Y16.-,
 1679,0,石棉,Asbestos,T57.8,X49.-,X69.-,Y19.-,
-1679,0,石脑油(油漆匠)(石油),Naphtha (painters'),T52.0,X46.-,X66.-,Y16.-,
+1679,0,石脑油(油漆匠)(石油),Naphtha (painters') (petroleum),T52.0,X46.-,X66.-,Y16.-,
 1679,1,溶剂,solvent,T52.0,X46.-,X66.-,Y16.-,
 1679,1,蒸气,vapor,T52.0,X46.-,X66.-,Y16.-,
 1679,0,石炭酸（见苯酚）,Carbolic acid (see Phenol),T54.0,X49.-,X69.-,Y19.-,
@@ -4134,7 +4136,7 @@
 1679,0,食物，食品，有毒的，非细菌的，NEC,"Food, foodstuffs, noxious, nonbacterial, NEC",T62.9,X49.-,X69.-,Y19.-,
 1679,0,食欲抑制剂(中枢的),Anorexiant (central),T50.5,X44.-,X64.-,Y14.-,Y57.0
 1679,0,莳罗子(中药),Dill,T47.5,X44.-,X64.-,Y14.-,Y53.5
-1679,0,士的宁(非药用)(杀虫药)(盐),Strychnine (nonmedicinal),T65.1,X49.-,X69.-,Y19.-,
+1679,0,士的宁(非药用)(杀虫药)(盐),Strychnine (nonmedicinal) (pesticide) (salts),T65.1,X49.-,X69.-,Y19.-,
 1679,1,药用,medicinal,T48.2,X44.-,X64.-,Y14.-,Y55.2
 1679,0,视黄醇- 现译名 维生素A,"Retinol, Axerophthol",T45.2,X44.-,X64.-,Y14.-,Y57.7
 1679,0,视黄酸(角质溶解药),Retinoic acid,T49.0,X44.-,X64.-,Y14.-,Y56.0
@@ -4142,7 +4144,7 @@
 1679,1,特指的NEC,specified NEC,T49.2,X44.-,X64.-,Y14.-,Y56.2
 1679,0,兽脂,Grease,T65.8,X49.-,X69.-,Y19.-,
 1679,0,叔丁喘宁素- 现译名特布他林,Terbutaline,T48.6,X44.-,X64.-,Y14.-,Y55.6
-1679,0,舒巴坦[青霉素烷砜酸],Sulbactam,T36.0,X44.-,X64.-,Y14.-,Y40.0
+1679,0,舒巴坦[青霉素烷砜酸](β内酰胺酶抑制药),Sulbactam,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1679,0,舒苯汀(消毒防腐剂),Sulbentine,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1679,0,舒必利(抗精神病药，镇吐药),Sulpiride,T43.5,X41.-,X61.-,Y11.-,Y49.5
 1679,0,舒喘灵-现译名沙丁胺醇,Salbutamol,T48.6,X44.-,X64.-,Y14.-,Y55.6
@@ -4166,7 +4168,7 @@
 1680,0,鼠特灵,Norbormide,T60.4,X48.-,X68.-,Y18.-,
 1680,0,鼠疫疫苗(生物制品),Plague vaccine,T50.9,X44.-,X64.-,Y14.-,Y58.3
 1680,0,鼠源 CD3 单克隆抗体[莫罗单抗-CD3],Muromonab-CD3,T45.1,X44.-,X64.-,Y14.-,Y43.4
-1680,0,漱口药(抗菌的)(氯化锌),Mouthwash (antiseptic),T49.6,X44.-,X64.-,Y14.-,Y56.6
+1680,0,漱口药(抗菌的)(氯化锌),Mouthwash (antiseptic) (zinc chloride),T49.6,X44.-,X64.-,Y14.-,Y56.6
 1680,0,双胺噻唑-现译名 地马唑,"Diamthazole, Dimazole",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1680,0,双贝特(降血脂药),Simfibrate,T46.6,X44.-,X64.-,Y14.-,Y52.6
 1680,0,双苯哌啶(抗组胺药),Benzperidin,T43.5,X41.-,X61.-,Y11.-,Y49.5
@@ -4178,7 +4180,7 @@
 1680,0,双丙戊酸钠(抗惊厥药),Divalproex,T42.6,X41.-,X61.-,Y11.-,Y46.5
 1680,0,双醋苯啶-现译名比沙可啶,Bisacodyl,T47.2,X44.-,X64.-,Y14.-,Y53.2
 1680,0,双醋瑞因(解热镇痛药),Diacerein,T39.3,X40.-,X60.-,Y10.-,Y45.3
-1680,0,双碘喹啉[二碘羟基喹啉],Diiodohydroxyquinoline,T37.8,X44.-,X64.-,Y14.-,Y41.8
+1680,0,双碘喹啉[二碘羟基喹啉],"Diiodohydroxyquinoline, Iodoquinol",T37.8,X44.-,X64.-,Y14.-,Y41.8
 1680,0,双碘酪氨酸(甲状腺激素类),Diiodotyrosine,T38.2,X44.-,X64.-,Y14.-,Y42.2
 1680,0,双丁硫胺(维生素B₁衍生物),Bisbutiamine,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1680,0,双酚沙丁(泻药),Bisoxatin,T47.2,X44.-,X64.-,Y14.-,Y53.2
@@ -4189,11 +4191,11 @@
 1680,0,双环维林(解痉药),"Dicyclomine, Dicycloverine",T44.3,X43.-,X63.-,Y13.-,Y51.3
 1680,0,双肼,Dihydrazine,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1680,0,双肼屈嗪[二肼苯哒嗪](降压药),Dihydralazine,T46.5,X44.-,X64.-,Y14.-,Y52.5
-1680,0,双喹醋铵(盐)(消毒防腐剂),Bisdequalinium,T49.6,X44.-,X64.-,Y14.-,Y56.6
+1680,0,双喹醋铵(盐)(消毒防腐剂),Bisdequalinium (salts) (diacetate),T49.6,X44.-,X64.-,Y14.-,Y56.6
 1680,0,双硫仑[戒酒硫](抗乙醇中毒药),Disulfiram,T50.6,X44.-,X64.-,Y14.-,Y57.3
 1680,0,双硫氰苯(抗蠕虫药),Bitoscanate,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1680,0,双氯醇胺- 现译名 克仑特罗,Clenbuterol,T48.6,X44.-,X64.-,Y14.-,Y55.6
-1680,0,双氯非那胺,Diclofenamide,T50.2,X44.-,X64.-,Y14.-,Y54.2
+1680,0,双氯非那胺,"Diclofenamide, Dichlorphenamide",T50.2,X44.-,X64.-,Y14.-,Y54.2
 1680,0,双氯芬酸钠[双氯高灭酸],Diclofenac,T39.3,X40.-,X60.-,Y10.-,Y45.3
 1680,0,双氯酚[二氯芬](抗蠕虫药),Dichlorophen,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1681,0,双氯麝酚,Biclotymol,T49.6,X44.-,X64.-,Y14.-,Y56.6
@@ -4203,7 +4205,7 @@
 1681,0,双嘧达莫[潘生丁](冠脉扩张药),Dipyridamole,T46.3,X44.-,X64.-,Y14.-,Y52.3
 1681,0,双氢除虫菌素-现译名 伊维菌素,Ivermectin,T37.4,X44.-,X64.-,Y14.-,Y41.4
 1681,0,双氢睾酮(雄激素，同化激素类),Stanolone,T38.7,X44.-,X64.-,Y14.-,Y42.7
-1681,0,双氢可待因(酮),"Drocode, Dihydrocodeine",T40.2,X42.-,X62.-,Y12.-,Y45.0
+1681,0,双氢可待因(酮),"Drocode, Dihydrocodeine, Dihydrocodeinone",T40.2,X42.-,X62.-,Y12.-,Y45.0
 1681,0,双氢克尿噻-现译名氢氯噻嗪,Hydrochlorothiazide,T50.2,X44.-,X64.-,Y14.-,Y54.3
 1681,0,双氢链霉素[二氢链霉素](抗生素),Dihydrostreptomycin,T36.5,X44.-,X64.-,Y14.-,Y40.5
 1681,0,双氢吗啡酮,Dihydromorphinone,T40.2,X42.-,X62.-,Y12.-,Y45.0
@@ -4216,7 +4218,7 @@
 1681,0,双水杨酯(抗炎镇痛药),Salsalate,T39.0,X40.-,X60.-,Y10.-,Y45.1
 1681,0,双脱氧肌苷(抗人体免疫缺陷病毒剂),Dideoxyinosine,T37.5,X44.-,X64.-,Y14.-,Y41.5
 1681,0,双戊烯-又称松油精,Dipentene,T52.8,X46.-,X66.-,Y16.-,
-1681,0,双香豆素(抗凝药),"Dicoumarol, dicoumarin",T45.5,X44.-,X64.-,Y14.-,Y44.2
+1681,0,双香豆素(抗凝药),"Dicoumarol, dicoumarin, dicumarol, Bishydroxycoumarin",T45.5,X44.-,X64.-,Y14.-,Y44.2
 1681,0,双溴丙脒,Dibrompropamidine,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1681,0,双异丙酚 -现译名 丙泊酚,Propofol,T41.2,X44.-,X64.-,Y14.-,Y48.2
 1681,0,水[水剂],Water,,,,,
@@ -4277,8 +4279,8 @@
 1682,0,羧苄青霉素苯酯- 现译名 卡非西林,Carfecillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1682,0,羧苄西林[羧苄青霉素](抗生素),Carbenicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1682,0,羧丙烯胺-现译名卡巴明树脂,Carbacrylamine (resin),T50.3,X44.-,X64.-,Y14.-,Y54.6
-1682,0,羧甲司坦(祛痰药),S-Carboxymethylcysteine,T48.4,X44.-,X64.-,Y14.-,Y55.4
-1683,0,羧甲纤维素(导泻药),Carmellose,T47.4,X44.-,X64.-,Y14.-,Y53.4
+1682,0,羧甲司坦(祛痰药),"S-Carboxymethylcysteine, Carbocisteine",T48.4,X44.-,X64.-,Y14.-,Y55.4
+1683,0,羧甲纤维素(导泻药),"Carmellose, Carboxymethylcellulose",T47.4,X44.-,X64.-,Y14.-,Y53.4
 1683,0,羧茚青霉素- 现译名 卡茚西林,Carindacillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1683,0,缩宫素[催产素](合成的),Oxytocin (synthetic),T48.0,X44.-,X64.-,Y14.-,Y55.0
 1683,0,缩醛(安眠药),Acetal,T52.8,X46.-,X66.-,Y16.-,
@@ -4292,7 +4294,7 @@
 1684,0,肽磺胺噻唑[邻苯二甲酰磺胺噻唑],Phthalylsulfathiazole,T37.0,X44.-,X64.-,Y14.-,Y41.0
 1684,0,肽酸酐 - 现译名 邻苯二甲酸酐,Phthalic anhydride,T65.8,X49.-,X69.-,Y19.-,
 1684,0,肽酸盐-现译名邻苯二甲酸酯,Phthalates,T65.8,X49.-,X69.-,Y19.-,
-1684,0,钛(化合物)(蒸气),Titanium (compounds),T56.8,X49.-,X69.-,Y19.-,
+1684,0,钛(化合物)(蒸气),Titanium (compounds) (vapor),T56.8,X49.-,X69.-,Y19.-,
 1684,1,二氧化(钛),dioxide,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1684,1,四氯化(钛),tetrachloride,T65.8,X49.-,X69.-,Y19.-,
 1684,1,氧化(钛),oxide,T49.3,X44.-,X64.-,Y14.-,Y56.3
@@ -4405,7 +4407,7 @@
 1686,0,头孢呋辛(抗生素),Cefuroxime,T36.1,X44.-,X64.-,Y14.-,Y40.1
 1686,0,头孢磺啶(抗生素),Cefsulodin,T36.1,X44.-,X64.-,Y14.-,Y40.1
 1686,0,头孢甲肟(抗生素),Cefmenoxime,T36.1,X44.-,X64.-,Y14.-,Y40.1
-1686,0,头孢菌素类(抗生素),Cefalosporins,T36.1,X44.-,X64.-,Y14.-,Y40.1
+1686,0,头孢菌素类(抗生素),"Cefalosporins, Cephalosporins",T36.1,X44.-,X64.-,Y14.-,Y40.1
 1686,0,头孢克洛(抗生素),Cefaclor,T36.1,X44.-,X64.-,Y14.-,Y40.1
 1686,0,头孢克肟(抗生素),Cefixime,T36.1,X44.-,X64.-,Y14.-,Y40.1
 1687,0,头孢拉定[头孢雷定](抗生素),"Cefradine, Cephradine",T36.1,X44.-,X64.-,Y14.-,Y40.1
@@ -4469,12 +4471,12 @@
 1688,0,托西硝乙胺(冠脉扩张药),Itramin tosilate,T46.3,X44.-,X64.-,Y14.-,Y52.3
 1688,0,托西溴苄铵(抗心律失常药),Bretylium tosilate,T46.2,X44.-,X64.-,Y14.-,Y52.2
 1688,0,拖拉机燃料NEC,Tractor fuel NEC,T52.0,X46.-,X66.-,Y16.-,
-1688,0,脱氨-D-精氨酸后叶加压素,Deamino-D-arginine,T38.8,X44.-,X64.-,Y14.-,Y42.8
+1688,0,脱氨-D-精氨酸后叶加压素,Deamino-D-arginine vasopressin,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1688,0,脱甲丙咪嗪-现译名地昔帕明,Desipramine,T43.0,X41.-,X61.-,Y11.-,Y49.0
 1688,0,脱甲金霉素-现译名地美环素,Demeclocycline,T36.4,X44.-,X64.-,Y14.-,Y40.4
 1688,0,脱甲氧利血平-现译名地舍平,Deserpidine,T46.5,X44.-,X64.-,Y14.-,Y52.5
 1688,0,脱毛(发)药,Depilatory,T49.4,X44.-,X64.-,Y14.-,Y56.4
-1688,0,脱氧核糖核酸酶(胰的),"Deoxyribonuclease, Dornase",T45.3,X44.-,X64.-,Y14.-,Y43.6
+1688,0,脱氧核糖核酸酶(胰的),"Deoxyribonuclease, Dornase (pancreatic)",T45.3,X44.-,X64.-,Y14.-,Y43.6
 1688,0,脱氧麻黄碱-现译名 去氧麻黄碱,Desoxyephedrine,T43.6,X41.-,X61.-,Y11.-,Y49.7
 1688,0,脱氧皮质酮-现译名 去氧皮质甾酮,"Desoxycortone, Deoxycortone",T50.0,X44.-,X64.-,Y14.-,Y54.0
 1688,0,脱氧巴比妥类,Deoxybarbiturates,T42.3,X41.-,X61.-,Y11.-,Y46.3
@@ -4491,7 +4493,7 @@
 1689,0,五氟利多(抗精神病药),Penfluridol,T43.5,X41.-,X61.-,Y11.-,Y49.5
 1689,0,五甲哌啶 - 现译名 潘必啶,Pempidine,T44.2,X43.-,X63.-,Y13.-,Y51.2
 1689,0,五甲溴铵,Pentamethonium bromide,T44.2,X43.-,X63.-,Y13.-,Y51.2
-1689,0,五氯苯酚(杀虫药),Pentachlorophenol,T60.3,X48.-,X68.-,Y18.-,
+1689,0,五氯苯酚(杀虫药),Pentachlorophenol (pesticide),T60.3,X48.-,X68.-,Y18.-,
 1689,0,五氯萘,Pentachloronaphthalene,T53.7,X46.-,X66.-,Y16.-,
 1689,0,五氯乙烷,"Pentachloroethane,Pentalin",T53.6,X46.-,X66.-,Y16.-,
 1689,0,五肽胃泌素(诊断用药),Pentagastrin,T50.8,X44.-,X64.-,Y14.-,Y57.6
@@ -4522,11 +4524,11 @@
 1689,0,维生素B12a--现译名羟钴胺,Hydroxocobalamin,T45.8,X44.-,X64.-,Y14.-,Y44.1
 1689,0,维生素C-现译名抗坏血酸,Ascorbic acid,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1689,0,维生素D2[骨化醇][麦角钙化醇],"Calciferol, Ergocalciferol",T45.2,X44.-,X64.-,Y14.-,Y54.7
-1689,0,维生素D3[胆骨化醇],Cholecalciferol,T45.2,X44.-,X64.-,Y14.-,Y54.7
+1689,0,维生素D3[胆骨化醇],"Cholecalciferol, Colecalciferol",T45.2,X44.-,X64.-,Y14.-,Y54.7
 1689,0,维生素E[生育酚],"Tocoferol, Tocopherol",T45.2,X44.-,X64.-,Y14.-,Y57.7
 1689,1,乙酸盐,acetate,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1689,0,维生素H-现译名生物素,Biotin,T45.2,X44.-,X64.-,Y14.-,Y57.7
-1689,0,维生素K1[叶绿醌][植物甲萘醌],Phytomenadione,T45.7,X44.-,X64.-,Y14.-,Y44.3
+1689,0,维生素K1[叶绿醌][植物甲萘醌],"Phytomenadione, Phylloquinone, Acetomenaphthone",T45.7,X44.-,X64.-,Y14.-,Y44.3
 1689,0,维生素K2-现译名四烯甲萘醌,"Menatetrenone, Menaquinone",T45.7,X44.-,X64.-,Y14.-,Y44.3
 1690,0,维生素 K₃- 现译名 甲萘醌,"Menaphthone, Menadione",T45.7,X44.-,X64.-,Y14.-,Y44.3
 1690,0,维生素 NEC,Vitamin NEC,T45.2,X44.-,X64.-,Y14.-,Y57.7
@@ -4588,20 +4590,20 @@
 1691,1,醇,alcohol,T51.3,X45.-,X65.-,Y15.-,
 1691,1,氯,chloride,T53.6,X46.-,X66.-,Y16.-,
 1691,1,亚硝酸(戊酯),nitrite,T46.3,X44.-,X64.-,Y14.-,Y52.3
-1691,0,戊巴比妥(镇静催眠药),"Pentobarbital, Pentobarbitone",T42.3,X41.-,X61.-,Y11.-,Y47.0
+1691,0,戊巴比妥(镇静催眠药),"Pentobarbital, Pentobarbitone, Mebumal",T42.3,X41.-,X61.-,Y11.-,Y47.0
 1691,1,钠,sodium,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1691,0,戊醇,Pentanol,T51.3,X45.-,X65.-,Y15.-,
-1691,0,戊二醛(药用),Glutaral (medicinal),T49.0,X44.-,X64.-,Y14.-,Y56.0
+1691,0,戊二醛(药用),"Glutaral (medicinal), Glutaraldehyde",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1691,1,非药用(消毒防腐剂，薄组织切片固定剂),nonmedicinal,T65.8,X49.-,X69.-,Y19.-,
 1691,0,戊氟噻嗪(利尿剂),Penflutizide,T50.2,X44.-,X64.-,Y14.-,Y54.3
 1691,0,戊间甲酚(消毒防腐剂),Amylmetacresol,T49.6,X44.-,X64.-,Y14.-,Y56.6
-1691,0,戊聚糖多硫酸脂(钠),Pentosan polysulfate,T45.5,X44.-,X64.-,Y14.-,Y44.2
+1691,0,戊聚糖多硫酸脂(钠),Pentosan polysulfate (sodium),T45.5,X44.-,X64.-,Y14.-,Y44.2
 1691,0,戊脉安-现译名维拉帕米,Iproveratril,T46.1,X44.-,X64.-,Y14.-,Y52.1
 1691,0,戊诺酰胺(镇静催眠药),Valnoctamide,T42.6,X41.-,X61.-,Y11.-,Y47.8
 1691,0,戊沙溴铵(解痉药),Valethamate bromide,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1691,0,戊双脒-现译名喷他脒,Pentamidine,T37.3,X44.-,X64.-,Y14.-,Y41.3
-1691,0,戊四氮[卡地阿唑](中枢兴奋药),"Leptazol, Pentylenetetrazole",T50.7,X44.-,X64.-,Y14.-,Y50.0
-1691,0,戊四硝酯(血管扩张药),Pentaerythrityl tetranitrate,T46.3,X44.-,X64.-,Y14.-,Y52.3
+1691,0,戊四氮[卡地阿唑](中枢兴奋药),"Leptazol, Pentylenetetrazole, Pentetrazole",T50.7,X44.-,X64.-,Y14.-,Y50.0
+1691,0,戊四硝酯(血管扩张药),"Pentaerythrityl tetranitrate, Pentrinat",T46.3,X44.-,X64.-,Y14.-,Y52.3
 1691,0,戊烯,Amylene,,,,,
 1691,1,二氯化物,dichloride,T53.6,X46.-,X66.-,Y16.-,
 1691,1,水化物[叔戊醇](安眠药),hydrate,T51.3,X45.-,X65.-,Y15.-,
@@ -4719,7 +4721,7 @@
 1694,0,硝酸纤维素[火棉],Nitrocellulose,T65.8,X49.-,X69.-,Y19.-,
 1694,1,漆,lacquer,T65.8,X49.-,X69.-,Y19.-,
 1694,0,硝酸盐，有机的,"Nitrate, organic",T46.3,X44.-,X64.-,Y14.-,Y52.3
-1694,0,硝酸异山梨酯[二硝酸异山梨醇酯],Isosorbide dinitrate,T46.3,X44.-,X64.-,Y14.-,Y52.3
+1694,0,硝酸异山梨酯[二硝酸异山梨醇酯],"Isosorbide dinitrate, Sorbide nitrate",T46.3,X44.-,X64.-,Y14.-,Y52.3
 1694,0,硝西泮[硝基安定](镇静催眠药),Nitrazepam,T42.4,X41.-,X61.-,Y11.-,Y47.1
 1694,0,硝唑吗唑-现译名尼莫唑,Nitrimidazine,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1694,0,小颠茄,Deadly nightshade,T62.2,X49.-,X69.-,Y19.-,
@@ -4879,7 +4881,7 @@
 1698,0,亚甲蓝[甲烯基],Methylene,,,,,
 1698,1,蓝(解毒药),blue,T50.6,X44.-,X64.-,Y14.-,Y57.2
 1698,1,氯化物或二氯化物(溶剂)NEC,chloride or dichloride(solvent) NEC,T53.4,X46.-,X66.-,Y16.-,
-1698,0,亚甲蓝[美蓝](解毒药),Methylthionine chloride,T50.6,X44.-,X64.-,Y14.-,Y57.2
+1698,0,亚甲蓝[美蓝](解毒药),"Methylthionine chloride, Methylthioninium chloride",T50.6,X44.-,X64.-,Y14.-,Y57.2
 1698,0,亚麻酸,Linolenic acid,T46.6,X44.-,X64.-,Y14.-,Y52.6
 1698,0,亚麻子,Linseed,T47.4,X44.-,X64.-,Y14.-,Y53.4
 1698,0,亚砷酸铜-现译名谢勒绿,Scheele's green,T57.0,X49.-,X69.-,Y19.-,
@@ -4976,9 +4978,9 @@
 1700,1,烟雾(一氧化碳),fumes (carbon monoxide),T58,X47.-,X67.-,Y17.-,
 1700,2,工业用,industrial,T58,X47.-,X67.-,Y17.-,
 1700,0,要素膳,Elemental diet,T50.9,X44.-,X64.-,Y14.-,Y57.8
-1700,0,叶绿醌 - 现译名 维生素 K1,Phytomenadione,T45.7,X44.-,X64.-,Y14.-,Y44.3
+1700,0,叶绿醌 - 现译名 维生素 K1,"Phytomenadione, Phylloquinone",T45.7,X44.-,X64.-,Y14.-,Y44.3
 1700,0,叶绿素,Chlorophyll,T50.9,X44.-,X64.-,Y14.-,Y57.4
-1700,0,叶酸[蝶酰谷氨酸],Folic acid,T45.8,X44.-,X64.-,Y14.-,Y44.1
+1700,0,叶酸[蝶酰谷氨酸],"Folic acid, Pteroylglutamic acid",T45.8,X44.-,X64.-,Y14.-,Y44.1
 1700,1,伴有亚铁盐,with ferrous salt,T45.2,X44.-,X64.-,Y14.-,Y44.1
 1700,1,拮抗剂,antagonist,T45.1,X44.-,X64.-,Y14.-,Y43.1
 1701,0,液体,Liquid,,,,,
@@ -5220,7 +5222,7 @@
 1706,0,异丙铂(抗肿瘤药),Iproplatin,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1706,0,异丙醇,"Isopropanol, 2-Propanol",T51.2,X45.-,X65.-,Y15.-,
 1706,0,异丙海汀(血管收缩药),Iproheptine,T49.2,X44.-,X64.-,Y14.-,Y56.2
-1706,0,异丙肌苷(抗病毒药),"Methisoprinol, Inosine",T37.5,X44.-,X64.-,Y14.-,Y41.5
+1706,0,异丙肌苷(抗病毒药),"Methisoprinol, Inosine pranobex",T37.5,X44.-,X64.-,Y14.-,Y41.5
 1706,0,异丙氯肼(抗抑郁药),Iproclozide,T43.1,X41.-,X61.-,Y11.-,Y49.1
 1706,0,异丙美沙嗪(抗组胺药),Isopromethazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1706,0,异丙托溴铵[溴化异丙托品],Ipratropium (bromide),T48.6,X44.-,X64.-,Y14.-,Y55.6
@@ -5236,7 +5238,7 @@
 1706,0,异丁嗪酒石酸盐[三甲泼拉嗪],Trimeprazine (tartrate),T44.3,X43.-,X63.-,Y13.-,Y51.3
 1706,0,异丁特罗(支气管扩张药),Ibuterol,T48.6,X44.-,X64.-,Y14.-,Y55.6
 1706,0,异佛尔酮,Isophorone,T65.8,X49.-,X69.-,Y19.-,
-1706,0,异氟磷(抗胆碱酯酶药，缩瞳药),"Dyflos, Diisopropylfluorophosphonate",T44.0,X43.-,X63.-,Y13.-,Y51.0
+1706,0,异氟磷(抗胆碱酯酶药，缩瞳药),"Dyflos, Diisopropylfluorophosphonate, Isoflurophate",T44.0,X43.-,X63.-,Y13.-,Y51.0
 1707,0,异氟烷(麻醉药),Isoflurane,T41.0,X44.-,X64.-,Y14.-,Y48.0
 1707,0,异环磷酰胺(抗肿瘤药),"Ifosfamide, Isophosphamide",T45.1,X44.-,X64.-,Y14.-,Y43.3
 1707,0,异己酮,Hexone,T52.4,X46.-,X66.-,Y16.-,
@@ -5256,10 +5258,10 @@
 1707,0,异肾上腺素-现译名可巴君,"Corbadrine, Levonordefrin",T49.6,X44.-,X64.-,Y14.-,Y56.6
 1707,0,异他林(支气管扩张药),Isoetarine,T48.6,X44.-,X64.-,Y14.-,Y55.6
 1707,0,异维A酸(角质溶解药),Isotretinoin,T50.9,X44.-,X64.-,Y14.-,Y57.8
-1707,0,异戊巴比妥(钠)(镇静催眠药),Amobarbital (sodium),T42.3,X41.-,X61.-,Y11.-,Y47.0
+1707,0,异戊巴比妥(钠)(镇静催眠药),"Amobarbital (sodium), Amylobarbitone, Pentymal",T42.3,X41.-,X61.-,Y11.-,Y47.0
 1707,0,异戊卡因-现译名阿米卡因,"Amylocaine, regional",T41.3,X44.-,X64.-,Y14.-,Y48.3
 1707,0,异西喷地(抗组胺药),Isothipendyl,T45.0,X44.-,X64.-,Y14.-,Y43.0
-1707,0,异烟肼[雷米封],"INH, Isoniazid, Isonicotinic",T37.1,X44.-,X64.-,Y14.-,Y41.1
+1707,0,异烟肼[雷米封],"INH, Isoniazid, Isonicotinic acid hydrazide, Izoniazid",T37.1,X44.-,X64.-,Y14.-,Y41.1
 1707,1,伴有,with,,,,,
 1707,2,氨硫脲(抗结核药),thioacetazone,T37.1,X44.-,X64.-,Y14.-,Y41.1
 1707,2,利福平,rifampicin,T36.6,X44.-,X64.-,Y14.-,Y40.6
@@ -5364,9 +5366,9 @@
 1709,1,特指的NEC,specified NEC,T62.8,X49.-,X69.-,Y19.-,
 1709,0,有机磷酸盐,Organophosphates,T60.0,X48.-,X68.-,Y18.-,
 1709,0,有机硝酸盐NEC,Organonitrate NEC,T46.3,X44.-,X64.-,Y14.-,Y52.3
-1709,0,右苯丙胺(精神兴奋药),Dexamfetamine,T43.6,X41.-,X61.-,Y11.-,Y49.7
+1709,0,右苯丙胺(精神兴奋药),"Dexamfetamine, Dexamphetamine, Dextroamphetamine",T43.6,X41.-,X61.-,Y11.-,Y49.7
 1709,0,右苄替米特(抗胆碱药),Dexetimide,T44.3,X43.-,X63.-,Y13.-,Y51.3
-1709,0,右丙氧芬(镇痛药),Propoxyphene,T40.4,X42.-,X62.-,Y12.-,Y45.0
+1709,0,右丙氧芬(镇痛药),"Propoxyphene, Dextropropoxyphene",T40.4,X42.-,X62.-,Y12.-,Y45.0
 1709,0,右泛醇(维生素类),Dexpanthenol,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1709,0,右芬氟拉明(食欲抑制药),Dexfenfluramine,T50.5,X44.-,X64.-,Y14.-,Y57.0
 1710,0,右甲吗喃 -现译名 右美沙芬,Dextromethorphan,T48.3,X44.-,X64.-,Y14.-,Y55.3

@@ -988,7 +988,7 @@
         const words = [], codes = [];
         const query = normalize(raw)
           // Numbered subentries of Vitamin NEC; do not split a longer name such as B12a.
-          .replace(/(^| )(维生素|vitamin)(b(?:1[25]?|2|6)|d[23]|k[12])(?= |$)/gu, "$1$2 $3")
+          .replace(/(^| )(维生素|vitamin)(b(?:1[25]?|2|6)|d[23]|k[123])(?= |$)/gu, "$1$2 $3")
           .replace(/(?<![\p{L}\p{N}])(碘|iodine)(?:\s*[-‐‑–—−]\s*)?(125|131)(?![\p{L}\p{N}])/gu, "$1 $2")
           .replace(/(?<![\p{L}\p{N}])(氙|xenon|xe)(?:\s*[-‐‑–—−]\s*)?(127|133)(?![\p{L}\p{N}])/gu, "$1 $2")
           .replace(/(?<![\p{L}\p{N}])(127|133)(?:\s*[-‐‑–—−]\s*)?(氙|xenon|xe)(?![\p{L}\p{N}])/gu, "$1 $2")
@@ -1255,7 +1255,7 @@
                 ${renderRowDate(row)}
               </div>
               <div class="page">
-                ${row.page ? `第 ${row.page - 8} 页` : ""}
+                ${row.page ? `页${row.page - 8}` : ""}
               </div>
               ${isDeleted(row) ? "" : `<button class="card-feedback" type="button" data-feedback-position="${position}">Report</button>`}
             </div>

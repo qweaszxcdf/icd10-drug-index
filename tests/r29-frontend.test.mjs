@@ -149,7 +149,7 @@ test("both builds accept isotope dash spacing and minus signs without broadening
         raised + "I Y57.6", "I-" + mass, mass + " − Iodine X44.- / X64.-"]) {
         const tab = open(phrase, inline);
         assert.equal(tab.count(), "找到 1 条", phrase);
-        assert.match(tab.html(), /第 1589 页/u, phrase);
+        assert.match(tab.html(), /页1589/u, phrase);
         assert.match(tab.html(), /code=Y57\.6/u, phrase);
         assert.equal(tab.html().match(/data-feedback-position="\d+"/u)?.[0],
           plain.html().match(/data-feedback-position="\d+"/u)?.[0], phrase);
@@ -159,7 +159,7 @@ test("both builds accept isotope dash spacing and minus signs without broadening
     for (const phrase of ["乙碘油(¹³¹碘)(诊断用药) Y57.5", "Ethiodized oil (¹³¹I) Y57.5", "乙碘油 131碘"]) {
       const tab = open(phrase, inline);
       assert.equal(tab.count(), "找到 1 条", phrase);
-      assert.match(tab.html(), /第 1696 页/u, phrase);
+      assert.match(tab.html(), /页1696/u, phrase);
       assert.match(tab.html(), /code=Y57\.5/u, phrase);
     }
     for (const n of [125, 131]) {
@@ -434,12 +434,14 @@ test("compact numbered vitamins reach the printed p1682 subentries in both build
       ["Ｔ４５．２　维生素Ｂ１５", "T45.2 维生素 B15"],
       ["维生素D3 Y54.7", "维生素 D3 Y54.7"],
       ["维生素K1 Y44.3", "维生素 K1 Y44.3"],
+      ["维生素K₃ Y44.3", "维生素 K3 Y44.3"],
     ]) {
       const result = open(compact, inline).html();
-      assert.match(result, /第 1682 页/u, compact);
+      assert.match(result, /页1682/u, compact);
       assert.equal(result, open(spaced, inline).html(), compact);
     }
     assert.match(open("维生素B12a", inline).html(), /Hydroxocobalamin/u);
+    assert.match(open("维生素B1 Y44.1", inline).html(), /Cyanocobalamin/u);
     for (const query of ["维生素B12a T45.2", "维生素B15 Y44.1", "维生素B150"]) {
       assert.equal(open(query, inline).count(), "找到 0 条", query);
     }

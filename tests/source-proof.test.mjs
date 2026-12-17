@@ -183,3 +183,22 @@ test("printed roots remain distinct; Choke damp is a dated three-column revision
   assert.equal(gas.who.date, "2019-01");
   assert.deepEqual(gas.who.previous, { accidental: "X47.-", intentional_self_harm: "X67.-", undetermined_intent: "Y17.-" });
 });
+
+test("restored printed English continuations preserve their main code", () => {
+  assert.equal(find(1576, "Adenine arabinoside, Ara-A, Vidarabine").poisoning_chapter19, "T37.5");
+  assert.equal(find(1576, "Cancer chemotherapy drug regimen").poisoning_chapter19, "T45.1");
+  const sulbactam = find(1679, "Sulbactam");
+  assert.equal(sulbactam.name_zh, "舒巴坦[青霉素烷砜酸](β内酰胺酶抑制药)");
+  assert.equal(sulbactam.poisoning_chapter19, "T36.0");
+});
+
+test("the printed intravenous heading owns its two child rows", () => {
+  const root = find(1630, "Intravenous");
+  assert.ok(root);
+  assert.equal(root.poisoning_chapter19, "");
+  assert.equal(root.children.length, 2);
+  assert(root.children.every(i => rows[i].parent === root.index && rows[i].poisoning_chapter19 === "T50.9"));
+  const ref = find(1630, "of salt - see Hydrochloric acid");
+  assert.ok(ref && rows[ref.parent].name_en.startsWith("Spirit"));
+  assert.equal(ref.poisoning_chapter19, "");
+});

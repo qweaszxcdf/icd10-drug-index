@@ -173,12 +173,12 @@ test("drug cards show only the printed page, not the source PDF page", () => {
   for (const [query, printed, pdf] of [["石炭酸", 1671, 1679], ["碘131", 1589, 1597]]) {
     const page = openPage("https://index.invalid/?q=" + encodeURIComponent(query));
     const html = page.element("results").innerHTML;
-    assert.equal(html.match(/<div class="page">([^<]*)<\/div>/u)?.[1].trim(), `第 ${printed} 页`);
+    assert.equal(html.match(/<div class="page">([^<]*)<\/div>/u)?.[1].trim(), `页${printed}`);
     assert.doesNotMatch(html, /PDF 第/u);
-    assert.ok(!html.includes(`第 ${pdf} 页`));
+    assert.ok(!html.includes(`页${pdf}`));
   }
   const added = openPage("https://index.invalid/?q=Gammahydroxybutyric+acid");
-  assert.doesNotMatch(added.element("results").innerHTML, /第\s*\d+\s*页|PDF 第/u);
+  assert.doesNotMatch(added.element("results").innerHTML, /页\d+|第\s*\d+\s*页|原书|PDF 第/u);
 });
 
 test("filtering a specific iodine isotope by code cannot broaden its results", () => {

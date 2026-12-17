@@ -52,5 +52,5 @@ test("new rows link only current codes and do not invent a source page", () => {
   assert.ok(!row.page);
   const result = search(row.name_en);
   assert.match(result.html, /datetime="2019-01"/);
-  assert.doesNotMatch(result.html, /第 0 页/);
+  assert.doesNotMatch(result.html, /页0/);
 });
