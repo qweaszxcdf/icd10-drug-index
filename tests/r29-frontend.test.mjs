@@ -453,3 +453,129 @@ test("compact numbered vitamins reach the printed p1682 subentries in both build
     check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
   } finally { build(); }
 });
+
+test("complete standalone labels survive the drug search display cap", () => {
+  const records = JSON.parse(script.match(/const DATA = (\[.*\]);/u)[1]);
+  for (const [query, witnesses] of [
+    ["酸", [["Chromium, Chromic", "T56.2"], ["Mineral", "T54.2"]]],
+    ["苯", [["Methyl", "T52.2"]]],
+    ["氯", [["Amyl", "T53.6"]]],
+    ["B", [["Polymyxin", "T36.8"]]],
+    ["D", [["Vitamin", "T45.2"]]],
+    ["D X44.-", [["Vitamin", "T45.2"]]],
+  ]) {
+    const tab = open(query);
+    assert.match(tab.count(), /当前显示前 200 条/u, query);
+    const order = [...tab.html().matchAll(/data-feedback-position="(\d+)"/gu)]
+      .map((item) => Number(item[1]));
+    const label = query.split(" ")[0];
+    for (const [parent, code] of witnesses) {
+      const position = records.findIndex((row) => [row.name_zh, row.name_en].includes(label) &&
+        row.poisoning_chapter19 === code && records[row.parent]?.name_en.startsWith(parent));
+      assert.ok(position >= 0, query + ": " + parent + " " + code);
+      assert.ok(order.slice(0, 20).includes(position), query + ": " + parent + " " + code);
+    }
+  }
+});
+
+test("truncated searches put complete current labels before complete historical labels", () => {
+  const rows = Array.from({ length: 201 }, (_, index) => ({
+    index, name_zh: "测试", name_en: "falling", page: 1, level: 0, parent: null, children: [],
+  }));
+  rows.push(
+    { ...rows[0], index: 201, name_en: "dropped", who: {
+      action: "revise", date: "2019-01", previous: { name_en: "Fall" },
+    } },
+    { ...rows[0], index: 202, name_en: "Fall" },
+  );
+  const fixture = script.replace(/const DATA = \[.*\];/u, "const DATA = " + JSON.stringify(rows) + ";");
+  const order = [...open("fall", fixture).html().matchAll(/data-feedback-position="(\d+)"/gu)];
+  assert.deepEqual(order.slice(0, 4).map((item) => Number(item[1])), [202, 201, 0, 1]);
+});
+
+test("hyphen and nonbreaking hyphen find names while preserving printed highlights", () => {
+  for (const [lead, end, code, count] of [
+    ["Rt", "PA", "T45.6", 2],
+    ["Ara", "C", "T45.1", 1],
+    ["Alpha", "adrenergic", "T44.6", 1],
+    ["β", "半乳糖苷酶", "T47.5", 1],
+  ]) {
+    const canonical = open(lead + "-" + end + " " + code);
+    assert.equal(canonical.count(), "找到 " + count + " 条");
+    assert.ok(canonical.html().includes("<mark>" + lead + "-" + end + "</mark>"));
+    for (const hyphen of ["‐", "‑"]) {
+      const alternate = open(lead + hyphen + end + " " + code);
+      assert.equal(alternate.count(), canonical.count());
+      assert.equal(alternate.html(), canonical.html());
+    }
+  }
+  const alternateSource = script.replaceAll('"name_en":"Rt-PA"', '"name_en":"Rt‑PA"');
+  assert.match(open("Rt-PA T45.6", alternateSource).html(), /<mark>Rt‑PA<\/mark>/u);
+  assert.equal(open("Rt‑PA T45.1").count(), "找到 0 条");
+  assert.equal(open("Rt—PA").count(), "找到 0 条");
+  assert.equal(open("Rt–PA").count(), "找到 0 条");
+  assert.equal(open("Rt−PA").count(), "找到 0 条");
+  assert.equal(open("Formalin X47.‑ X67.‐").html(), open("Formalin X47.- X67.-").html());
+  assert.match(open("Formalin X47.‑").html(), /historical-code-link" href="[^"]*code=X47"/u);
+  assert.equal(open("Formalin X47.‑ X67.8").count(), "找到 0 条");
+});
+
+test("Ivermectin preserves blank Chinese source cells and labels the fifth-edition supplement only in the merged view", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  function check(inline, merged) {
+    const records = JSON.parse(inline.match(/const DATA = (\[.*\]);/u)[1]);
+    const rows = records.filter(row => row.name_en === "Ivermectin");
+    assert.deepEqual(rows.map(row => row.page), [1681, 1701]);
+    for (const row of rows) {
+      assert.equal(row.poisoning_chapter19, "T37.4");
+      assert.equal(row.treatment_adverse_effect, merged ? "Y41.4" : "");
+      assert.equal(row.who, undefined);
+    }
+    for (const query of ["Ivermectin", "伊维菌素"]) {
+      const html = open(query, inline).html();
+      assert.equal((html.match(/code=Y41\.4/gu) || []).length, merged ? 2 : 0);
+      assert.equal((html.match(/中文版治疗中使用的有害效应栏空白；Y41\.4 见于 WHO 英文第 5 版（2016）/gu) || []).length, merged ? 2 : 0);
+      assert.doesNotMatch(html, /<time class="who-date"/u);
+    }
+    assert.equal((open("Ivermectin Y41.4", inline).html().match(/<article/gu) || []).length, merged ? 2 : 0);
+  }
+  check(script, true);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1], false);
+  } finally { build(); }
+});
+
+test("both builds match Greek-symbol and spelled-out hyphen prefixes in source drug names", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    for (const [query, printed, code, highlighted] of [
+      ["α-adrenergic blocking drug", "Alpha-adrenergic blocking drug", "T44.6", /<mark>Alpha-adrenergic<\/mark>/u],
+      ["β‑galactosidase", "Beta-Galactosidase", "T47.5", /<mark>Beta-Galactosidase<\/mark>/u],
+      ["γ-aminobutyric acid", "Gamma-aminobutyric acid", "T43.8", /<mark>Gamma-aminobutyric<\/mark>/u],
+      ["β‑lactam NEC", "beta-lactam NEC", "T36.1", /<mark>beta-lactam<\/mark>/u],
+      ["beta‑半乳糖苷酶", "β-半乳糖苷酶", "T47.5", /<mark>β-半乳糖苷酶<\/mark>/u],
+    ]) {
+      const symbolic = open(query + " " + code, inline);
+      assert.equal(symbolic.count(), "找到 1 条", query);
+      assert.equal(symbolic.html(), open(printed + " " + code, inline).html(), query);
+      assert.match(symbolic.html(), highlighted);
+      assert.ok(symbolic.html().includes("code=" + code), query);
+    }
+    for (const query of ["α-galactosidase T47.5", "gamma-半乳糖苷酶 T47.5", "β-lactam NEC T36.0",
+      "β-lactam NEC T36.1 T36.0", "Epoetin-α", "ω-galactosidase T47.5", "β−galactosidase T47.5"]) {
+      assert.equal(open(query, inline).count(), "找到 0 条", query);
+    }
+    assert.match(open("Formalin X47.- X67.-", inline).html(), /Formalin/u);
+    assert.equal(open("Formalin X47.- X67.8", inline).count(), "找到 0 条");
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
+  } finally { build(); }
+});

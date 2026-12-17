@@ -24,6 +24,24 @@ function toNumber(value, fallback = 0) {
   return Number.isFinite(numericValue) ? numericValue : fallback;
 }
 
+// The Chinese second-edition print leaves these cells blank. The WHO
+// English fifth edition (2016), printed p. 782, has Y41.4. This does not assert a dated amendment.
+const IVERMECTIN_EDITION_ROWS = new Map([
+  ["1681", "双氢除虫菌素-现译名 伊维菌素"],
+  ["1701", "伊维菌素[双氢除虫菌素]"],
+]);
+
+function supplementFifthEdition(row) {
+  if (!row.who && String(row.level) === "0" &&
+      IVERMECTIN_EDITION_ROWS.get(row.page) === row.name_zh &&
+      row.name_en === "Ivermectin" && row.poisoning_chapter19 === "T37.4" &&
+      row.accidental === "X44.-" && row.intentional_self_harm === "X64.-" &&
+      row.undetermined_intent === "Y14.-" && row.treatment_adverse_effect === "") {
+    return { ...row, treatment_adverse_effect: "Y41.4", editionSupplement: "ivermectin-adverse-effect" };
+  }
+  return row;
+}
+
 function normalizeRows(rows) {
   return rows.map((row, position) => ({
     index: position,
@@ -41,6 +59,7 @@ function normalizeRows(rows) {
     parent: null,
     children: [],
     ...(row.who ? { who: row.who } : {}),
+    ...(row.editionSupplement ? { editionSupplement: row.editionSupplement } : {}),
   }));
 }
 
@@ -107,7 +126,7 @@ async function build() {
   });
 
   const rows = original ? parsedRows : applyWho2019(parsedRows, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "drug");
-  const records = buildHierarchy(normalizeRows(rows));
+  const records = buildHierarchy(normalizeRows(original ? rows : rows.map(supplementFifthEdition)));
   const serializedData = serializeForInlineScript(records);
   const output = template.replace(
     DATA_PLACEHOLDER,

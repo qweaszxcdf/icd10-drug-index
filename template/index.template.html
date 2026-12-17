@@ -498,11 +498,12 @@
       let feedbackCloseTimer = null;
       let focusedPosition = null;
 
+      function foldNameTypography(value) {
+        return value.replace(/[‘’]/gu, "'").replace(/[‐‑]/gu, "-");
+      }
+
       function normalize(value) {
-        return String(value ?? "")
-          .normalize("NFKC")
-          .toLowerCase()
-          .replace(/[‘’]/gu, "'")
+        return foldNameTypography(String(value ?? "").normalize("NFKC").toLowerCase())
           .replace(/[，、；;]+/g, ",")
           .replace(/\s+/g, " ")
           .trim();
@@ -532,11 +533,10 @@
           .sort((a, b) => b.length - a.length).map(escapeRegex).join("|");
         if (!pattern) return escapeHtml(source);
         let output = "", cursor = 0;
-        // Search normalizes isotope and vitamin digits. Fold only one-unit
-        // digits and apostrophes here so offsets and original typography stay intact.
-        const searchable = source
-          .replace(/[⁰¹²³⁴-⁹₀-₉０-９]/gu, (digit) => digit.normalize("NFKC"))
-          .replace(/[‘’]/gu, "'");
+        // Fold only one-unit digits and typography here so original offsets
+        // and printed characters stay intact.
+        const searchable = foldNameTypography(source
+          .replace(/[⁰¹²³⁴-⁹₀-₉０-９]/gu, (digit) => digit.normalize("NFKC")));
         for (const match of searchable.matchAll(new RegExp(pattern, "giu"))) {
           output += escapeHtml(source.slice(cursor, match.index)) +
             "<mark>" + escapeHtml(source.slice(match.index, match.index + match[0].length)) + "</mark>";
@@ -953,6 +953,7 @@
             value(row, "poisoning_chapter19") === "T50.9";
           return {
             text: name(row) + (antiD ? " 抗d免疫球蛋白" : ""),
+            labels: ["name_zh", "name_en"].map((key) => normalize(value(row, key))),
             path: ancestors.map(name),
             fields: fields.map((key) => normalize(value(row, key))),
           };
@@ -999,9 +1000,20 @@
         String.raw`(?<![^ ,;+/])(${DRUG_CODE_TOKEN})\s*([,;+/])\s*(?=${DRUG_CODE_TOKEN}(?:$|[ ,;+/]))`, "gu",
       );
 
+      const GREEK_ENGLISH_PREFIXES = { α: "alpha", β: "beta", γ: "gamma" };
+      const ENGLISH_GREEK_PREFIXES = { alpha: "α", beta: "β", gamma: "γ" };
+
       function parseSearch(raw) {
         const words = [], codes = [];
-        const query = normalize(raw)
+        // Accept the Greek symbol before a hyphenated English name, as in
+        // β-galactosidase, and the inverse convention before a Chinese name.
+        // Fold query spelling only; the printed names and versions stay intact.
+        const normalized = normalize(raw)
+          .replace(/(?<![\p{L}\p{N}])([αβγ])-(?=[a-z])/gu,
+            (_, letter) => GREEK_ENGLISH_PREFIXES[letter] + "-")
+          .replace(/(?<![\p{L}\p{N}])(alpha|beta|gamma)-(?=\p{Script=Han})/gu,
+            (_, letter) => ENGLISH_GREEK_PREFIXES[letter] + "-");
+        const query = normalized
           // Numbered subentries of Vitamin NEC; do not split a longer name such as B12a.
           .replace(/(^| )(维生素|vitamin)(b(?:1[25]?|2|6)|d[23]|k[123])(?= |$)/gu, "$1$2 $3")
           .replace(/(?<![\p{L}\p{N}])(碘|iodine)(?:\s*[-‐‑–—−]\s*)?(125|131)(?![\p{L}\p{N}])/gu, "$1 $2")
@@ -1027,32 +1039,34 @@
         if (isotope) {
           const element = massFirst?.[2] ?? elementFirst[1];
           const names = [element === "i" ? "iodine" : element, isotope];
-          return { words: names, codes, isotope, terms: [...names, ...codes] };
+          return { normalized, words: names, codes, isotope, terms: [...names, ...codes] };
         }
-        return { words, codes, isotope, terms: [...words, ...codes] };
+        return { normalized, words, codes, isotope, terms: [...words, ...codes] };
       }
 
-      function searchScore(row, { words, codes, isotope }) {
+      function searchScore(row, { normalized, words, codes, isotope }, prioritizeExact = false) {
         if (isDeleted(row)) return 0;
         if (isotope && !(row.page === 1597 && row.name_zh === isotope && row.name_en === isotope &&
             row.poisoning_chapter19 === "T50.8" && DATA[row.parent]?.name_en === "Iodine (antiseptic, external) (tincture) NEC")) return 0;
         let best = 0;
+        const exactLabel = prioritizeExact ? (codes.length ? words.join(" ") : normalized) : "";
         for (const version of row._searchVersions) {
-          const { text, path, fields } = version;
+          const { text, path, fields, labels } = version;
           const direct = words.every((term) => text.includes(term));
           if (!direct && !((codes.length || words.some((term) => text.includes(term))) &&
               words.every((term) => text.includes(term) ||
                 path.some((label) => label.includes(term))))) continue;
           const pathPenalty = direct ? 0 : 0.5;
+          const historical = version !== row._searchVersions[0];
+          const exact = exactLabel && labels.includes(exactLabel) ? (historical ? 1 : 2) : 0;
           if (!codes.length) {
-            best = Math.max(best, 1 - pathPenalty);
+            best = Math.max(best, 1 - pathPenalty + exact);
             continue;
           }
-          const historical = version !== row._searchVersions[0];
           if (codes.every((code) => fields.includes(code))) {
-            best = Math.max(best, (historical ? 3 : 4) - pathPenalty);
+            best = Math.max(best, (historical ? 3 : 4) - pathPenalty + exact / 10);
           } else if (codes.every((code) => fields.some((field) => field.startsWith(code)))) {
-            best = Math.max(best, (historical ? 1 : 2) - pathPenalty);
+            best = Math.max(best, (historical ? 1 : 2) - pathPenalty + exact / 10);
           }
         }
         return best;
@@ -1063,6 +1077,13 @@
         for (let position = 0; position < DATA.length; position += 1) {
           const score = searchScore(DATA[position], query);
           if (score) matches.push({ position, score });
+        }
+        if (query.words.length && matches.length > MAX_RESULTS) {
+          // Keep exact short labels such as 酸 and B visible when results are capped.
+          // For name-plus-code queries, the label match only breaks code-score ties.
+          for (const match of matches) {
+            match.score = searchScore(DATA[match.position], query, true);
+          }
         }
         matches.sort((a, b) => b.score - a.score || a.position - b.position);
         return { visible: matches.slice(0, MAX_RESULTS).map(({ position }) => position), total: matches.length };
@@ -1257,6 +1278,9 @@
       }
 
       function renderEditionNote(row) {
+        if (row.editionSupplement === "ivermectin-adverse-effect") {
+          return '<p class="edition-note">版次差异：中文版治疗中使用的有害效应栏空白；Y41.4 见于 WHO 英文第 5 版（2016）。</p>';
+        }
         if (row.page === 1679 && row.name_en === "Carbolic acid (see Phenol)") {
           return '<p class="edition-note">版次差异：中文版第 1671 页仅作转见，五栏空白；下列编码见于 WHO 英文第 5 版（2016）。</p>';
         }
