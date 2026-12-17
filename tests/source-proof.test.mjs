@@ -202,3 +202,18 @@ test("the printed intravenous heading owns its two child rows", () => {
   assert.ok(ref && rows[ref.parent].name_en.startsWith("Spirit"));
   assert.equal(ref.poisoning_chapter19, "");
 });
+
+test("Chinese printed qualifier continuations preserve assigned codes", () => {
+  for (const [page, title, qualifier, code] of [
+    [1676, "Secnidazole", "抗滴虫药", "T37.3"],
+    [1677, "Tioxolone", "抗皮脂溢药", "T49.4"],
+    [1677, "Timolol", "β受体阻滞药", "T44.7"],
+    [1677, "Xylometazoline", "血管收缩药", "T48.5"],
+    [1677, "Salbutamol, Albuterol", "支气管扩张药", "T48.6"],
+    [1678, "Arsenic, arsenicals NEC (compounds)(dust)(vapor)", "(蒸气)NEC", "T57.0"],
+  ]) {
+    const record = find(page, title);
+    assert(record?.name_zh.includes(qualifier), title);
+    assert.equal(record.poisoning_chapter19, code);
+  }
+});
