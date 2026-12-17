@@ -287,3 +287,28 @@ test("same-count and split-line source errors cannot hide separate drug entries"
   assert.match(find(1706, "Aspirin (aluminum)(soluble), Acetylsalicylic acid (salts)").name_zh, /现译名 阿司匹林$/);
   assert.match(find(1707, "Corbadrine, Levonordefrin").name_zh, /血管收缩药/);
 });
+
+test("p1690 retains the Chinese continuation of Hartmann's solution", () => {
+  const entry = find(1698, "Hartmann's solution");
+  assert.equal(entry.name_zh, "牙本质脱敏剂-现译名哈特曼溶液");
+  assert.deepEqual([entry.poisoning_chapter19, entry.accidental, entry.intentional_self_harm,
+    entry.undetermined_intent, entry.treatment_adverse_effect], ["T50.3", "X44.-", "X64.-", "Y14.-", "Y54.6"]);
+});
+
+test("Chinese numeral 一 survives removal of hierarchy dashes at all three depths", () => {
+  for (const [page, en, zh, parent] of [
+    [1698, "Monochlorobenzene", "一氯苯"],
+    [1698, "Monochloroacetic acid", "一氯乙酸[一氯醋酸]"],
+    [1698, "Laughing gas", "一氧化二氮-现译名氧化亚氮"],
+    [1698, "Monoxide, carbon", "一氧化碳"],
+    [1665, "carbon monoxide", "一氧化碳", "Gas"],
+    [1684, "monoxide (from combustion (incomplete))", "一氧化（碳）（因燃烧不完全）", "Carbon"],
+    [1656, "monobasic", "一元", "phosphate"],
+    [1656, "dibasic", "二元", "phosphate"],
+    [1655, "monofluoroacetate (pesticide)", "氟乙酸(钠)(杀鼠药)", "Sodium"],
+  ]) {
+    const entry = find(page, en);
+    assert.equal(entry.name_zh, zh);
+    assert.equal(rows[entry.parent]?.name_en, parent);
+  }
+});

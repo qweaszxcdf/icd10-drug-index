@@ -3279,7 +3279,7 @@
 1656,1,聚苯乙烯磺酸(钠),polystyrene sulfonate,T50.3,X44.-,X64.-,Y14.-,Y54.6
 1656,1,酪泮酸(钠),tyropanoate,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1656,1,磷酸(钠),phosphate,,,,,
-1656,2,元,monobasic,T45.8,X44.-,X64.-,Y14.-,Y43.5
+1656,2,一元,monobasic,T45.8,X44.-,X64.-,Y14.-,Y43.5
 1656,2,二元,dibasic,T47.2,X44.-,X64.-,Y14.-,Y53.2
 1656,1,磷酸二氢(钠),"biphosphate, acid phosphate",T50.3,X44.-,X64.-,Y14.-,Y54.6
 1656,1,硫代硫酸(钠),thiosulfate,T50.6,X44.-,X64.-,Y14.-,Y57.2
@@ -3612,7 +3612,7 @@
 1665,0,奇霉素-现译名壮观霉素,Spectinomycin,T36.5,X44.-,X64.-,Y14.-,Y40.5
 1665,0,气态物质 - 见气体,Gaseous substance - see Gas,,,,,
 1665,0,气体,Gas,T59.9,X47.-,X67.-,Y17.-,
-1665,1,氧化碳,carbon monoxide,T58,X47.-,X67.-,Y17.-,
+1665,1,一氧化碳,carbon monoxide,T58,X47.-,X67.-,Y17.-,
 1665,1,丙烷 - 见 丙烷,propane - see Propane,,,,,
 1665,1,不完全燃烧，任何,"incomplete combustion, any",T58,X47.-,X67.-,Y17.-,
 1665,1,车库,garage,T58,X47.-,X67.-,Y17.-,
@@ -4319,7 +4319,7 @@
 1684,0,弹性酶,Elastase,T47.5,X44.-,X64.-,Y14.-,Y53.5
 1684,0,痰易净 - 现译名 乙酰半胱氨酸,Acetylcysteine,T48.4,X44.-,X64.-,Y14.-,Y55.4
 1684,0,碳,Carbon,,,,,
-1684,1,氧化(碳)(由于不完全燃烧),monoxide (from incomplete combustion),T58,X47.-,X67.-,Y17.-,
+1684,1,一氧化(碳)(由于不完全燃烧),monoxide (from incomplete combustion),T58,X47.-,X67.-,Y17.-,
 1684,1,二氧化(碳)(气体),dioxide (gas),T59.7,X47.-,X67.-,Y17.-,
 1684,2,非药用,nonmedicinal,T59.7,X47.-,X67.-,Y17.-,
 1684,2,雪,snow,T49.4,X44.-,X64.-,Y14.-,Y56.4
@@ -4876,15 +4876,15 @@
 1697,1,特指的NEC,specified NEC,T45.8,X44.-,X64.-,Y14.-,Y44.9
 1697,0,熏剂 NEC,Fumigant NEC,T60.9,X48.-,X68.-,Y18.-,
 1697,0,蕈状毒菌 - 现译名 伞菌,Toadstool,T62.0,X49.-,X69.-,Y19.-,
-1698,0,氯苯,Monochlorobenzene,T53.7,X46.-,X66.-,Y16.-,
-1698,0,氯乙酸[一氯醋酸],Monochloroacetic acid,T60.3,X48.-,X68.-,Y18.-,
-1698,0,氧化二氮-现译名氧化亚氮,Laughing gas,T41.0,X44.-,X64.-,Y14.-,Y48.0
-1698,0,氧化碳,"Monoxide, carbon",T58,X47.-,X67.-,Y17.-,
+1698,0,一氯苯,Monochlorobenzene,T53.7,X46.-,X66.-,Y16.-,
+1698,0,一氯乙酸[一氯醋酸],Monochloroacetic acid,T60.3,X48.-,X68.-,Y18.-,
+1698,0,一氧化二氮-现译名氧化亚氮,Laughing gas,T41.0,X44.-,X64.-,Y14.-,Y48.0
+1698,0,一氧化碳,"Monoxide, carbon",T58,X47.-,X67.-,Y17.-,
 1698,0,鸦胆子苦素,Bruceine,T48.2,X44.-,X64.-,Y14.-,Y55.2
 1698,0,牙粉,Dentifrice,T49.7,X44.-,X64.-,Y14.-,Y56.7
 1698,0,牙科药，局部应用NEC,"Dental drug, topical application NEC",T49.7,X44.-,X64.-,Y14.-,Y56.7
 1698,0,牙买加姜,Jamaica ginger,T62.2,X49.-,X69.-,Y19.-,
-1698,0,牙本质脱敏剂-现译名,Hartmann's solution,T50.3,X44.-,X64.-,Y14.-,Y54.6
+1698,0,牙本质脱敏剂-现译名哈特曼溶液,Hartmann's solution,T50.3,X44.-,X64.-,Y14.-,Y54.6
 1698,0,芽孢杆菌属,Bacillus,,,,,
 1698,1,枯草,subtilis,T47.6,X44.-,X64.-,Y14.-,Y53.6
 1698,1,乳酸,lactobacillus,T47.8,X44.-,X64.-,Y14.-,Y53.8
