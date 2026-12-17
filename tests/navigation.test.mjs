@@ -197,6 +197,44 @@ test("filtering a specific iodine isotope by code cannot broaden its results", (
   assert.match(open("碘 胆甾醇 131 T50.8").element("results").innerHTML, /Iodocholesterol/u);
 });
 
+test("feedback preserves its source URL and draft across history traversal", async () => {
+  const requests = [];
+  const page = openPage("https://index.invalid/?q=Brunswick", {
+    fetch: async (_, options) => {
+      requests.push(JSON.parse(options.body));
+      return { ok: false, json: async () => ({ error: "retry" }) };
+    },
+  });
+  const { element } = page;
+  function openFirstRecord() {
+    const [, feedbackPosition] = element("results").innerHTML.match(/data-feedback-position="(\d+)"/);
+    element("results").click({ target: {
+      closest: selector => selector === "[data-feedback-position]" ? { dataset: { feedbackPosition } } : null,
+    } });
+  }
+  const from = page.url.href;
+  element("q").value = "阿司匹林";
+  element("search").click();
+  const to = page.url.href;
+  openFirstRecord();
+  element("feedback-message").value = "阿司匹林问题";
+  page.move(-1);
+  assert.equal(page.url.href, from);
+  assert.equal(element("feedback-dialog").open, true);
+  assert.equal(element("feedback-message").value, "阿司匹林问题");
+  await element("feedback-form").submit({ preventDefault() {} });
+  assert.match(requests[0].record.name_zh, /阿司匹林/);
+  assert.equal(requests[0].url, to);
+  element("feedback-cancel").click();
+  openFirstRecord();
+  element("feedback-message").value = "Brunswick 问题";
+  page.move(1);
+  assert.equal(page.url.href, to);
+  await element("feedback-form").submit({ preventDefault() {} });
+  assert.match(requests[1].record.name_en, /Brunswick/i);
+  assert.equal(requests[1].url, from);
+});
+
 test("late feedback replies cannot affect a reopened dialog, even on the same row", async () => {
   const requests = [], timers = new Map();
   const { element } = openPage("https://index.invalid/?q=aspirin", {

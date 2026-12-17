@@ -493,6 +493,7 @@
       const feedbackSubmit = document.getElementById("feedback-submit");
       const feedbackStatus = document.getElementById("feedback-status");
       let feedbackPosition = null;
+      let feedbackSourceUrl = "";
       let feedbackSession = 0;
       let feedbackCloseTimer = null;
       let focusedPosition = null;
@@ -1375,6 +1376,7 @@
       function closeFeedback() {
         feedbackSession += 1;
         feedbackPosition = null;
+        feedbackSourceUrl = "";
         clearFeedbackCloseTimer();
         feedbackDialog.close();
       }
@@ -1385,6 +1387,8 @@
         clearFeedbackCloseTimer();
         feedbackSession += 1;
         feedbackPosition = position;
+        // Back/forward can change the page underneath an open draft.
+        feedbackSourceUrl = window.location.href;
         feedbackRecordName.textContent = [
           `记录 ${row.index}`, row.name_zh, row.name_en,
           row.poisoning_chapter19,
@@ -1535,7 +1539,7 @@
               proposedValue: feedbackProposedValue.value,
               message: feedbackMessage.value,
               contact: feedbackContact.value,
-              url: window.location.href,
+              url: feedbackSourceUrl,
               record: {
                 index: row.index, page: row.page, level: row.level,
                 name_zh: row.name_zh, name_en: row.name_en,
