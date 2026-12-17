@@ -230,3 +230,11 @@ test("printed Chinese qualifier restorations are searchable without replacing as
     assert.equal(r.poisoning_chapter19, code);
   }
 });
+
+test("p1677 antimony potassium sodium tartrate retains its five printed codes", () => {
+  const salt = find(1685, "potassium (sodium) tartrate");
+  assert.equal(rows[salt.parent].name_en, "Antimony(compounds) (vapor) NEC");
+  assert.deepEqual([salt.poisoning_chapter19, salt.accidental, salt.intentional_self_harm,
+    salt.undetermined_intent, salt.treatment_adverse_effect],
+    ["T37.8", "X44.-", "X64.-", "Y14.-", "Y41.8"]);
+});
