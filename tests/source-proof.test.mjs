@@ -217,3 +217,16 @@ test("Chinese printed qualifier continuations preserve assigned codes", () => {
     assert.equal(record.poisoning_chapter19, code);
   }
 });
+
+test("printed Chinese qualifier restorations are searchable without replacing assigned codes", () => {
+  for (const [page, title, suffix, code] of [
+    [1575, "Amylocaine, regional", "(麻醉药)", "T41.3"],
+    [1606, "Embramine", "(抗组胺药)", "T45.0"],
+    [1626, "Methylatropine nitrate", "(抗胆碱药)", "T44.3"],
+    [1706, "Ipratropium (bromide)", "(支气管扩张药)", "T48.6"],
+  ]) {
+    const r = find(page, title);
+    assert(r?.name_zh.endsWith(suffix), title);
+    assert.equal(r.poisoning_chapter19, code);
+  }
+});
