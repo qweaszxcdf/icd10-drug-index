@@ -290,10 +290,21 @@ test("drug names, ancestry and code groups coexist in one WHO effective period",
   };
 
   // The original medicinal entry became nonmedicinal in 2013. Its external
-  // codes changed in 2019; the new medicinal child did not exist before 2013.
+  // codes changed in 2013 and 2019; the medicinal child dates from 2013.
   search("氦(药用)", 1);
   search("氦(药用) T48.7 Y55.7", 1);
-  search("氦(非药用) T59.8 X44.-", 1);
+  search("氦(非药用) T59.8 X44.-", 0);
+  search("氦(药用) T48.7 X44.- X64.- Y14.- Y55.7", 1);
+  const history = search("氦(非药用) T59.8 X47.- X67.- Y17.-", 1);
+  for (const value of ["X47", "X67", "Y17"]) {
+    assert.ok(history.includes('historical-code-link" href="https://icd10.pages.dev/?code=' + value + '"'));
+    assert.ok(history.includes('href="https://icd10.pages.dev/?code=' + value + '.8"'));
+  }
+  assert.equal((history.match(/datetime="2013-01"/gu) || []).length, 8);
+  assert.equal((history.match(/datetime="2019-01"/gu) || []).length, 3);
+  search("Helium (nonmedicinal) T59.8 X47.- X67.8", 0);
+  search("氦(药用) X47.-", 0);
+  search("氦(非药用) T59.8 X47.8 X67.8 Y17.8", 1);
   search("氦(非药用) T59.8 X47.8", 1);
   search("福尔马林(蒸气) X47.-", 1);
   search("氦(药用) T59.8", 0);
@@ -315,4 +326,16 @@ test("anti-D established search alias still finds its single printed row", () =>
     assert.match(result.element("results").innerHTML, /抗\(人\)免疫球蛋白D/u);
   }
   assert.equal(search("抗Ｄ免疫球蛋白 T50.8").summary, "找到 0 条");
+});
+
+test("normalized vitamin and isotope digits highlight the printed glyphs in the built page", () => {
+  for (const [query, glyph] of [
+    ["VitaminB12", "B₁₂"], ["Vitamin B₁₂", "B₁₂"], ["Vitamin Ｂ１２", "B₁₂"],
+    ["Xenon133", "¹³³"], ["氙-127", "¹²⁷"], ["H2受体阻滞药", "H₂受体阻滞药"],
+  ]) {
+    const page = openPage("https://index.invalid/?q=" + encodeURIComponent(query));
+    const html = page.element("results").innerHTML;
+    assert.ok(html.includes("<mark>" + glyph + "</mark>"), query);
+    assert.doesNotMatch(html, /<mark>[^<]*<mark>/);
+  }
 });

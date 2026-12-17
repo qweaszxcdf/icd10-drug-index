@@ -109,9 +109,26 @@ export function applyWho2019(rows, csvText, manifest, section) {
           throw new Error(`WHO implementation date lacks a changed field: ${key}`);
         }
       }
+      // A field may have changed twice: source → earlier amendment → current.
+      if (op.intermediate !== undefined) {
+        const { date, fields: values } = op.intermediate;
+        if (!op.priorSource || !isDate(date) || date >= op.date ||
+            !Object.values(fieldDates).includes(date) || !Object.keys(values).length) {
+          throw new Error("Invalid WHO intermediate amendment");
+        }
+        for (const [key, value] of Object.entries(values)) {
+          if (!Object.hasOwn(previous, key) || Object.hasOwn(fieldDates, key) ||
+              !["accidental", "intentional_self_harm", "undetermined_intent"].includes(key) ||
+              typeof value !== "string" || !/^[XY]\d{2}\.(?:-|\d)$/u.test(value) ||
+              value === previous[key] || value === op.after_fields[key]) {
+            throw new Error("Invalid WHO intermediate code");
+          }
+        }
+      }
       if (!Object.keys(previous).length) throw new Error(`WHO edit at ${i} changes nothing`);
       edits.set(i, { ...rows[i], ...op.after_fields, who: {
         ...who, action: "revise", previous,
+        ...(op.intermediate ? { intermediate: op.intermediate } : {}),
         ...(Object.keys(fieldDates).length ? { fieldDates, priorSource: op.priorSource } : {}),
       } });
     } else {

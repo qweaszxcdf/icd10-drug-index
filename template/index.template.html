@@ -531,9 +531,12 @@
           .sort((a, b) => b.length - a.length).map(escapeRegex).join("|");
         if (!pattern) return escapeHtml(source);
         let output = "", cursor = 0;
-        for (const match of source.matchAll(new RegExp(pattern, "giu"))) {
+        // Search normalizes isotope and vitamin digits. Fold only one-unit
+        // digits here so offsets and the original typography stay intact.
+        const searchable = source.replace(/[⁰¹²³⁴-⁹₀-₉０-９]/gu, (digit) => digit.normalize("NFKC"));
+        for (const match of searchable.matchAll(new RegExp(pattern, "giu"))) {
           output += escapeHtml(source.slice(cursor, match.index)) +
-            "<mark>" + escapeHtml(match[0]) + "</mark>";
+            "<mark>" + escapeHtml(source.slice(match.index, match.index + match[0].length)) + "</mark>";
           cursor = match.index + match[0].length;
         }
         return output + escapeHtml(source.slice(cursor));
@@ -933,8 +936,11 @@
         return [null, ...cutoffs].map((before) => {
           function value(item, key) {
             const who = item.who;
-            return before && who?.action === "revise" && Object.hasOwn(who.previous, key) &&
-              (who.fieldDates?.[key] || who.date) >= before ? who.previous[key] : item[key];
+            if (!before || who?.action !== "revise" || !Object.hasOwn(who.previous, key) ||
+                (who.fieldDates?.[key] || who.date) < before) return item[key];
+            const middle = who.intermediate;
+            return middle && middle.date < before && Object.hasOwn(middle.fields, key)
+              ? middle.fields[key] : who.previous[key];
           }
           const name = (item) => normalize([value(item, "name_zh"), value(item, "name_en")].join(" "));
           // Keep the established spelling searchable without a duplicate source row.
@@ -1120,7 +1126,11 @@
         const previous = row.who?.previous;
         if (!previous || !Object.hasOwn(previous, field) || previous[field] === value) return active;
         const date = hasColumnDates(row) && renderDate(row.who.fieldDates?.[field] || row.who.date, " · ");
-        return `<span class="who-previous">${renderHistorical(previous[field] || "—")}</span><span class="who-arrow" aria-label="改为">→</span>${active || "—"}${date || ""}`;
+        const arrow = '<span class="who-arrow" aria-label="改为">→</span>';
+        const middle = row.who.intermediate;
+        const prior = middle && Object.hasOwn(middle.fields, field)
+          ? `<span class="who-previous">${renderHistorical(middle.fields[field])}</span>${renderDate(middle.date, " · ")}${arrow}` : "";
+        return `<span class="who-previous">${renderHistorical(previous[field] || "—")}</span>${arrow}${prior}${active || "—"}${date || ""}`;
       }
 
       function renderName(row, field, terms, language, linkTag = "button") {
