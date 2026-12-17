@@ -268,3 +268,13 @@ test("drug names, ancestry and code groups coexist in one WHO effective period",
   assert.match(descendant, /code=T48\.7/u);
   assert.doesNotMatch(descendant, /code=T59\.8/u);
 });
+
+test("anti-D established search alias still finds its single printed row", () => {
+  const search = query => openPage("https://index.invalid/?q=" + encodeURIComponent(query));
+  for (const query of ["抗D免疫球蛋白", "抗Ｄ免疫球蛋白 T50.9 Y59.3", "抗(人)免疫球蛋白D"]) {
+    const result = search(query);
+    assert.equal(result.summary, "找到 1 条");
+    assert.match(result.element("results").innerHTML, /抗\(人\)免疫球蛋白D/u);
+  }
+  assert.equal(search("抗Ｄ免疫球蛋白 T50.8").summary, "找到 0 条");
+});

@@ -936,8 +936,13 @@
               (who.fieldDates?.[key] || who.date) >= before ? who.previous[key] : item[key];
           }
           const name = (item) => normalize([value(item, "name_zh"), value(item, "name_en")].join(" "));
+          // Keep the established spelling searchable without a duplicate source row.
+          const antiD = row.page === 1634 && row.parent === null &&
+            value(row, "name_zh") === "抗(人)免疫球蛋白D" &&
+            value(row, "name_en") === "Anti-D immunoglobulin (human)" &&
+            value(row, "poisoning_chapter19") === "T50.9";
           return {
-            text: name(row),
+            text: name(row) + (antiD ? " 抗d免疫球蛋白" : ""),
             path: ancestors.map(name),
             fields: fields.map((key) => normalize(value(row, key))),
           };

@@ -1251,12 +1251,12 @@
 1605,0,二乙烯,Diethylene,,,,,
 1605,1,二氧化物[二噁烷],dioxide,T52.8,X46.-,X66.-,Y16.-,
 1605,1,乙二醇[二甘醇](单乙酸盐)(单丁基乙醚)(单乙基乙醚),glycol (monoacetate) (monobutyl ether) (monoethyl ether),T52.3,X46.-,X66.-,Y16.-,
-1605,0,二乙酰吗啡[二醋吗啡],"Diamorphine, Diacetylmorphine",T40.1,X42.-,X62.-,Y12.-,Y45.0
-1605,0,二乙酰吗啡 - 现译名 二醋吗啡,Diamorphine,T40.1,X42.-,X62.-,Y12.-,Y45.0
+1605,0,二乙酰吗啡 - 现译名 二醋吗啡,"Diamorphine, Diacetylmorphine",T40.1,X42.-,X62.-,Y12.-,Y45.0
 1605,0,二乙溴乙酰脲-现译名卡溴脲,Carbromal,T42.6,X41.-,X61.-,Y11.-,Y47.4
+1605,0,二乙异丙嗪 - 现译名 普罗吩胺,Ethopropazine,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1605,0,二异丙胺(抗心绞痛药，血管扩张药),Diisopropylamine,T46.3,X44.-,X64.-,Y14.-,Y52.3
 1605,0,二异氰酸甲苯酯(蒸气),TDI (vapor),T65.0,X49.-,X69.-,Y19.-,
-1605,0,饿酸(液体),Osmic acid (liquid),T54.2,X49.-,X69.-,Y19.-,
+1605,0,锇酸(液体),Osmic acid (liquid),T54.2,X49.-,X69.-,Y19.-,
 1605,1,气体,fumes,T54.2,X47.-,X67.-,Y17.-,
 1605,0,鹅胆酸,Chenodeoxycholic acid,T47.5,X44.-,X64.-,Y14.-,Y53.5
 1605,0,鹅膏毒环肽,Amanitine,T62.0,X49.-,X69.-,Y19.-,
@@ -1525,7 +1525,7 @@
 1613,1,羟苯磺酸(钙)(毛细血管保护药),dobesilate,T46.9,X44.-,X64.-,Y14.-,Y52.9
 1613,1,氢氧化(钙),"hydrate, hydroxide",T54.3,X49.-,X69.-,Y19.-,
 1613,1,氰胺(钙)(抗酒精中毒药),carbimide,T50.6,X44.-,X64.-,Y14.-,Y57.3
-1613,1,氧化(钙),oxide,T54.3,X49.-,X69.-,Y19.-,
+1613,1,氰化(钙),cyanide,T57.8,X48.-,X68.-,Y18.-,
 1613,1,乳酸(钙),lactate,T50.3,X44.-,X64.-,Y14.-,Y54.6
 1613,1,乳糖醛酸钙溴化(钙),bromolactobionate,T42.6,X41.-,X61.-,Y11.-,Y47.4
 1613,1,水杨酸(钙),salicylate,T39.0,X40.-,X60.-,Y10.-,Y45.1
@@ -1533,6 +1533,7 @@
 1613,1,溴化(钙),bromide,T42.6,X41.-,X61.-,Y11.-,Y47.4
 1613,1,亚叶酸(钙),"folinate, leucovorin",T45.8,X44.-,X64.-,Y14.-,Y44.1
 1613,1,盐,salts,T50.3,X44.-,X64.-,Y14.-,Y54.9
+1613,1,氧化(钙),oxide,T54.3,X49.-,X69.-,Y19.-,
 1613,1,依地酸钠(钙)(解毒药),disodium edetate,T45.8,X44.-,X64.-,Y14.-,Y43.8
 1613,1,乙酰水杨酸甲酯(钙),acetylsalicylate,T39.0,X40.-,X60.-,Y10.-,Y45.1
 1613,0,钙通道阻滞剂,"Blockers, calcium-channel",T46.1,X44.-,X64.-,Y14.-,Y52.1
@@ -1737,8 +1738,8 @@
 1618,0,糊精铁(抗贫血药),Dextriferron,T45.4,X44.-,X64.-,Y14.-,Y44.0
 1618,0,琥布宗(抗炎镇痛药),Suxibuzone,T39.2,X40.-,X60.-,Y10.-,Y45.8
 1618,0,琥珀胆碱[丁二酰胆碱][氯琥珀胆碱](肌松药),"Succinylcholine, Suxamethonium (chloride)",T48.1,X44.-,X64.-,Y14.-,Y55.1
-1618,0,琥乙氯铵(神经肌肉阻断药),Suxethonium (chloride),T48.1,X44.-,X64.-,Y14.-,Y55.1
 1618,0,琥珀酰磺胺噻唑[琥磺噻唑](磺胺药),Succinylsulfathiazole,T37.0,X44.-,X64.-,Y14.-,Y41.0
+1618,0,琥乙氯铵(神经肌肉阻断药),Suxethonium (chloride),T48.1,X44.-,X64.-,Y14.-,Y55.1
 1618,0,护肤脂,Barrier cream,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1618,0,花生油,Arachis oil,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1618,0,华法林[丙酮苄羟香豆素],Warfarin,T45.5,X44.-,X64.-,Y14.-,Y44.2
@@ -1838,11 +1839,11 @@
 1620,0,磺吡酮(抗痛风药),"Sulfinpyrazone, Sulphinpyrazone",T50.4,X44.-,X64.-,Y14.-,Y54.8
 1620,0,磺苄西林[硫代苯基青霉素] (抗生素),Sulbenicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1620,0,磺醋酰胺 - 现译名 磺胺醋酰,Sulfacetamide,T49.5,X44.-,X64.-,Y14.-,Y56.5
-1620,0,磺胺醋酰[磺醋酰胺](磺胺药),Sulfacetamide,T49.5,X44.-,X64.-,Y14.-,Y56.5
 1620,0,磺达嗪(抗精神病药),Sulforidazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1620,0,磺酚丁(导泻药),Sulisatin,T47.2,X44.-,X64.-,Y14.-,Y53.2
 1620,0,磺乙酸十二脂,Lauryl sulfoacetate,T49.2,X44.-,X64.-,Y14.-,Y56.2
 1620,0,磺溴酞(钠)(诊断用药),"Bromsulfophthalein, Sulfobromphthalein, Sulfobromophthalein (sodium)",T50.8,X44.-,X64.-,Y14.-,Y57.6
+1620,0,磺胺醋酰[磺醋酰胺](磺胺药),Sulfacetamide,T49.5,X44.-,X64.-,Y14.-,Y56.5
 1620,0,灰黄霉素(抗生素),Griseofulvin,T36.7,X44.-,X64.-,Y14.-,Y40.7
 1620,0,回苏灵-现译名二甲弗林,Dimefline,T50.7,X44.-,X64.-,Y14.-,Y50.0
 1620,0,茴香胺,Anisidine,T65.3,X49.-,X69.-,Y19.-,
@@ -1925,7 +1926,7 @@
 1623,1,环己酮,cyclohexanone,T52.8,X46.-,X66.-,Y16.-,
 1623,1,环己烷,cyclohexane,T52.8,X46.-,X66.-,Y16.-,
 1623,1,环己亚硝脲[赛氮芥](抗肿瘤药),CCNU,T45.1,X44.-,X64.-,Y14.-,Y43.3
-1623,1,(抗肿瘤药),hydrazine,T65.8,X49.-,X69.-,Y19.-,
+1623,1,肼[联氨],hydrazine,T65.8,X49.-,X69.-,Y19.-,
 1623,1,硫醇,mercaptan,T59.8,X47.-,X67.-,Y17.-,
 1623,1,硫酸(甲酯)(烟雾),sulfate (fumes),T59.8,X47.-,X67.-,Y17.-,
 1623,2,液体,liquid,T52.8,X46.-,X66.-,Y16.-,
@@ -2383,7 +2384,6 @@
 1634,1,抗生素（全身性）,antibiotic (systemic),T36.7,X44.-,X64.-,Y14.-,Y40.7
 1634,1,消毒剂，局部,"disinfectant, local",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1634,0,抗(人)免疫球蛋白D,Anti-D immunoglobulin (human),T50.9,X44.-,X64.-,Y14.-,Y59.3
-1634,0,抗D免疫球蛋白,Anti-D immunoglobulin (human),T50.9,X44.-,X64.-,Y14.-,Y59.3
 1634,0,抗敏安-现译名多西拉敏,Doxylamine,T45.0,X44.-,X64.-,Y14.-,Y43.0
 1634,0,抗尿钾排泄药,Antikaliuretic,T50.3,X44.-,X64.-,Y14.-,Y54.6
 1634,0,抗凝血药NEC,Anticoagulant NEC,T45.5,X44.-,X64.-,Y14.-,Y44.2
@@ -5104,7 +5104,7 @@
 1703,2,溶剂,solvent,T53.6,X46.-,X66.-,Y16.-,
 1703,1,(乙)醚(另见乙醚),ether (see also Ether),T52.8,X46.-,X66.-,Y16.-,
 1703,1,羟丁酸(乙酯)NEC(溶剂),oxybutyrate NEC (solvent),T52.8,X46.-,X66.-,Y16.-,
-1703,1,(溶剂),hydroxyisobutyrate NEC (solvent),T52.8,X46.-,X66.-,Y16.-,
+1703,1,羟基异丁酸(乙酯)NEC(溶剂),hydroxyisobutyrate NEC (solvent),T52.8,X46.-,X66.-,Y16.-,
 1703,1,醛(蒸气),aldehyde (vapor),T59.8,X47.-,X67.-,Y17.-,
 1703,2,液体,liquid,T52.8,X46.-,X66.-,Y16.-,
 1703,1,乳酸(乙酯)NEC(溶剂),lactate NEC (solvent),T52.8,X46.-,X66.-,Y16.-,
@@ -5213,8 +5213,7 @@
 1705,0,乙酰吗啡,Acemorphan,T40.2,X42.-,X62.-,Y12.-,Y45.0
 1705,0,乙酰麦迪霉素-现译名 米卡霉素,Miokamycin,T36.3,X44.-,X64.-,Y14.-,Y40.3
 1706,0,乙酰胂胺(抗原虫药),Acetarsol,T37.3,X44.-,X64.-,Y14.-,Y41.3
-1706,0,乙酰水杨酸(铅)(可溶的),Aspirin (aluminum)(soluble),T39.0,X40.-,X60.-,Y10.-,Y45.1
-1706,1,现译名 阿司匹林,Acetylsalicylic acid (salts),T39.0,X40.-,X60.-,Y10.-,Y45.1
+1706,0,乙酰水杨酸(铅)(可溶的) - 现译名 阿司匹林,"Aspirin (aluminum)(soluble), Acetylsalicylic acid (salts)",T39.0,X40.-,X60.-,Y10.-,Y45.1
 1706,0,乙酰唑胺(利尿剂),Acetazolamide,T50.2,X44.-,X64.-,Y14.-,Y54.2
 1706,0,乙型肝炎,Hepatitis B,,,,,
 1706,1,免疫球蛋白,immune globulin,T50.9,X44.-,X64.-,Y14.-,Y59.3
@@ -5269,7 +5268,7 @@
 1707,0,异氰酸烷基酯,Alkylisocyanate,T65.0,X49.-,X69.-,Y19.-,
 1707,0,异氰酸盐,Isocyanate,T65.0,X49.-,X69.-,Y19.-,
 1707,0,异炔诺酮(孕激素类),Noretynodrel,T38.5,X44.-,X64.-,Y14.-,Y42.5
-1707,0,异肾上腺素-现译名可巴君,"Corbadrine, Levonordefrin",T49.6,X44.-,X64.-,Y14.-,Y56.6
+1707,0,异肾上腺素-现译名可巴君(血管收缩药),"Corbadrine, Levonordefrin",T49.6,X44.-,X64.-,Y14.-,Y56.6
 1707,0,异他林(支气管扩张药),Isoetarine,T48.6,X44.-,X64.-,Y14.-,Y55.6
 1707,0,异维A酸(角质溶解药),Isotretinoin,T50.9,X44.-,X64.-,Y14.-,Y57.8
 1707,0,异戊巴比妥(钠)(镇静催眠药),"Amobarbital (sodium), Amylobarbitone, Pentymal",T42.3,X41.-,X61.-,Y11.-,Y47.0

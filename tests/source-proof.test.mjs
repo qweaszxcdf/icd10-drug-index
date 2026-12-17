@@ -268,3 +268,22 @@ test("restored printed drug entries keep independent names, levels and five code
   assert(rows.some(r => r.page === 1644 && r.name_zh === "氯苯沙明[氯苯氧胺][氯甲苯海拉明](抗震颤麻痹药)"));
   assert(rows.some(r => r.name_en === "intravenous" && rows[r.parent]?.name_zh === "甲泼尼龙[甲基强的松龙](抗炎药)"));
 });
+
+test("same-count and split-line source errors cannot hide separate drug entries", () => {
+  const count = (page, pattern) => rows.filter(r => r.page === page && pattern.test(r.name_en)).length;
+  assert.equal(count(1605, /^Diamorphine/), 1);
+  assert.equal(find(1605, "Diamorphine, Diacetylmorphine").name_zh, "二乙酰吗啡 - 现译名 二醋吗啡");
+  const drug = find(1605, "Ethopropazine");
+  const code = r => [r.poisoning_chapter19, r.accidental, r.intentional_self_harm, r.undetermined_intent, r.treatment_adverse_effect];
+  assert.deepEqual(code(drug), ["T44.3", "X43.-", "X63.-", "Y13.-", "Y51.3"]);
+  const cyanide = find(1613, "cyanide");
+  assert.equal(rows[cyanide.parent].name_en, "Calcium");
+  assert.deepEqual(code(cyanide), ["T57.8", "X48.-", "X68.-", "Y18.-", ""]);
+  assert.equal(find(1613, "oxide").poisoning_chapter19, "T54.3");
+  assert.equal(find(1623, "hydrazine").name_zh, "肼[联氨]");
+  assert.equal(count(1634, /^Anti-D immunoglobulin/), 1);
+  assert.equal(find(1703, "hydroxyisobutyrate NEC (solvent)").name_zh, "羟基异丁酸(乙酯)NEC(溶剂)");
+  assert.equal(count(1706, /Acetylsalicylic acid/), 1);
+  assert.match(find(1706, "Aspirin (aluminum)(soluble), Acetylsalicylic acid (salts)").name_zh, /现译名 阿司匹林$/);
+  assert.match(find(1707, "Corbadrine, Levonordefrin").name_zh, /血管收缩药/);
+});
