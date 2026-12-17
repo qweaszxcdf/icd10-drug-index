@@ -185,12 +185,14 @@
 
     .title-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
       align-items: baseline;
     }
 
     .zh {
+      overflow-wrap: anywhere;
       font-size: 18px;
       font-weight: 700;
       line-height: 1.45;
@@ -401,6 +403,9 @@
         padding-top: 28px;
       }
 
+      .title-row { row-gap: 4px; }
+      .title-row .zh { flex-basis: 100%; }
+
       .codes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -488,6 +493,7 @@
       const feedbackSubmit = document.getElementById("feedback-submit");
       const feedbackStatus = document.getElementById("feedback-status");
       let feedbackPosition = null;
+      let feedbackSession = 0;
       let feedbackCloseTimer = null;
       let focusedPosition = null;
 
@@ -905,32 +911,37 @@
         return output + highlight(source.slice(cursor), terms);
       }
 
-      function buildSearchText(row) {
-        const previous = row.who?.action === "revise" ? row.who.previous : undefined;
-        return normalize(
-          [row.name_zh, row.name_en, previous?.name_zh, previous?.name_en].join(" "),
-        );
-      }
-
-      function codeVersions(row) {
+      // A name, its ancestor labels and all requested codes must coexist.
+      // Reconstruct one view just before each change, never before an append.
+      function searchVersions(row, position) {
+        const ancestors = getAncestors(position).map((index) => DATA[index]);
         const fields = CODE_FIELDS.map(([field]) => field);
-        const active = fields.map((field) => normalize(row[field]));
-        const previous = row.who?.action === "revise" && row.who.previous;
-        if (!previous) return [active];
-        const revisionDates = new Map();
-        fields.forEach((field, index) => {
-          if (!Object.hasOwn(previous, field)) return;
-          const date = row.who.fieldDates?.[field] || row.who.date || "";
-          if (!revisionDates.has(date)) revisionDates.set(date, []);
-          revisionDates.get(date).push([index, normalize(previous[field])]);
-        });
-        const versions = [active];
-        for (const date of [...revisionDates.keys()].sort().reverse()) {
-          const prior = [...versions.at(-1)];
-          for (const [index, code] of revisionDates.get(date)) prior[index] = code;
-          versions.push(prior);
+        const dates = new Set();
+        let created = "";
+        for (const item of [...ancestors, row]) {
+          const who = item.who;
+          if (who?.action === "append" && who.date > created) created = who.date;
+          if (who?.action !== "revise") continue;
+          for (const key of Object.keys(who.previous)) {
+            if (item === row || key === "name_zh" || key === "name_en") {
+              dates.add(who.fieldDates?.[key] || who.date);
+            }
+          }
         }
-        return versions;
+        const cutoffs = [...dates].filter((date) => date > created).sort().reverse();
+        return [null, ...cutoffs].map((before) => {
+          function value(item, key) {
+            const who = item.who;
+            return before && who?.action === "revise" && Object.hasOwn(who.previous, key) &&
+              (who.fieldDates?.[key] || who.date) >= before ? who.previous[key] : item[key];
+          }
+          const name = (item) => normalize([value(item, "name_zh"), value(item, "name_en")].join(" "));
+          return {
+            text: name(row),
+            path: ancestors.map(name),
+            fields: fields.map((key) => normalize(value(row, key))),
+          };
+        });
       }
 
       function prepareData() {
@@ -940,9 +951,7 @@
 
         DATA.forEach((row, position) => {
           row._position = position;
-          row._search = buildSearchText(row);
-          row._codeVersions = codeVersions(row);
-          row._ancestorSearch = getAncestors(position).map((i) => buildSearchText(DATA[i]));
+          row._searchVersions = searchVersions(row, position);
 
           if (!Array.isArray(row.children)) {
             row.children = [];
@@ -978,7 +987,11 @@
       function parseSearch(raw) {
         const words = [], codes = [];
         const query = normalize(raw)
+          // Numbered subentries of Vitamin NEC; do not split a longer name such as B12a.
+          .replace(/(^| )(维生素|vitamin)(b(?:1[25]?|2|6)|d[23]|k[12])(?= |$)/gu, "$1$2 $3")
           .replace(/(?<![\p{L}\p{N}])(碘|iodine)(?:\s*[-‐‑–—−]\s*)?(125|131)(?![\p{L}\p{N}])/gu, "$1 $2")
+          .replace(/(?<![\p{L}\p{N}])(氙|xenon|xe)(?:\s*[-‐‑–—−]\s*)?(127|133)(?![\p{L}\p{N}])/gu, "$1 $2")
+          .replace(/(?<![\p{L}\p{N}])(127|133)(?:\s*[-‐‑–—−]\s*)?(氙|xenon|xe)(?![\p{L}\p{N}])/gu, "$1 $2")
           .replace(CODE_DELIMITER, "$1$2");
         for (const term of query.split(" ").filter(Boolean)) {
           const pieces = term.split(/[,;+\/]+/u).filter(Boolean);
@@ -988,7 +1001,17 @@
             words.push(term);
           }
         }
-        const isotope = /^(?:碘|iodine) (125|131)$/u.exec(query)?.[1];
+        // Normalize only a standalone isotope (plus optional codes). A mass
+        // inside a named preparation, e.g. Ethiodized oil (¹³¹I), is literal.
+        const label = words.join(" ");
+        const massFirst = /^(125|131)\s*[-‐‑–—−]?\s*(碘|iodine|i)$/u.exec(label);
+        const elementFirst = /^(碘|iodine|i)\s*[-‐‑–—−]?\s*(125|131)$/u.exec(label);
+        const isotope = massFirst?.[1] ?? elementFirst?.[2];
+        if (isotope) {
+          const element = massFirst?.[2] ?? elementFirst[1];
+          const names = [element === "i" ? "iodine" : element, isotope];
+          return { words: names, codes, isotope, terms: [...names, ...codes] };
+        }
         return { words, codes, isotope, terms: [...words, ...codes] };
       }
 
@@ -996,19 +1019,26 @@
         if (isDeleted(row)) return 0;
         if (isotope && !(row.page === 1597 && row.name_zh === isotope && row.name_en === isotope &&
             row.poisoning_chapter19 === "T50.8" && DATA[row.parent]?.name_en === "Iodine (antiseptic, external) (tincture) NEC")) return 0;
-        const direct = words.every((term) => row._search.includes(term));
-        if (!direct && !((codes.length || words.some((term) => row._search.includes(term))) &&
-            words.every((term) => row._search.includes(term) ||
-              row._ancestorSearch.some((text) => text.includes(term))))) return 0;
-        const pathPenalty = direct ? 0 : 0.5;
-        if (!codes.length) return 1 - pathPenalty;
-        const [current, ...historical] = row._codeVersions;
-        const all = (fields, exact) => codes.every((code) => fields.some((field) => exact ? field === code : field.startsWith(code)));
-        if (all(current, true)) return 4 - pathPenalty;
-        if (historical.some((fields) => all(fields, true))) return 3 - pathPenalty;
-        if (all(current, false)) return 2 - pathPenalty;
-        if (historical.some((fields) => all(fields, false))) return 1 - pathPenalty;
-        return 0;
+        let best = 0;
+        for (const version of row._searchVersions) {
+          const { text, path, fields } = version;
+          const direct = words.every((term) => text.includes(term));
+          if (!direct && !((codes.length || words.some((term) => text.includes(term))) &&
+              words.every((term) => text.includes(term) ||
+                path.some((label) => label.includes(term))))) continue;
+          const pathPenalty = direct ? 0 : 0.5;
+          if (!codes.length) {
+            best = Math.max(best, 1 - pathPenalty);
+            continue;
+          }
+          const historical = version !== row._searchVersions[0];
+          if (codes.every((code) => fields.includes(code))) {
+            best = Math.max(best, (historical ? 3 : 4) - pathPenalty);
+          } else if (codes.every((code) => fields.some((field) => field.startsWith(code)))) {
+            best = Math.max(best, (historical ? 1 : 2) - pathPenalty);
+          }
+        }
+        return best;
       }
 
       function findMatches(query) {
@@ -1207,7 +1237,7 @@
 
       function renderEditionNote(row) {
         if (row.page === 1679 && row.name_en === "Carbolic acid (see Phenol)") {
-          return '<p class="edition-note">版次差异：中文版原书第 1671 页仅作转见，五栏空白；下列编码见于 WHO 英文第 5 版（2016）。</p>';
+          return '<p class="edition-note">版次差异：中文版第 1671 页仅作转见，五栏空白；下列编码见于 WHO 英文第 5 版（2016）。</p>';
         }
         return "";
       }
@@ -1225,7 +1255,7 @@
                 ${renderRowDate(row)}
               </div>
               <div class="page">
-                ${row.page ? `第 ${escapeHtml(row.page)} 页` : ""}
+                ${row.page ? `第 ${row.page - 8} 页` : ""}
               </div>
               ${isDeleted(row) ? "" : `<button class="card-feedback" type="button" data-feedback-position="${position}">Report</button>`}
             </div>
@@ -1265,7 +1295,7 @@
         const row = DATA[position];
         const key = JSON.stringify([
           ...getAncestors(position).map((parent) => [DATA[parent].name_zh, DATA[parent].name_en]),
-          [row.page, row.level, row.name_zh, row.name_en, row._codeVersions[0]],
+          [row.page, row.level, row.name_zh, row.name_en, row._searchVersions[0].fields],
         ]);
         let hash = 2166136261;
         for (let index = 0; index < key.length; index += 1) hash = Math.imul(hash ^ key.charCodeAt(index), 16777619);
@@ -1338,6 +1368,8 @@
       }
 
       function closeFeedback() {
+        feedbackSession += 1;
+        feedbackPosition = null;
         clearFeedbackCloseTimer();
         feedbackDialog.close();
       }
@@ -1346,6 +1378,7 @@
         const row = DATA[position];
         if (!row || isDeleted(row)) return;
         clearFeedbackCloseTimer();
+        feedbackSession += 1;
         feedbackPosition = position;
         feedbackRecordName.textContent = [
           `记录 ${row.index}`, row.name_zh, row.name_en,
@@ -1460,6 +1493,11 @@
       document.getElementById("feedback-close").addEventListener("click", closeFeedback);
       document.getElementById("feedback-cancel").addEventListener("click", closeFeedback);
 
+      feedbackDialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeFeedback();
+      });
+
       window.addEventListener("keydown", (event) => {
         const isSearchShortcut =
           (event.metaKey || event.ctrlKey) &&
@@ -1476,6 +1514,8 @@
         event.preventDefault();
         const row = DATA[feedbackPosition];
         if (!row) return;
+        // Closing and reopening even the same row starts a different draft.
+        const session = feedbackSession;
         clearFeedbackCloseTimer();
         feedbackSubmit.disabled = true;
         feedbackSubmit.textContent = "正在提交……";
@@ -1503,18 +1543,18 @@
             }),
           });
           const result = await response.json();
+          if (session !== feedbackSession) return;
           if (!response.ok || !result.ok) throw new Error(result.error || "提交失败");
           submitted = true;
           feedbackStatus.textContent =
             "反馈已提交" + (result.id ? "，编号 " + result.id : "");
           feedbackCloseTimer = window.setTimeout(() => {
-            feedbackCloseTimer = null;
-            feedbackDialog.close();
+            if (session === feedbackSession) closeFeedback();
           }, 1000);
         } catch (error) {
-          feedbackStatus.textContent = error.message || "提交失败，请稍后重试。";
+          if (session === feedbackSession) feedbackStatus.textContent = error.message || "提交失败，请稍后重试。";
         } finally {
-          if (!submitted) {
+          if (session === feedbackSession && !submitted) {
             feedbackSubmit.disabled = false;
             feedbackSubmit.textContent = "提交反馈";
           }

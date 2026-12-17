@@ -6,18 +6,19 @@ import { runInNewContext } from "node:vm";
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 const script = html.match(/<script>\s*([\s\S]+?)<\/script>/)[1];
 
-function openPage(href) {
+function openPage(href, mocks = {}) {
   const stack = [new URL(href)];
   let index = 0;
   const elements = new Map();
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
-      style: {}, focus() {}, addEventListener(event, callback) { this[event] = callback; },
+      style: {}, focus() {}, showModal() { this.open = true; }, close() { this.open = false; }, addEventListener(event, callback) { this[event] = callback; },
     });
     return elements.get(id);
   }
   const window = Object.assign(element("window"), {
     location: stack[0],
+    setTimeout: mocks.setTimeout, clearTimeout: mocks.clearTimeout,
     scrollTo() {},
     history: {
       pushState(state, title, url) {
@@ -27,7 +28,7 @@ function openPage(href) {
     },
   });
   runInNewContext(script, {
-    document: { getElementById: element }, window, URL, URLSearchParams,
+    document: { getElementById: element }, window, URL, URLSearchParams, fetch: mocks.fetch,
     console: { error(error) { throw error; } },
   });
   return {
@@ -138,7 +139,11 @@ test("restored print continuations and synonyms are searchable in the built inde
     ["Dialysis solution intraperitoneal", "透析溶液", "T50.3"],
     ["长春地辛 抗肿瘤药", "Vindesine", "T45.1"],
     ["长春西丁 脑血管扩张药", "Vinpocetine", "T46.7"],
-    ["百复佳", "Rt-PA", "T45.6"],
+    ["百灵佳 纤维蛋白酶原激活剂", "Rt-PA", "T45.6"],
+    ["乌洛托品 孟德立胺", "Methenamine", "T37.8"],
+    ["甲基聚硅氧烷 消泡药", "Methylpolysiloxane", "T47.1"],
+    ["澳洲莨菪碱 抗震颤麻痹药", "Tigloidine", "T44.3"],
+    ["头孢立新 抗生素", "Cefalexin", "T36.1"],
   ]) {
     const markup = openPage("https://index.invalid/?q=" + encodeURIComponent(query)).element("results").innerHTML;
     assert(markup.includes(heading), query);
@@ -162,4 +167,104 @@ test("restored print continuations resolve to original codes in the built search
     assert(markup.includes(heading), query);
     assert(markup.includes(code), query + " " + code);
   }
+});
+
+test("drug cards show only the printed page, not the source PDF page", () => {
+  for (const [query, printed, pdf] of [["石炭酸", 1671, 1679], ["碘131", 1589, 1597]]) {
+    const page = openPage("https://index.invalid/?q=" + encodeURIComponent(query));
+    const html = page.element("results").innerHTML;
+    assert.equal(html.match(/<div class="page">([^<]*)<\/div>/u)?.[1].trim(), `第 ${printed} 页`);
+    assert.doesNotMatch(html, /PDF 第/u);
+    assert.ok(!html.includes(`第 ${pdf} 页`));
+  }
+  const added = openPage("https://index.invalid/?q=Gammahydroxybutyric+acid");
+  assert.doesNotMatch(added.element("results").innerHTML, /第\s*\d+\s*页|PDF 第/u);
+});
+
+test("filtering a specific iodine isotope by code cannot broaden its results", () => {
+  const open = phrase => openPage("https://index.invalid/?q=" + encodeURIComponent(phrase));
+  for (const isotope of ["125", "131"]) {
+    for (const query of [`碘${isotope} T50.8`, `Ｔ５０．８　碘 － ${isotope}`, `Iodine − ${isotope} X44.- / X64.-`,
+      `碘 -${isotope}　Ｙ５７．６`, `T50.8 碘 ${isotope}`]) {
+      const page = open(query);
+      assert.equal(page.summary, "找到 1 条", query);
+      const result = page.element("results").innerHTML;
+      assert.match(result, /Iodine|碘\(抗菌剂/u);
+      assert.doesNotMatch(result, /Iodocholesterol|human serum albumin/u);
+    }
+    assert.equal(open(`碘${isotope} Y57.5`).summary, "找到 0 条");
+  }
+  assert.match(open("碘 胆甾醇 131 T50.8").element("results").innerHTML, /Iodocholesterol/u);
+});
+
+test("late feedback replies cannot affect a reopened dialog, even on the same row", async () => {
+  const requests = [], timers = new Map();
+  const { element } = openPage("https://index.invalid/?q=aspirin", {
+    fetch: () => new Promise((resolve, reject) => requests.push({ resolve, reject })),
+    setTimeout(callback) { timers.set(callback, callback); return callback; },
+    clearTimeout(callback) { timers.delete(callback); },
+  });
+  const open = position => element("results").click({ target: {
+    closest: selector => selector === "[data-feedback-position]" ? { dataset: { feedbackPosition: position } } : null,
+  } });
+  const submit = () => element("feedback-form").submit({ preventDefault() {} });
+  const dialog = element("feedback-dialog"), status = element("feedback-status"), button = element("feedback-submit");
+  for (const [position, success] of [[1, true], [0, false]]) {
+    open(0);
+    const first = submit();
+    if (success) element("feedback-cancel").click();
+    else dialog.cancel({ preventDefault() {} });
+    open(position);
+    element("feedback-message").value = "new draft";
+    const second = submit();
+    const stale = requests.shift();
+    if (success) stale.resolve({ ok: true, json: async () => ({ ok: true, id: 1 }) });
+    else stale.reject(new Error("old failure"));
+    await first;
+    assert.equal(status.textContent, "正在提交……");
+    assert.equal(button.disabled, true);
+    assert.equal(timers.size, 0);
+    assert.equal(dialog.open, true);
+    assert.equal(element("feedback-message").value, "new draft");
+    requests.shift().reject(new Error("current failure"));
+    await second;
+    assert.equal(status.textContent, "current failure");
+    assert.equal(button.disabled, false);
+    element("feedback-close").click();
+  }
+  open(0);
+  const last = submit();
+  requests.shift().resolve({ ok: true, json: async () => ({ ok: true, id: 7 }) });
+  await last;
+  assert.equal(status.textContent, "反馈已提交，编号 7");
+  assert.equal(timers.size, 1);
+  for (const callback of timers.values()) callback();
+  assert.equal(dialog.open, false);
+});
+
+test("drug names, ancestry and code groups coexist in one WHO effective period", () => {
+  const page = openPage("https://index.invalid/");
+  const search = (query, count) => {
+    page.element("q").value = query;
+    page.element("search").click();
+    assert.equal(page.summary, `找到 ${count} 条`, query);
+    return page.element("results").innerHTML;
+  };
+
+  // The original medicinal entry became nonmedicinal in 2013. Its external
+  // codes changed in 2019; the new medicinal child did not exist before 2013.
+  search("氦(药用)", 1);
+  search("氦(药用) T48.7 Y55.7", 1);
+  search("氦(非药用) T59.8 X44.-", 1);
+  search("氦(非药用) T59.8 X47.8", 1);
+  search("福尔马林(蒸气) X47.-", 1);
+  search("氦(药用) T59.8", 0);
+  search("Helium (medicinal) X47.8", 0);
+  search("氦(药用) 非药用", 0);
+  search("氦(非药用) T59.8 X44.- X67.8", 0);
+  search("Pesticide (dust) T60.2", 0);
+  const descendant = search("氦(非药用) T48.7", 1);
+  assert.match(descendant, /class="breadcrumb"/u);
+  assert.match(descendant, /code=T48\.7/u);
+  assert.doesNotMatch(descendant, /code=T59\.8/u);
 });

@@ -101,7 +101,7 @@ test("drug path searches match one line of ancestry without merging sibling bran
 
 test("Chinese-only carbolic cross-reference and 2016 codes are explicitly distinguished", () => {
   const card = open("Carbolic acid").html();
-  assert.match(card, /版次差异：中文版原书第 1671 页仅作转见，五栏空白/u);
+  assert.match(card, /版次差异：中文版第 1671 页仅作转见，五栏空白/u);
   assert.match(card, /WHO 英文第 5 版（2016）/u);
   assert.match(card, /code=T54\.0/u);
   assert.doesNotMatch(card, /<time class="who-date"/u);
@@ -141,6 +141,27 @@ test("both builds accept isotope dash spacing and minus signs without broadening
   const root = new URL("../", import.meta.url);
   const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
   const check = (inline) => {
+    for (const [mass, raised, wide] of [["125", "¹²⁵", "１２５"], ["131", "¹³¹", "１３１"]]) {
+      const plain = open("碘 " + mass, inline);
+      assert.equal(plain.count(), "找到 1 条");
+      assert.match(plain.html(), /code=Y57\.6/u);
+      for (const phrase of [raised + "碘", mass + " 碘", "Ｔ５０．８　" + wide + "－碘",
+        raised + "I Y57.6", "I-" + mass, mass + " − Iodine X44.- / X64.-"]) {
+        const tab = open(phrase, inline);
+        assert.equal(tab.count(), "找到 1 条", phrase);
+        assert.match(tab.html(), /第 1589 页/u, phrase);
+        assert.match(tab.html(), /code=Y57\.6/u, phrase);
+        assert.equal(tab.html().match(/data-feedback-position="\d+"/u)?.[0],
+          plain.html().match(/data-feedback-position="\d+"/u)?.[0], phrase);
+      }
+      assert.equal(open(raised + "碘 Y57.5", inline).count(), "找到 0 条");
+    }
+    for (const phrase of ["乙碘油(¹³¹碘)(诊断用药) Y57.5", "Ethiodized oil (¹³¹I) Y57.5", "乙碘油 131碘"]) {
+      const tab = open(phrase, inline);
+      assert.equal(tab.count(), "找到 1 条", phrase);
+      assert.match(tab.html(), /第 1696 页/u, phrase);
+      assert.match(tab.html(), /code=Y57\.5/u, phrase);
+    }
     for (const n of [125, 131]) {
       for (const [prefix, separator] of [["碘", "−"], ["Iodine", " - "], ["碘", " -"], ["碘", "- "]]) {
         const phrase = prefix + separator + n;
@@ -150,7 +171,15 @@ test("both builds accept isotope dash spacing and minus signs without broadening
         assert.match(actual.html(), /code=T50\.8/u);
       }
     }
-    for (const phrase of ["碘 − 132", "iodine--125", "sodium − 125", "iodine − 1250"]) {
+    for (const phrase of ["氙", "Xenon", "¹²⁷氙", "133Xe", "Xe-127", "氙１３３", "Xenon − 133 T50.8", "127-Xe"]) {
+      const actual = open(phrase, inline);
+      // Bare Xenon also matches Mexenone under the normal substring search.
+      assert.equal(actual.count(), phrase === "Xenon" ? "找到 2 条" : "找到 1 条", phrase);
+      assert.match(actual.html(), /code=T50\.8/u, phrase);
+      assert.doesNotMatch(actual.html(), /显效药/u, phrase);
+    }
+    for (const phrase of ["碘 − 132", "iodine--125", "sodium − 125", "iodine − 1250",
+      "Xe-131", "氙1270", "Xenon--133", "显效药 T50.8", "133Xe Y57.5"]) {
       assert.match(open(phrase, inline).count(), /找到 0 条/u, phrase);
     }
   };
@@ -391,5 +420,34 @@ test("both builds allow optional spaces around separators between valid code tok
     build(["--original"]);
     const original = await readFile(new URL("dist/index.html", root), "utf8");
     check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1], false);
+  } finally { build(); }
+});
+
+test("compact numbered vitamins reach the printed p1682 subentries in both builds", async () => {
+  const root = new URL("../", import.meta.url);
+  const build = (args = []) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  const check = (inline) => {
+    for (const [compact, spaced] of [
+      ["维生素B₁₅", "维生素 B15"],
+      ["VitaminB15", "Vitamin B15"],
+      ["维生素B12 T45.2", "维生素 B12 T45.2"],
+      ["Ｔ４５．２　维生素Ｂ１５", "T45.2 维生素 B15"],
+      ["维生素D3 Y54.7", "维生素 D3 Y54.7"],
+      ["维生素K1 Y44.3", "维生素 K1 Y44.3"],
+    ]) {
+      const result = open(compact, inline).html();
+      assert.match(result, /第 1682 页/u, compact);
+      assert.equal(result, open(spaced, inline).html(), compact);
+    }
+    assert.match(open("维生素B12a", inline).html(), /Hydroxocobalamin/u);
+    for (const query of ["维生素B12a T45.2", "维生素B15 Y44.1", "维生素B150"]) {
+      assert.equal(open(query, inline).count(), "找到 0 条", query);
+    }
+  };
+  check(script);
+  try {
+    build(["--original"]);
+    const original = await readFile(new URL("dist/index.html", root), "utf8");
+    check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
   } finally { build(); }
 });

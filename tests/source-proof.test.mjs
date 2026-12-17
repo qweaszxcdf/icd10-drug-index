@@ -36,3 +36,150 @@ test("Hydroxyquinoline continuation belongs to one coded entry and Oxitriptan pr
   assert(!rows.some(r => r.name_zh === "羟丙酮(抗寄生虫药)"));
   assert.equal(find(1667, "Oxitriptan").name_zh, "羟色氨酸(抗抑郁药，镇癫痫药)");
 });
+
+test("p1685 Xenon has its own isotopes and five codes, not the adjacent Agonist alias", () => {
+  const fields = ["poisoning_chapter19", "accidental", "intentional_self_harm", "undetermined_intent", "treatment_adverse_effect"];
+  const xenon = find(1693, "Xenon (¹²⁷Xe)(¹³³Xe)");
+  const agonist = find(1693, "Agonist");
+  assert.equal(xenon.name_zh, "氙(¹²⁷氙)(¹³³氙)");
+  assert.deepEqual(fields.map(f => xenon[f]), ["T50.8", "X44.-", "X64.-", "Y14.-", "Y57.6"]);
+  assert.equal(agonist.name_zh, "显效药(剂) - 现译名 激动药(剂)");
+  assert.deepEqual(fields.map(f => agonist[f]), ["", "", "", "", ""]);
+});
+
+test("anticonvulsant qualifiers preserve the printed 痫 character", () => {
+  assert.equal(find(1633, "Antiepileptic").name_zh, "抗癫痫药");
+  assert.equal(find(1632, "Carbamazepine").name_zh, "卡马西平(镇癫痫，镇痛药)");
+  assert.equal(find(1704, "Hydantoin derivative NEC").name_zh, "乙内酰脲衍生物(治癫痫)NEC");
+  assert.equal(rows.filter(row => /癫[疯痈]/u.test(row.name_zh)).length, 0);
+});
+
+test("printed p1596 continuations remain on the right rows, including a revised child", () => {
+  const dipro = find(1604, "Dihydroxypropyl theophylline, Diprophylline");
+  assert.equal(dipro.poisoning_chapter19, "T50.2");
+  assert.equal(dipro.treatment_adverse_effect, "Y54.5");
+  assert.equal(find(1604, "Dianthone, Dihydroxyanthraquinone").poisoning_chapter19, "T47.2");
+  assert.equal(find(1604, "Dihydroxyaluminum sodium carbonate").poisoning_chapter19, "T47.1");
+  assert.equal(find(1604, "BAL, Dimercaprol (British anti-lewisite)").name_zh, "二巯丙醇(英国抗路易士药剂)(砷及金属解毒剂)");
+  const benzene = find(1604, "Binitrobenzol, Dinitrobenzol, Dinitrobenzene");
+  const vapor = rows[benzene.children[0]];
+  assert.equal(vapor.name_en, "vapor");
+  assert.equal(vapor.accidental, "X47.8");
+  assert.equal(vapor.who.previous.accidental, "X47.-");
+  assert.equal(find(1604, "Dinitro(-ortho-)cresol (pesticide)(spray), DNOC").poisoning_chapter19, "T65.3");
+  assert.equal(find(1627, "Isoethadione, Paramethadione").name_zh, "甲乙双酮[帕腊美萨酮](镇癫痫药)");
+});
+
+test("phosphate, sulfur and Tiapride stay separate on printed p1633", () => {
+  const phosphate = find(1641, "Phosphate");
+  assert.equal(phosphate.name_zh, "磷酸盐");
+  assert.deepEqual(phosphate.children.map(i => rows[i].name_en), ["tricresyl", "laxative"]);
+  assert.equal(find(1641, "Pyridoxal phosphate").name_zh, "磷酸吡哆醛");
+  const sulfur = find(1641, "Sulfur, sulfurated, sulfuric, sulfurous, sulfuryl (compounds NEC) (medicinal)");
+  assert.equal(sulfur.name_zh, "硫，含硫的，亚硫的，磺酰基(化合物 NEC)(药用)");
+  assert.equal(sulfur.accidental, "X47.8");
+  assert.equal(sulfur.who.previous.accidental, "X47.-");
+  assert.equal(rows[sulfur.children[0]].name_en, "dioxide (gas)");
+  const t = find(1641, "Tiapride");
+  assert.deepEqual([t.name_zh, t.poisoning_chapter19, t.accidental, t.intentional_self_harm, t.undetermined_intent, t.treatment_adverse_effect],
+    ["硫必利(抗精神病药)", "T43.5", "X41.-", "X61.-", "Y11.-", "Y49.5"]);
+});
+
+test("printed p1640 has one hormone alias, Ispagula husk and distinct antibiotic and vasodilator entries", () => {
+  const aliases = rows.filter(r => r.page === 1648 && r.name_en === "Follicle-stimulating hormone, human");
+  assert.equal(aliases.length, 1);
+  assert.equal(aliases[0].name_zh, "卵泡刺激素 - 现译名 促卵泡激素，人");
+  assert.deepEqual(aliases[0].children, []);
+  const husk = find(1648, "husk");
+  assert.equal(rows[husk.parent].name_en, "Ispagula");
+  assert.equal(husk.poisoning_chapter19, "T47.4");
+  for (const [name, poisoning, adverse] of [["Rolitetracycline", "T36.4", "Y40.4"], ["Raubasine", "T46.7", "Y52.7"]]) {
+    const r = find(1648, name);
+    assert.deepEqual([r.poisoning_chapter19, r.treatment_adverse_effect], [poisoning, adverse]);
+  }
+});
+
+test("printed bilingual alias continuations keep their own parent and medication", () => {
+  assert.equal(find(1583, "Phenobarbital, Fenobarbital, Phenobarbitone, Phenemal").poisoning_chapter19, "T42.3");
+  assert.equal(find(1696, "Carbolonium (bromide), Hexafluorenium bromide, Hexcarbacholine bromide").poisoning_chapter19, "T48.1");
+  assert.equal(find(1696, "Bromochlorosalicylanilide, Bromosalicylchloranitide").poisoning_chapter19, "T49.0");
+  assert.equal(find(1696, "Bromodiphenhydramine, Bromazine").poisoning_chapter19, "T45.0");
+  assert.equal(find(1703, "Ethylidene").name_zh, "乙叉[乙撑][亚乙基]");
+  assert.equal(find(1704, "Netilmicin").name_zh, "乙基紫苏霉素 - 现译名 萘替米星");
+});
+
+test("Vitamin NEC keeps its 18 direct subentries and the distinct B NEC child (printed p1682)", () => {
+  const vitamins = find(1690, "Vitamin NEC").children.map(i => rows[i]);
+  assert.deepEqual(vitamins.map(v => v.name_en), [
+    "A", "B NEC", "B₁", "B₂", "B₆", "B₁₂", "B₁₅", "C", "D", "D₂", "D₃", "E",
+    "E acetate", "K NEC", "K₁", "K₂", "ulceroprotectant", "PP",
+  ]);
+  assert.deepEqual(vitamins[1].children.map(i => rows[i].name_en), ["nicotinic acid"]);
+  for (const v of vitamins) {
+    const pair = v.name_en.startsWith("K") ? ["T45.7", "Y44.3"] :
+      v.name_en.startsWith("D") ? ["T45.2", "Y54.7"] :
+      v.name_en === "B₁₂" ? ["T45.2", "Y44.1"] :
+      v.name_en === "ulceroprotectant" ? ["T47.1", "Y53.1"] : ["T45.2", "Y57.7"];
+    assert.deepEqual([v.poisoning_chapter19, v.treatment_adverse_effect], pair);
+    assert.deepEqual([v.accidental, v.intentional_self_harm, v.undetermined_intent], ["X44.-", "X64.-", "Y14.-"]);
+  }
+});
+
+test("coded drug names and their aliases keep separate headwords in the source order", () => {
+  assert.deepEqual(rows.filter(r => r.page === 1574 && r.name_en === "Alfacalcidol").map(r => r.name_zh),
+    ["阿法骨化醇[阿法西多](维生素类)", "阿法西多-现译名阿法骨化醇"]);
+  assert.equal(find(1653, "Miokamycin").name_zh, "米卡霉素[乙酰麦迪霉素][醋酸麦迪霉素]");
+  assert.equal(find(1674, "Tricyclamol chloride, Tridihexethyl iodide").poisoning_chapter19, "T44.3");
+  assert.equal(find(1695, "Sincalide").poisoning_chapter19, "T50.8");
+  assert.equal(find(1695, "Cinchocaine, Dibucaine").poisoning_chapter19, "T41.3");
+  assert.equal(find(1695, "Monooctanoin, Octanoin").poisoning_chapter19, "T50.9");
+  assert.equal(find(1701, "Epirizole").accidental, "X40.-");
+  assert.equal(find(1701, "Eprazinone").poisoning_chapter19, "T48.4");
+});
+
+test("continuation lines retain the printed drug qualifiers and DDT alias on pp1595 and 1685", () => {
+  for (const [page, en, zh, code] of [
+    [1603, "Dimethisoquin, Quinisocaine", "二甲异喹[奎尼卡因][喹坦](局部麻醉药)", "T49.1"],
+    [1603, "TMTD, Tetramethylthiuram (disulfide) NEC", "二硫四甲秋兰姆[福双美]NEC", "T60.3"],
+    [1603, "DDT (dust)", "二氯二苯三氯乙烷(粉尘) - 现译名 滴滴涕", "T60.1"],
+    [1603, "Dichloroformoxine, not in war", "二氯甲醛肟，非战争中", "T65.8"],
+    [1693, "Tin (chloride) (dust) (oxide) NEC", "锡(氯化锡)(粉尘)(氧化锡)NEC", "T56.6"],
+    [1693, "Detergent (local) (medicinal) NEC", "洗涤剂(局部)(药用)NEC", "T49.2"],
+    [1693, "Plasminogen (tissue) activator", "纤溶酶原(组织)活化因子", "T45.6"],
+  ]) {
+    const row = find(page, en);
+    assert.equal(row?.name_zh, zh, en);
+    assert.equal(row.poisoning_chapter19, code);
+  }
+});
+
+test("bilingual continuation qualifiers and aliases survive the WHO projection", () => {
+  assert.equal(find(1595, "Monoamine oxidase inhibitor NEC").name_zh, "单胺氧化酶抑制剂NEC");
+  assert.equal(find(1622, "Muscle-tone depressant, central NEC").poisoning_chapter19, "T42.8");
+  assert.equal(find(1685, "Cosyntropin, Tetracosactide, Tetracosactrin").poisoning_chapter19, "T38.8");
+  assert.equal(find(1702, "Etidronic acid (disodium salt)").name_zh, "依替膦酸[羟乙磷酸](二钠盐)(络合剂)");
+  assert.equal(find(1702, "suspension (amorphous) (crystalline)").name_zh, "混悬液(非晶形的)(晶状的)");
+  assert.equal(find(1704, "Ethylenediamine theophylline").name_zh, "乙二胺茶碱");
+  assert.equal(find(1705, "oxide (fumigant) (nonmedicinal)").who.previous.accidental, "X47.-");
+  assert.equal(find(1713, "Levopropylhexedrine").name_zh, "左丙己君(食欲抑制药)");
+});
+
+test("printed roots remain distinct; Choke damp is a dated three-column revision, not an append", () => {
+  const columns = ["poisoning_chapter19", "accidental", "intentional_self_harm", "undetermined_intent", "treatment_adverse_effect"];
+  for (const [page, en, zh, ...codes] of [
+    [1704, "Ethiodized oil (¹³¹I)", "乙碘油(¹³¹碘)(诊断用药)", "T50.8", "X44.-", "X64.-", "Y14.-", "Y57.5"],
+    [1712, "Choke damp", "窒息毒气(矿内毒气)", "T59.7", "X47.8", "X67.8", "Y17.8", ""],
+    [1712, "Seeds, poisonous", "种子，有毒的", "T62.2", "X49.-", "X69.-", "Y19.-", ""],
+    [1712, "Secbutabarbital", "仲丁比妥(镇静催眠药)", "T42.3", "X41.-", "X61.-", "Y11.-", "Y47.0"],
+  ]) {
+    assert.equal(rows.filter(row => row.name_en === en).length, 1);
+    const row = find(page, en);
+    assert.equal(row.name_zh, zh);
+    assert.equal(row.parent, null);
+    assert.deepEqual(columns.map(key => row[key]), codes);
+  }
+  const gas = find(1712, "Choke damp");
+  assert.equal(gas.who.action, "revise");
+  assert.equal(gas.who.date, "2019-01");
+  assert.deepEqual(gas.who.previous, { accidental: "X47.-", intentional_self_harm: "X67.-", undetermined_intent: "Y17.-" });
+});
