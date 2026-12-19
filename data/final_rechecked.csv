@@ -1446,8 +1446,8 @@
 1610,0,氟泼尼定(肾上腺皮质激素类),Fluprednidene,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1610,0,氟泼尼龙(肾上腺皮质激素类),Fluprednisolone,T38.0,X44.-,X64.-,Y14.-,Y42.0
 1610,0,氟羟甲基睾丸素-现译名 氟甲睾酮,Fluoxymesterone,T38.7,X44.-,X64.-,Y14.-,Y42.7
-1611,0,氟羟强的松龙 - 现译名 曲安西龙,Flurandrenolone,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1611,0,曲安西龙（肾上腺皮质激素类）,Triamcinolone,T49.0,X44.-,X64.-,Y14.-,Y56.0
+1611,0,氟羟可舒松(肾上腺皮质激素类),Flurandrenolone,T49.0,X44.-,X64.-,Y14.-,Y56.0
+1611,0,氟羟强的松龙 - 现译名 曲安西龙,Triamcinolone,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1611,0,氟嗪酸-现译名 氧氟沙星,Ofloxacin,T36.8,X44.-,X64.-,Y14.-,Y40.8
 1611,0,氟轻松[氟西奈德][醋酸氟轻松](肾上腺皮质激素类),Fluocinolone (acetonide),T49.0,X44.-,X64.-,Y14.-,Y56.0
 1611,0,氟氢可的松,"Fluorhydrocortisone, Fludrocortisone",T50.0,X44.-,X64.-,Y14.-,Y54.0
@@ -1629,7 +1629,7 @@
 1615,0,庚巴比妥,Heptabarbitone,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1615,0,庚二酮,Pimelic ketone,T52.8,X46.-,X66.-,Y16.-,
 1615,0,公用气体,Utility gas,T58,X47.-,X67.-,Y17.-,
-1615,0,汞（汞制剂）（汞化物）（亚汞）（化合物）（氰化物）（烟雾）（非药用）（蒸气）NEC,"Mercury, mercurial, mercuric, mercurous (compounds) (cyanide) (fumes) (nonmedicinal) (vapor) NEC",T56.1,X49.-,X69.-,Y19.-,
+1615,0,汞(制剂)(亚汞)(化合物)(氰化物)(烟雾)(非药用)(蒸气)NEC,"Mercury, mercurial, mercuric, mercurous (compounds) (cyanide) (fumes) (nonmedicinal) (vapor) NEC",T56.1,X49.-,X69.-,Y19.-,
 1615,1,抗感染药,anti-infective,,,,,
 1615,2,局部,local,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1615,2,全身,systemic,T37.8,X44.-,X64.-,Y14.-,Y41.8
@@ -3546,17 +3546,15 @@
 1663,1,胆影葡胺,iodipamide,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1663,1,泛影葡胺,diatrizoate,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1663,1,锑酸盐,antimoniate,T37.8,X44.-,X64.-,Y14.-,Y41.8
-1663,1,碘曲葡胺,iotroxate,T50.8,X44.-,X64.-,Y14.-,Y57.5
 1663,0,葡聚糖（40）（70）（150）-现译名 右旋糖酐,Dextran (40)(70)(150),T45.8,X44.-,X64.-,Y14.-,Y44.7
 1663,0,葡美辛(抗炎镇痛药),Glucametacin,T39.3,X40.-,X60.-,Y10.-,Y45.3
 1663,0,葡醛内脂(保肝药),Glucurolactone,T47.8,X44.-,X64.-,Y14.-,Y53.8
 1663,0,葡糖酸,Gluconic acid,T50.9,X44.-,X64.-,Y14.-,Y43.5
-1663,0,葡萄糖(右旋糖),Glucose,T50.3,X44.-,X64.-,Y14.-,Y54.6
+1663,0,葡萄糖(右旋糖),"Dextrose, Glucose",T50.3,X44.-,X64.-,Y14.-,Y54.6
 1663,1,伴有氯化钠,with sodium chloride,T50.3,X44.-,X64.-,Y14.-,Y54.6
-1663,0,葡萄糖（右旋糖）,Dextrose,T50.3,X44.-,X64.-,Y14.-,Y54.6
-1663,1,浓缩溶液，静脉内注射,"concentrated solution, intravenous",T46.8,X44.-,X64.-,Y14.-,Y52.8
-1663,0,格隆铵,Glycopyrronium,T44.3,X43.-,X63.-,Y13.-,Y51.3
-1663,1,溴化物[格隆溴铵](抗胆碱药),bromide,T44.3,X43.-,X63.-,Y13.-,Y51.3
+1663,1,浓缩溶液，静脉内注射的,"concentrated solution, intravenous",T46.8,X44.-,X64.-,Y14.-,Y52.8
+1663,1,溴化物[格隆溴铵](抗胆碱药),Glycopyrronium bromide,T44.3,X43.-,X63.-,Y13.-,Y51.3
+1663,0,葡萄糖吡咯,Glycopyrronium,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1663,0,葡萄糖酸锑钠,Stibogluconate,T37.3,X44.-,X64.-,Y14.-,Y41.3
 1663,0,葡烟腙(抗结核药),Glyconiazide,T37.1,X44.-,X64.-,Y14.-,Y41.1
 1664,0,普伐他汀(降血脂药),Pravastatin,T46.6,X44.-,X64.-,Y14.-,Y52.6
@@ -5316,7 +5314,7 @@
 1708,1,破伤风,tetanus,T50.9,X44.-,X64.-,Y14.-,Y58.4
 1708,1,伤寒,typhoid,T50.9,X44.-,X64.-,Y14.-,Y58.1
 1708,1,伤寒副伤寒,TAB,T50.9,X44.-,X64.-,Y14.-,Y58.1
-1708,1,鼠疫Y,plague,T50.9,X44.-,X64.-,Y14.-,Y58.3
+1708,1,鼠疫,plague,T50.9,X44.-,X64.-,Y14.-,Y58.3
 1708,1,天花Y,smallpox,T50.9,X44.-,X64.-,Y14.-,Y59.0
 1708,1,细菌NEC,bacterial NEC,T50.9,X44.-,X64.-,Y14.-,Y58.9
 1708,2,混合的NEC,mixed NEC,T50.9,X44.-,X64.-,Y14.-,Y58.8

@@ -1,3 +1,4 @@
+import { projectGlucose } from "./project-glucose.mjs";
 import { applyWho2019 } from "./who-2019.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -245,7 +246,7 @@ async function build() {
   const differences = JSON.parse(await fs.readFile(path.join(root, "data/fifth-edition-cells.json"), "utf8"));
   const editionRows = showLevomepromazineEdition(presentPrintedDrugRows(applyEditionCells(rows, differences, original), original), original);
   const projected = original ? editionRows : applyPesticideEdition(editionRows.map(supplementFifthEdition));
-  const records = buildHierarchy(normalizeRows(showTopicalEdition(projected, original)));
+  const records = buildHierarchy(normalizeRows(showTopicalEdition(projectGlucose(projected, original), original)));
   if (!original && records.length !== manifest.counts.active + manifest.counts.retired) throw new Error("Merged display count mismatch");
   const serializedData = serializeForInlineScript(records);
   const output = template.replace(
