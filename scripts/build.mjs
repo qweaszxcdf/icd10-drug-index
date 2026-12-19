@@ -32,6 +32,13 @@ const IVERMECTIN_EDITION_ROWS = new Map([
 ]);
 
 function supplementFifthEdition(row) {
+  if (!row.who && row.page === "1709" && row.level === "0" && row.name_en === "Paint, Varnish NEC" && row.poisoning_chapter19 === "T65.4") {
+    return { ...row, name_en: "Paint NEC", poisoning_chapter19: "T65.6", editionSupplement: "varnish-fifth" };
+  }
+  if (!row.who && row.page === "1604" && row.level === "0" && row.name_en === "Dihydroxypropyl theophylline, Diprophylline, Glyphylline" &&
+      row.poisoning_chapter19 === "T48.6" && row.treatment_adverse_effect === "Y55.6") {
+    return { ...row, name_en: "Dihydroxypropyl theophylline, Diprophylline", poisoning_chapter19: "T50.2", treatment_adverse_effect: "Y54.5", editionSupplement: "glyphylline-fifth" };
+  }
   if (!row.who && String(row.level) === "0" &&
       IVERMECTIN_EDITION_ROWS.get(row.page) === row.name_zh &&
       row.name_en === "Ivermectin" && row.poisoning_chapter19 === "T37.4" &&

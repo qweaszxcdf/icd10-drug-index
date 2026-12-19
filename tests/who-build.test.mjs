@@ -97,3 +97,21 @@ test("source-only edition discrepancies preserve original cells without inventin
     assert.equal(find(merged).who,undefined);
   }
 });
+
+test("combined printed entries are separated in the fifth-edition view; both chlorobutanol headings receive the formal update", () => {
+ const o=build(["--original"]), m=build(), lookup=(list,name,page)=>list.find(x=>x.name_en===name && (page===undefined || x.page===page));
+ assert.equal(lookup(o,"Paint, Varnish NEC",1709).poisoning_chapter19,"T65.4");
+ const paint=lookup(m,"Paint NEC",1709), varnish=lookup(m,"Varnish",null);
+ assert.deepEqual([paint.poisoning_chapter19,paint.children.length,varnish.poisoning_chapter19,varnish.children.length],["T65.6",5,"T65.4",0]);
+ const joined=lookup(o,"Dihydroxypropyl theophylline, Diprophylline, Glyphylline",1604);
+ assert.deepEqual([joined.poisoning_chapter19,joined.treatment_adverse_effect],["T48.6","Y55.6"]);
+ const d=lookup(m,"Dihydroxypropyl theophylline, Diprophylline",1604),g=lookup(m,"Glyphylline",null);
+ assert.deepEqual([d.poisoning_chapter19,d.treatment_adverse_effect,g.poisoning_chapter19,g.treatment_adverse_effect],["T50.2","Y54.5","T48.6","Y55.6"]);
+ for (const row of [paint,varnish,d,g]) assert.equal(row.who,undefined);
+ for (const [page,name] of [[1645,"Chlorobutanol, Chlorbutol"],[1675,"Chlorobutanol"]]) {
+  assert.equal(lookup(o,name,page).poisoning_chapter19,"T49.0");
+  assert.equal(lookup(m,name,page).who.date,"1999-01");
+  assert.equal(lookup(m,name,page).poisoning_chapter19,"T42.6");
+ }
+ assert.equal(lookup(o,"Chlorbutol",1675).poisoning_chapter19,"T42.6");
+});

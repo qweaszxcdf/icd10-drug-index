@@ -1197,7 +1197,7 @@
 1604,0,二茂镍,Nickelocene,T56.8,X49.-,X69.-,Y19.-,
 1604,0,二硼烷(气体),Diborane (gas),T59.8,X47.-,X67.-,Y17.-,
 1604,0,二羟苯基丙氨酸-现译名多巴,Dopa,T42.8,X41.-,X61.-,Y11.-,Y46.7
-1604,0,二羟丙茶碱(支气管扩张药),"Dihydroxypropyl theophylline, Diprophylline",T50.2,X44.-,X64.-,Y14.-,Y54.5
+1604,0,二羟丙茶碱(支气管扩张药),"Dihydroxypropyl theophylline, Diprophylline, Glyphylline",T48.6,X44.-,X64.-,Y14.-,Y55.6
 1604,0,二羟基蒽酚- 现译名 地蒽酚,"Dithranol, Anthralin",T49.4,X44.-,X64.-,Y14.-,Y56.4
 1604,0,二羟基蒽醌[茜素](缓泻药),"Dianthone, Dihydroxyanthraquinone",T47.2,X44.-,X64.-,Y14.-,Y53.2
 1604,0,二羟化铝碳酸钠(制酸药),Dihydroxyaluminum sodium carbonate,T47.1,X44.-,X64.-,Y14.-,Y53.1
@@ -3977,7 +3977,7 @@
 1675,0,三氯噻嗪(利尿降压药),Trichlormethiazide,T50.2,X44.-,X64.-,Y14.-,Y54.3
 1675,0,三氯生(消毒防腐剂),Triclosan,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1675,0,三氯叔丁醇[氯丁醇],Chlorbutol,T42.6,X41.-,X61.-,Y11.-,Y47.2
-1675,0,三氯叔丁醇[氯丁醇](局麻药，镇静催眠药),Chlorobutanol,T42.6,X41.-,X61.-,Y11.-,Y47.2
+1675,0,三氯叔丁醇[氯丁醇](局麻药，镇静催眠药),Chlorobutanol,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1675,0,三氯乙醛-现译名水合氯醛,Chloral,T42.6,X41.-,X61.-,Y11.-,Y47.2
 1675,0,三氯乙烷,Trichloroethane,T53.2,X46.-,X66.-,Y16.-,
 1675,0,三氯乙烯,"Trichloroethylene, Trichlorethylene",T53.2,X46.-,X66.-,Y16.-,
@@ -5368,7 +5368,7 @@
 1709,1,尼哦[苯甲酸甲酯],Niobe,T52.8,X46.-,X66.-,Y16.-,
 1709,1,润滑,lubricating,T52.0,X46.-,X66.-,Y16.-,
 1709,1,烟雾,fumes,T59.8,X47.-,X67.-,Y17.-,
-1709,0,油漆[涂料]NEC,Paint NEC,T65.6,X49.-,X69.-,Y19.-,
+1709,0,油漆[涂料]NEC,"Paint, Varnish NEC",T65.4,X49.-,X69.-,Y19.-,
 1709,1,剥脱剂,stripper,T52.8,X46.-,X66.-,Y16.-,
 1709,1,铅(烟雾),lead (fumes),T56.0,X49.-,X69.-,Y19.-,
 1709,1,清除剂,cleaner,T52.9,X46.-,X66.-,Y16.-,

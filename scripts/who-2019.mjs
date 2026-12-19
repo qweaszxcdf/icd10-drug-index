@@ -65,11 +65,13 @@ export function applyWho2019(rows, csvText, manifest, section) {
   };
 
   for (const op of manifest.operations) {
-    // Only this explicitly identified WHO fifth-edition addition is undated.
+    // Named fifth-edition entries absent as independent rows from the Chinese printing.
+    const editionEntries = new Map([["Pesticide (dust) (fumes) (vapor) NEC",[806,"pesticide-fifth"]],
+      ["Varnish",[836,"varnish-fifth"]],["Glyphylline",[772,"glyphylline-fifth"]]]);
+    const ed = editionEntries.get(op.after_fields?.name_en);
     const editionOnly = op.op === "append" && op.edition?.volume === 3 &&
-      op.edition?.printed_page === 806 && op.edition?.year === 2016 &&
-      op.parent === null && !op.descendants && !op.date && !op.source &&
-      op.after_fields.name_en === "Pesticide (dust) (fumes) (vapor) NEC";
+      ed && op.edition?.printed_page === ed[0] && op.edition?.year === 2016 &&
+      op.parent === null && !op.descendants && !op.date && !op.source;
     if (!editionOnly && (!isDate(op.date) || !isSource(op.source))) {
       throw new Error("WHO operation lacks provenance");
     }
@@ -84,7 +86,7 @@ export function applyWho2019(rows, csvText, manifest, section) {
       hierarchy(pack.map((r) => ({ ...r, level: Number(r.level) - baseLevel })), name);
       const groups = appended.get(end) || [];
       groups.push({ parent, baseLevel, pack: pack.map((row, i) => ({
-        ...row, ...(editionOnly ? { editionSupplement: "pesticide-fifth" } : { who: i === 0 ? who : { action: "append", source: who.source } }),
+        ...row, ...(editionOnly ? { editionSupplement: ed[1] } : { who: i === 0 ? who : { action: "append", source: who.source } }),
       })) });
       appended.set(end, groups);
       continue;

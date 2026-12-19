@@ -1281,6 +1281,8 @@
       }
 
       function renderEditionNote(row) {
+        if (row.editionSupplement === "varnish-fifth") return '<p class="edition-note">版次差异：中文版第 1701 页将 Paint、Varnish 合列为 T65.4。WHO 英文第 5 版第 804、836 页分别列为 T65.6 和 T65.4。</p>';
+        if (row.editionSupplement === "glyphylline-fifth") return '<p class="edition-note">版次差异：中文版第 1596 页合列为 T48.6／Y55.6；WHO 英文第 5 版第 756、758 页列 T50.2／Y54.5，第 772 页 Glyphylline 列 T48.6／Y55.6。</p>';
         if (row.editionNote) return '<p class="edition-note">' + escapeHtml(row.editionNote) + "</p>";
         if (row.editionSupplement === "pesticide-fifth" || row.editionSupplement === "insecticide-fifth") {
           return '<p class="edition-note">WHO 英文第 5 版（2016）已分列杀虫药与农药。2017 年 1 月修订仅将杀虫药及其“混合的”子项改为 T60.2。</p>';

@@ -5,24 +5,27 @@
     "repository": "qweaszxcdf/icd10-drug-index",
     "commit": "072a750bad9b3fd21a7758d98cc40c23f59cae35",
     "file": "data/final_rechecked.csv",
-    "sha256": "3ae12c7f1604cd7ac4cdfa8c6e2d9d4f435fb07cf694c71a3ce6e4f84fd3b727",
+    "sha256": "67da5349010b33b259489d5d9e994cb6e2de31e939afde2c1de51fb2ebc68d2b",
     "data_rows": 5564,
     "row_indexing": "zero-based, header excluded, logical CSV record",
     "corrected_from": "5307435becbbded7128b18b2461cf8a6fefedf93"
   },
   "counts": {
     "original": 5564,
-    "active": 5578,
+    "active": 5580,
     "retired": 2,
     "operations": {
-      "append": 16,
-      "replace": 188,
+      "append": 18,
+      "replace": 189,
       "remove": 2
     }
   },
   "source": "https://www.who.int/publications/m/item/official-who-icd-10-updates-2019-package",
   "audit": "https://github.com/qweaszxcdf/icd10-index/blob/ca32f1828429988adfdd09b3098dbf4e41be9c9a/docs/who-2019-alignment.md",
   "operations": [
+    {"op":"replace","row_index":3978,"path":["Chlorobutanol"],"before":{"page":"1675","level":"0","name_zh":"三氯叔丁醇[氯丁醇](局麻药，镇静催眠药)","name_en":"Chlorobutanol","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"poisoning_chapter19":"T42.6","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y47.2"},"source":"cumulative:3:30","date":"1999-01"},
+    {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"清漆","name_en":"Varnish","poisoning_chapter19":"T65.4","accidental":"X49.-","intentional_self_harm":"X69.-","undetermined_intent":"Y19.-","treatment_adverse_effect":""},"edition":{"volume":3,"printed_page":836,"year":2016}},
+    {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"二羟丙茶碱","name_en":"Glyphylline","poisoning_chapter19":"T48.6","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y55.6"},"edition":{"volume":3,"printed_page":772,"year":2016}},
     {"op":"replace","row_index":2362,"path":["Antianxiety drug NEC"],"before":{"page":"1634","level":"0","name_zh":"抗焦虑药NEC","name_en":"Antianxiety drug NEC","poisoning_chapter19":"T43.5","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y49.5"},"after_fields":{"treatment_adverse_effect":"Y47.9"},"source":"cumulative:3:9","date":"2010-01"},
     {"op":"replace","row_index":2821,"path":["Chlorobutanol, Chlorbutol"],"before":{"page":"1645","level":"0","name_zh":"氯丁醇-现译名 三氯叔丁醇","name_en":"Chlorobutanol, Chlorbutol","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"poisoning_chapter19":"T42.6","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y47.2"},"source":"cumulative:3:30","date":"1999-01"},
     {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"γ-羟基丁酸","name_en":"Gammahydroxybutyric acid","poisoning_chapter19":"T41.2","accidental":"X44","intentional_self_harm":"X64","undetermined_intent":"Y14","treatment_adverse_effect":"Y48.2"},"source":"effective2019:3:2","date":"2019-01"},
@@ -199,7 +202,7 @@
     {"op":"replace","row_index":5364,"path":["Oil (of)","vitriol (liquid)","fumes"],"before":{"page":"1709","level":"2","name_zh":"烟雾","name_en":"fumes","poisoning_chapter19":"T54.2","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:326","date":"2019-01"},
     {"op":"replace","row_index":1258,"path":["Osmic acid (liquid)","fumes"],"before":{"page":"1605","level":"1","name_zh":"气体","name_en":"fumes","poisoning_chapter19":"T54.2","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:329","date":"2019-01"},
     {"op":"replace","row_index":730,"path":["Ozone"],"before":{"page":"1591","level":"0","name_zh":"臭氧","name_en":"Ozone","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:331","date":"2019-01"},
-    {"op":"replace","row_index":5374,"path":["Paint NEC","fumes NEC"],"before":{"page":"1709","level":"1","name_zh":"烟雾NEC","name_en":"fumes NEC","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:335","date":"2019-01"},
+    {"op":"replace","row_index":5374,"path":["Paint, Varnish NEC","fumes NEC"],"before":{"page":"1709","level":"1","name_zh":"烟雾NEC","name_en":"fumes NEC","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:335","date":"2019-01"},
     {"op":"replace","row_index":1665,"path":["Phosgene (gas)"],"before":{"page":"1616","level":"0","name_zh":"光气[碳酰氯]","name_en":"Phosgene (gas)","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:337","date":"2019-01"},
     {"op":"replace","row_index":4334,"path":["Phosgene (gas)"],"before":{"page":"1684","level":"0","name_zh":"碳酰氯 -现译名 光气","name_en":"Phosgene (gas)","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:337","date":"2019-01"},
     {"op":"replace","row_index":1113,"path":["Polyester fumes"],"before":{"page":"1601","level":"0","name_zh":"多元酯烟雾","name_en":"Polyester fumes","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:339","date":"2019-01"},
