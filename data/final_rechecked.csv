@@ -1,7 +1,7 @@
 ﻿page,level,name_zh,name_en,poisoning_chapter19,accidental,intentional_self_harm,undetermined_intent,treatment_adverse_effect
 1573,0,1-丙醇,1-Propanol,T51.3,X45.-,X65.-,Y15.-,
 1573,0,1-二氨基-8-二-精氨酸-加压素,DDAVP,T38.8,X44.-,X64.-,Y14.-,Y42.8
-1573,0,1605(农药)-现译名 对硫磷,Thiofos,T60.0,X48.-,X68.-,Y18.-,Y56.0
+1573,0,1605(农药)-现译名 对硫磷,Thiofos,T60.0,X48.-,X68.-,Y18.-,
 1573,0,2-甲-4氯丙酸,Mecoprop,T60.3,X48.-,X68.-,Y18.-,
 1573,0,2-甲氧乙醇,2-Methoxyethanol,T52.3,X46.-,X66.-,Y16.-,
 1573,0,2-脱氧-5-氟尿苷,2-Deoxy-5-fluorouridine,T45.1,X44.-,X64.-,Y14.-,Y43.1
@@ -407,7 +407,7 @@
 1583,0,苯丁酸氮芥[瘤可宁](抗肿瘤药),Chlorambucil,T45.1,X44.-,X64.-,Y14.-,Y43.3
 1583,0,苯丁酰脲(镇癫痫药),Pheneturide,T42.6,X41.-,X61.-,Y11.-,Y46.6
 1583,0,苯丁酯脯酸- 现译名 依那普利,Enalapril,T46.4,X44.-,X64.-,Y14.-,Y52.4
-1583,0,苯丁唑酮-现译名保泰松,Phenylbutazone,T39.2,X40.-,X60.-,Y10.-,Y45.3
+1583,0,苯丁唑酮-现译名保泰松,Phenylbutazone,T39.2,X40.-,X60.-,Y10.0,Y45.3
 1583,0,苯二胺,Phenylenediamine,T65.3,X49.-,X69.-,Y19.-,
 1583,0,苯酚[酚](消毒防腐剂),Phenol,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1583,1,非药用NEC,nonmedicinal NEC,T54.0,X49.-,X69.-,Y19.-,
@@ -1236,7 +1236,7 @@
 1605,0,二氧林(冠状血管及外周血管扩张药),Dioxyline,T46.3,X44.-,X64.-,Y14.-,Y52.3
 1605,0,二乙(基),Diethyl,,,,,
 1605,1,苯甲酰胺(非药用的),toluamide (nonmedicinal),T60.8,X48.-,X68.-,Y18.-,
-1605,2,药用的,medicinal,T49.8,X44.-,X64.-,Y14.-,Y56.8
+1605,2,药用的,medicinal,T49.3,X44.-,X64.-,Y14.-,Y56.3
 1605,1,甲醇,carbinol,T51.3,X45.-,X65.-,Y15.-,
 1605,1,碳酸(二乙酯),carbonate,T52.8,X46.-,X66.-,Y16.-,
 1605,1,氧化物,oxide,T52.8,X46.-,X66.-,Y16.-,
@@ -1647,7 +1647,7 @@
 1616,0,骨化二醇(钙代谢调节药),Calcifediol,T45.2,X44.-,X64.-,Y14.-,Y54.7
 1616,0,骨化三醇(钙代谢调节药),Calcitriol,T45.2,X44.-,X64.-,Y14.-,Y54.7
 1616,0,钴(非药用)(烟雾)(工业用),Cobalt (nonmedicinal) (fumes)(industrial),T56.8,X49.-,X69.-,Y19.-,
-1616,1,药用(微量)(氯化物),medicinal (trace)(chloride),T45.8,X44.-,X64.-,Y14.-,Y44.1
+1616,1,药用(微量)(氯化物),medicinal (trace)(chloride),T45.8,X44.-,X64.-,Y14.-,
 1616,0,钴胺素[钴维生素],Cobalamine,T45.2,X44.-,X64.-,Y14.-,Y44.1
 1616,0,鼓风炉气体(含有一氧化碳),Blast furnace gas (carbon monoxide from),T58,X47.-,X67.-,Y17.-,
 1616,0,瓜尔豆胶(膏化剂),Cyamopsis tetragonoloba,T46.6,X44.-,X64.-,Y14.-,Y52.6
@@ -3000,7 +3000,7 @@
 1649,1,硬膜外,epidural,T41.3,X44.-,X64.-,Y14.-,Y48.3
 1649,1,直肠,rectal,T41.2,X44.-,X64.-,Y14.-,Y48.2
 1649,0,麻醉剂,Narcotic NEC,T40.6,X42.-,X62.-,Y12.-,Y45.0
-1649,1,合成的,synthetic NEC,T40.4,X42.-,X62.-,Y12.-,Y45.0
+1649,1,合成的,synthetic NEC,T40.6,X42.-,X62.-,Y12.-,Y45.0
 1649,0,麻醉前用药,Premedication anesthetic,T41.2,X44.-,X64.-,Y14.-,Y48.2
 1649,0,麻醉药 NEC (另见 麻醉),Anesthetic NEC (see also Anesthesia),T41.4,X44.-,X64.-,Y14.-,Y48.4
 1649,1,伴有肌肉松弛药,with muscle relaxant,T41.2,X44.-,X64.-,Y14.-,Y48.2
@@ -3385,7 +3385,7 @@
 1658,0,尼亚拉胺[尼阿拉米](抗抑郁药),Nialamide,T43.1,X41.-,X61.-,Y11.-,Y49.1
 1658,0,尼扎替丁(组胺H2受体阻滞药),Nizatidine,T47.0,X44.-,X64.-,Y14.-,Y53.0
 1658,0,尼唑苯酮(抗惊厥药),Nizofenone,T43.8,X41.-,X61.-,Y11.-,Y49.8
-1658,0,拟副交感神经药NEC,Parasympathomimetic drug NEC,T44.1,X43.-,X63.-,Y13.-,Y51.1
+1658,0,拟副交感神经药NEC,Parasympathomimetic drug NEC,T44.3,X43.-,X63.-,Y13.-,Y51.3
 1658,0,拟交感神经药NEC,Sympathomimetic NEC,T44.9,X43.-,X63.-,Y13.-,Y51.9
 1658,1,抗感冒药,anti-common-cold,T48.5,X44.-,X64.-,Y14.-,Y55.5
 1658,1,特指的 NEC,specified NEC,T44.9,X43.-,X63.-,Y13.-,Y51.9
@@ -4547,7 +4547,7 @@
 1690,0,维生素 K₃- 现译名 甲萘醌,"Menaphthone, Menadione",T45.7,X44.-,X64.-,Y14.-,Y44.3
 1690,0,维生素 NEC,Vitamin NEC,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1690,1,A,A,T45.2,X44.-,X64.-,Y14.-,Y57.7
-1690,1,维生素B NEC,B NEC,T45.2,X44.-,X64.-,Y14.-,Y57.7
+1690,1,维生素B NEC,B NEC,T45.2,X44.-,X64.-,Y14.-,Y52.7
 1690,2,烟酸,nicotinic acid,T46.7,X44.-,X64.-,Y14.-,Y52.7
 1690,1,B₁,B₁,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1690,1,B₂,B₂,T45.2,X44.-,X64.-,Y14.-,Y57.7
@@ -5322,7 +5322,7 @@
 1708,1,天花Y,smallpox,T50.9,X44.-,X64.-,Y14.-,Y59.0
 1708,1,细菌NEC,bacterial NEC,T50.9,X44.-,X64.-,Y14.-,Y58.9
 1708,2,混合的NEC,mixed NEC,T50.9,X44.-,X64.-,Y14.-,Y58.8
-1708,1,原虫,protozoal,T50.9,X44.-,X64.-,Y14.-,Y59.2
+1708,1,原虫,protozoal,T50.9,X44.-,X64.-,X64.-,Y59.2
 1708,0,益钙灵-现译名依降钙素,Elcatonin,T50.9,X44.-,X64.-,Y14.-,Y54.7
 1708,0,益康唑(抗真菌药),Econazole,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1708,0,因子,Factor,,,,,

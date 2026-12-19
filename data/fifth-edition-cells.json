@@ -1,0 +1,110 @@
+[
+  {
+    "page": "1573",
+    "name_en": "Thiofos",
+    "level": "0",
+    "name_zh": "1605(农药)-现译名 对硫磷",
+    "whoPrintedPage": 828,
+    "source": {
+      "treatment_adverse_effect": ""
+    },
+    "effective": {
+      "treatment_adverse_effect": "Y56.0"
+    }
+  },
+  {
+    "page": "1583",
+    "name_en": "Phenylbutazone",
+    "level": "0",
+    "name_zh": "苯丁唑酮-现译名保泰松",
+    "whoPrintedPage": 808,
+    "source": {
+      "undetermined_intent": "Y10.0"
+    },
+    "effective": {
+      "undetermined_intent": "Y10.-"
+    }
+  },
+  {
+    "page": "1605",
+    "name_en": "medicinal",
+    "level": "2",
+    "name_zh": "药用的",
+    "whoPrintedPage": 755,
+    "source": {
+      "poisoning_chapter19": "T49.3",
+      "treatment_adverse_effect": "Y56.3"
+    },
+    "effective": {
+      "poisoning_chapter19": "T49.8",
+      "treatment_adverse_effect": "Y56.8"
+    }
+  },
+  {
+    "page": "1616",
+    "name_en": "medicinal (trace)(chloride)",
+    "level": "1",
+    "name_zh": "药用(微量)(氯化物)",
+    "whoPrintedPage": 748,
+    "source": {
+      "treatment_adverse_effect": ""
+    },
+    "effective": {
+      "treatment_adverse_effect": "Y44.1"
+    }
+  },
+  {
+    "page": "1649",
+    "name_en": "synthetic NEC",
+    "level": "1",
+    "name_zh": "合成的",
+    "whoPrintedPage": 797,
+    "source": {
+      "poisoning_chapter19": "T40.6"
+    },
+    "effective": {
+      "poisoning_chapter19": "T40.4"
+    }
+  },
+  {
+    "page": "1658",
+    "name_en": "Parasympathomimetic drug NEC",
+    "level": "0",
+    "name_zh": "拟副交感神经药NEC",
+    "whoPrintedPage": 804,
+    "source": {
+      "poisoning_chapter19": "T44.3",
+      "treatment_adverse_effect": "Y51.3"
+    },
+    "effective": {
+      "poisoning_chapter19": "T44.1",
+      "treatment_adverse_effect": "Y51.1"
+    }
+  },
+  {
+    "page": "1690",
+    "name_en": "B NEC",
+    "level": "1",
+    "name_zh": "维生素B NEC",
+    "whoPrintedPage": 837,
+    "source": {
+      "treatment_adverse_effect": "Y52.7"
+    },
+    "effective": {
+      "treatment_adverse_effect": "Y57.7"
+    }
+  },
+  {
+    "page": "1708",
+    "name_en": "protozoal",
+    "level": "1",
+    "name_zh": "原虫",
+    "whoPrintedPage": 835,
+    "source": {
+      "undetermined_intent": "X64.-"
+    },
+    "effective": {
+      "undetermined_intent": "Y14.-"
+    }
+  }
+]

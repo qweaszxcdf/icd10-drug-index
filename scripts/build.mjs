@@ -58,6 +58,27 @@ function applyPesticideEdition(rows) {
   return rows;
 }
 
+// Distinguish the Chinese source cells from the corresponding WHO fifth-edition cells.
+function applyEditionCells(rows, differences, original) {
+  const labels = { poisoning_chapter19: "中毒", accidental: "意外", intentional_self_harm: "自害",
+    undetermined_intent: "意图不明", treatment_adverse_effect: "不良反应" };
+  for (const d of differences) {
+    const hits = rows.filter(r => r.page === d.page && r.name_en === d.name_en && r.name_zh === d.name_zh && r.level === d.level);
+    if (hits.length !== 1 || hits[0].who || !Number.isInteger(d.whoPrintedPage) ||
+        Object.keys(d.effective).length !== Object.keys(d.source).length ||
+        Object.keys(d.source).some(k => !Object.hasOwn(labels,k) || hits[0][k] !== d.source[k] ||
+        typeof d.effective[k] !== "string" || d.effective[k] === d.source[k])) {
+      throw new Error("Unmatched source-edition correction: "+d.name_en);
+    }
+    const describe = cells => Object.entries(cells).map(([k,v]) => labels[k]+"栏"+(v ? " "+v : "空白")).join("、");
+    Object.assign(hits[0], original ? {} : d.effective, {
+      editionNote: "版次差异：中文版第 "+(Number(d.page)-8)+" 页"+describe(d.source)+
+        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective)+"。"
+    });
+  }
+  return rows;
+}
+
 function normalizeRows(rows) {
   return rows.map((row, position) => ({
     index: position,
@@ -75,6 +96,7 @@ function normalizeRows(rows) {
     parent: null,
     children: [],
     ...(row.who ? { who: row.who } : {}),
+    ...(row.editionNote ? { editionNote: row.editionNote } : {}),
     ...(row.editionSupplement ? { editionSupplement: row.editionSupplement } : {}),
   }));
 }
@@ -142,7 +164,9 @@ async function build() {
   });
 
   const rows = original ? parsedRows : applyWho2019(parsedRows, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "drug");
-  const records = buildHierarchy(normalizeRows(original ? rows : applyPesticideEdition(rows.map(supplementFifthEdition))));
+  const differences = JSON.parse(await fs.readFile(path.join(root, "data/fifth-edition-cells.json"), "utf8"));
+  const editionRows = applyEditionCells(rows, differences, original);
+  const records = buildHierarchy(normalizeRows(original ? editionRows : applyPesticideEdition(editionRows.map(supplementFifthEdition))));
   const serializedData = serializeForInlineScript(records);
   const output = template.replace(
     DATA_PLACEHOLDER,

@@ -76,3 +76,24 @@ test("the fifth-edition pesticide branch predates the 2017 insecticide code upda
   assert.equal(pesticide.who, undefined);
   assert.equal(pesticide.poisoning_chapter19,"T60.9");
 });
+
+test("source-only edition discrepancies preserve original cells without inventing a date", () => {
+  const original = build(["--original"]), merged = build();
+  const expected = [[1573,"Thiofos","treatment_adverse_effect","","Y56.0"],
+    [1583,"Phenylbutazone","undetermined_intent","Y10.0","Y10.-"],
+    [1605,"medicinal","poisoning_chapter19","T49.3","T49.8"],
+    [1605,"medicinal","treatment_adverse_effect","Y56.3","Y56.8"],
+    [1616,"medicinal (trace)(chloride)","treatment_adverse_effect","","Y44.1"],
+    [1649,"synthetic NEC","poisoning_chapter19","T40.6","T40.4"],
+    [1658,"Parasympathomimetic drug NEC","poisoning_chapter19","T44.3","T44.1"],
+    [1658,"Parasympathomimetic drug NEC","treatment_adverse_effect","Y51.3","Y51.1"],
+    [1690,"B NEC","treatment_adverse_effect","Y52.7","Y57.7"],
+    [1708,"protozoal","undetermined_intent","X64.-","Y14.-"]];
+  for (const [p,n,k,a,b] of expected) {
+    const find = rows => rows.find(r=>r.name_en===n && r.page===p);
+    assert.equal(find(original)[k],a);
+    assert.equal(find(merged)[k],b);
+    assert.match(find(merged).editionNote,/WHO 英文第 5 版/);
+    assert.equal(find(merged).who,undefined);
+  }
+});

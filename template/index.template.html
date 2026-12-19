@@ -1170,7 +1170,7 @@
           <div class="code-cell">
             <span class="code-label">${label}</span>
             <span class="code-value">
-              ${renderField(row, field, (value) => renderCodeLink(value, terms), renderHistoricalCode)}
+              ${renderField(row, field, (value) => row.name_en === "protozoal" && row.page === 1708 && field === "undetermined_intent" && value === "X64.-" ? highlight(value, terms) : renderCodeLink(value, terms), renderHistoricalCode)}
             </span>
           </div>
         `;
@@ -1279,6 +1279,7 @@
       }
 
       function renderEditionNote(row) {
+        if (row.editionNote) return '<p class="edition-note">' + escapeHtml(row.editionNote) + "</p>";
         if (row.editionSupplement === "pesticide-fifth" || row.editionSupplement === "insecticide-fifth") {
           return '<p class="edition-note">WHO 英文第 5 版（2016）已分列杀虫药与农药。2017 年 1 月修订仅将杀虫药及其“混合的”子项改为 T60.2。</p>';
         }
