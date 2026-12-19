@@ -1752,7 +1752,7 @@
 1618,0,环巴比妥(镇静安眠药),Hexemal,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1618,0,环巴比妥-氨基比林,Cyclopyrabital,T39.8,X40.-,X60.-,Y10.-,Y45.8
 1618,0,环孢素(免疫抑制药),"Ciclosporin, Cyclosporin",T45.1,X44.-,X64.-,Y14.-,Y43.4
-1618,0,环苯扎林(抗抑郁药),Cyclobenzaprine,T48.1,X44.-,X64.-,Y14.-,Y55.1
+1618,0,环苯扎林(抗抑郁药),Cyclobenzaprine,T43.0,X41.-,X61.-,Y11.-,Y49.0
 1618,0,环吡司胺-现译名环吡酮胺,Ciclopirox (olamine),T49.0,X44.-,X64.-,Y14.-,Y56.0
 1618,0,环吡酮胺[环吡司胺],Ciclopirox (olamine),T49.0,X44.-,X64.-,Y14.-,Y56.0
 1618,0,环扁桃酯(周围血管扩张药),Cyclandelate,T46.7,X44.-,X64.-,Y14.-,Y52.7
@@ -2361,7 +2361,7 @@
 1634,1,局部NEC,local NEC,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1634,1,特指的 NEC,specified NEC,T37.8,X44.-,X64.-,Y14.-,Y41.8
 1634,0,抗甲状腺药NEC,Antithyroid drug NEC,T38.2,X44.-,X64.-,Y14.-,Y42.2
-1634,0,抗焦虑药NEC,Antianxiety drug NEC,T43.5,X41.-,X61.-,Y11.-,Y47.9
+1634,0,抗焦虑药NEC,Antianxiety drug NEC,T43.5,X41.-,X61.-,Y11.-,Y49.5
 1634,0,抗惊厥药 NEC,Anticonvulsant NEC,T42.6,X41.-,X61.-,Y11.-,Y46.6
 1634,1,巴比妥,barbiturate,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1634,1,催眠药NEC,hypnotic NEC,T42.6,X41.-,X61.-,Y11.-,Y47.8
@@ -2820,7 +2820,7 @@
 1645,0,氯登妥因(抗真菌药),Clodantoin,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1645,0,氯地孕酮(孕激素类),Chlormadinone,T38.5,X44.-,X64.-,Y14.-,Y42.5
 1645,0,"氯碘羟喹(抗阿米巴药,局部抗菌药)","Iodochlorhydroxyquinoline, Clioquinol",T37.8,X44.-,X64.-,Y14.-,Y41.8
-1645,0,氯丁醇-现译名 三氯叔丁醇,"Chlorobutanol, Chlorbutol",T42.6,X41.-,X61.-,Y11.-,Y47.2
+1645,0,氯丁醇-现译名 三氯叔丁醇,"Chlorobutanol, Chlorbutol",T49.0,X44.-,X64.-,Y14.-,Y56.0
 1645,0,氯丁替诺(镇咳药),Clobutinol,T48.3,X44.-,X64.-,Y14.-,Y55.3
 1645,0,氯二甲酚(消毒防腐剂),Chloroxylenol,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1645,0,氯二甲箭毒,Dimethyltubocurarinium chloride,T48.1,X44.-,X64.-,Y14.-,Y55.1

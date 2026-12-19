@@ -5,7 +5,7 @@
     "repository": "qweaszxcdf/icd10-drug-index",
     "commit": "072a750bad9b3fd21a7758d98cc40c23f59cae35",
     "file": "data/final_rechecked.csv",
-    "sha256": "a8cd645b70cbb95bc4c3514af3a261264d13c72ca646d30f15b6839508664b71",
+    "sha256": "5bb21d6d474499a5fcee9f8e9976feb97c1e09c8a116914d08f9b7d05cbfa92a",
     "data_rows": 5564,
     "row_indexing": "zero-based, header excluded, logical CSV record",
     "corrected_from": "5307435becbbded7128b18b2461cf8a6fefedf93"
@@ -16,18 +16,20 @@
     "retired": 2,
     "operations": {
       "append": 16,
-      "replace": 186,
+      "replace": 188,
       "remove": 2
     }
   },
   "source": "https://www.who.int/publications/m/item/official-who-icd-10-updates-2019-package",
   "audit": "https://github.com/qweaszxcdf/icd10-index/blob/ca32f1828429988adfdd09b3098dbf4e41be9c9a/docs/who-2019-alignment.md",
   "operations": [
+    {"op":"replace","row_index":2362,"path":["Antianxiety drug NEC"],"before":{"page":"1634","level":"0","name_zh":"抗焦虑药NEC","name_en":"Antianxiety drug NEC","poisoning_chapter19":"T43.5","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y49.5"},"after_fields":{"treatment_adverse_effect":"Y47.9"},"source":"cumulative:3:9","date":"2010-01"},
+    {"op":"replace","row_index":2821,"path":["Chlorobutanol, Chlorbutol"],"before":{"page":"1645","level":"0","name_zh":"氯丁醇-现译名 三氯叔丁醇","name_en":"Chlorobutanol, Chlorbutol","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"poisoning_chapter19":"T42.6","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y47.2"},"source":"cumulative:3:30","date":"1999-01"},
     {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"γ-羟基丁酸","name_en":"Gammahydroxybutyric acid","poisoning_chapter19":"T41.2","accidental":"X44","intentional_self_harm":"X64","undetermined_intent":"Y14","treatment_adverse_effect":"Y48.2"},"source":"effective2019:3:2","date":"2019-01"},
     {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"γ-羟基丁酸盐","name_en":"Gammahydroxybutyrate","poisoning_chapter19":"T41.2","accidental":"X44","intentional_self_harm":"X64","undetermined_intent":"Y14","treatment_adverse_effect":"Y48.2"},"source":"effective2019:3:2","date":"2019-01"},
     {"op":"replace","row_index":4890,"path":["Imipenem"],"before":{"page":"1698","level":"0","name_zh":"亚胺培南[伊米配能](抗生素)","name_en":"Imipenem","poisoning_chapter19":"T36.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y40.0"},"after_fields":{"poisoning_chapter19":"T36.1","treatment_adverse_effect":"Y40.1"},"source":"effective2019:3:3","date":"2019-01"},
     {"op":"replace","row_index":5006,"path":["Imipenem"],"before":{"page":"1701","level":"0","name_zh":"伊米配能 - 现译名 亚胺培南","name_en":"Imipenem","poisoning_chapter19":"T36.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y40.0"},"after_fields":{"poisoning_chapter19":"T36.1","treatment_adverse_effect":"Y40.1"},"source":"effective2019:3:3","date":"2019-01"},
-    {"op":"replace","row_index":1753,"path":["Cyclobenzaprine"],"before":{"page":"1618","level":"0","name_zh":"环苯扎林(抗抑郁药)","name_en":"Cyclobenzaprine","poisoning_chapter19":"T48.1","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y55.1"},"after_fields":{"accidental":"X44","intentional_self_harm":"X64","undetermined_intent":"Y14"},"source":"cumulative:3:34","date":"2010-01"},
+    {"op":"replace","row_index":1753,"path":["Cyclobenzaprine"],"before":{"page":"1618","level":"0","name_zh":"环苯扎林(抗抑郁药)","name_en":"Cyclobenzaprine","poisoning_chapter19":"T43.0","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y49.0"},"after_fields":{"poisoning_chapter19":"T48.1","accidental":"X44","intentional_self_harm":"X64","undetermined_intent":"Y14","treatment_adverse_effect":"Y55.1"},"source":"cumulative:3:34","date":"2010-01"},
     {"op":"replace","row_index":4494,"path":["Deoxybarbiturates"],"before":{"page":"1688","level":"0","name_zh":"脱氧巴比妥类","name_en":"Deoxybarbiturates","poisoning_chapter19":"T42.3","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y46.3"},"after_fields":{"accidental":"X41","intentional_self_harm":"X61","undetermined_intent":"Y11"},"source":"cumulative:3:35","date":"2008-01"},
     {"op":"replace","row_index":429,"path":["Phencyclidine"],"before":{"page":"1584","level":"0","name_zh":"苯环利定(镇痛药)","name_en":"Phencyclidine","poisoning_chapter19":"T41.1","accidental":"X40.-","intentional_self_harm":"X60.-","undetermined_intent":"Y10.-","treatment_adverse_effect":"Y48.1"},"after_fields":{"poisoning_chapter19":"T40.9","accidental":"X42","intentional_self_harm":"X62","undetermined_intent":"Y12","treatment_adverse_effect":""},"source":"cumulative:3:72","date":"2019-01"},
     {"op":"append","parent":{"row_index":2036,"path":["Methylprednisolone"],"before":{"page":"1626","level":"0","name_zh":"甲泼尼龙[甲基强的松龙](抗炎药)","name_en":"Methylprednisolone","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"}},"after_fields":{"page":null,"level":1,"name_zh":"静脉用","name_en":"intravenous","poisoning_chapter19":"T38.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y42.0"},"source":"cumulative:3:62","date":"2010-01"},

@@ -45,3 +45,20 @@ test("a truncated amendment list cannot pass on unchanged active/retired totals"
   const rows = Array.from({ length: plan.counts.original }, () => ({}));
   assert.throws(() => applyWho2019(rows, csvBefore.toString("utf8"), truncated, plan.section), /operation count mismatch/);
 });
+
+test("original drug codes and their dated WHO amendments are distinct", () => {
+  const fields = ["poisoning_chapter19","accidental","intentional_self_harm","undetermined_intent","treatment_adverse_effect"];
+  const pairs = [
+    ["Cyclobenzaprine",1618,"T43.0 X41.- X61.- Y11.- Y49.0","T48.1 X44 X64 Y14 Y55.1","2010-01"],
+    ["Chlorobutanol, Chlorbutol",1645,"T49.0 X44.- X64.- Y14.- Y56.0","T42.6 X41.- X61.- Y11.- Y47.2","1999-01"],
+    ["Antianxiety drug NEC",1634,"T43.5 X41.- X61.- Y11.- Y49.5","T43.5 X41.- X61.- Y11.- Y47.9","2010-01"],
+  ];
+  const original = build(["--original"]), merged = build();
+  for (const [name,page,prior,effective,date] of pairs) {
+    const locate = rows => rows.find(r => r.name_en === name && r.page === page);
+    const a=locate(original), b=locate(merged);
+    assert.equal(fields.map(k => a[k]).join(" "),prior);
+    assert.equal(fields.map(k => b[k]).join(" "),effective);
+    assert.equal(b.who.date,date);
+  }
+});
