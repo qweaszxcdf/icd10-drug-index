@@ -634,3 +634,30 @@ test("printed Benzin(e) has its own codes; WHO redirects only this headword to t
     }
   } finally { build(); }
 });
+
+test("printed source anomalies never become code links or assigned historical search fields", async () => {
+  const root=new URL("../",import.meta.url);
+  const build=(...args)=>execFileSync(process.execPath,["scripts/build.mjs",...args],{cwd:root});
+  try {
+    for (const original of [true,false]) {
+      build(...(original?["--original"]:[]));
+      const page=await readFile(new URL("dist/index.html",root),"utf8");
+      const inline=page.match(/<script>\s*([\s\S]+?)<\/script>/u)[1];
+      for(const [name,code] of [["Etersalate","Y60"],["Amobarbital","Y111"]]){
+        assert.equal(open(name+" "+code,inline).count(),"找到 0 条");
+        assert.doesNotMatch(open(code,inline).html(),new RegExp(name));
+      }
+      const et=open("Etersalate",inline).html();
+      assert.match(et,/Y60\.-/);assert.doesNotMatch(et,/href="[^"]*code=Y60"/);
+      if (!original) {assert.match(et,/2006-01/);assert.match(open("Etersalate X60",inline).html(),/code=X60"/);}
+      const first=open("苯丙哌酮-现译名依普拉酮 Y55",inline);
+      if(original)assert.equal(first.count(),"找到 0 条");
+      assert.match(open("Eprazinone Y55.4",inline).html(),/code=Y55\.4/);
+      const vaccine=open("protozoal X64",inline).html();
+      assert.match(vaccine,/code=X64"/); // legitimate self-harm in this same row
+      if(original)assert.match(vaccine,/<span class="code-label">意图不明<\/span>\s*<span class="code-value">\s*(?:<mark>)?X64(?:<\/mark>)?\.-/u);
+      else assert.match(open("protozoal Y14",inline).html(),/code=Y14"/);
+      if(!original)assert.match(open("Formalin X47.-",inline).html(),/historical-code-link" href="[^"]*code=X47"/);
+    }
+  } finally{build();}
+});

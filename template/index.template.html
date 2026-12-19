@@ -926,6 +926,19 @@
         return output + highlight(source.slice(cursor), terms);
       }
 
+      // Literal misprints are evidence, not assigned codes. Scope by printed identity +
+      // field + exact value: another field of the same row may legitimately use that code.
+      function isSourceMisprint(row, field, value) {
+        if (row.page === 1702 && row.name_en === "Etersalate, Eterylate")
+          return field === "intentional_self_harm" && value === "Y60.-";
+        if (row.page === 1583 && row.name_en === "Eprazinone")
+          return field === "treatment_adverse_effect" && value === "Y55.";
+        if (row.page === 1707 && row.name_en === "Amobarbital (sodium), Amylobarbitone, Pentymal")
+          return field === "undetermined_intent" && value === "Y111.-";
+        return row.page === 1708 && row.name_en === "protozoal" &&
+          field === "undetermined_intent" && value === "X64.-";
+      }
+
       // A name, its ancestor labels and all requested codes must coexist.
       // Reconstruct one view just before each change, never before an append.
       function searchVersions(row, position) {
@@ -982,7 +995,10 @@
             text: name(row) + (antiD ? " 抗d免疫球蛋白" : "") + (row.page === 1638 && row.name_en === "phophorated" ? " phosphorated" : ""),
             labels: ["name_zh", "name_en"].map((key) => normalize(value(row, key))),
             path: ancestors.map(name),
-            fields: fields.map((key) => normalize(value(row, key))),
+            fields: fields.map((key) => {
+              const v = value(row, key);
+              return isSourceMisprint(row, key, v) ? "" : normalize(v);
+            }),
           };
         });
       }
@@ -1199,7 +1215,9 @@
           <div class="code-cell">
             <span class="code-label">${label}</span>
             <span class="code-value">
-              ${renderField(row, field, (value) => ((row.name_en === "protozoal" && row.page === 1708 && field === "undetermined_intent" && value === "X64.-") || (row.page === 1702 && row.name_en === "Etersalate, Eterylate" && field === "intentional_self_harm" && value === "Y60.-")) ? highlight(value, terms) : renderCodeLink(value, terms), renderHistoricalCode)}
+              ${renderField(row, field,
+                (value) => isSourceMisprint(row, field, value) ? highlight(value, terms) : renderCodeLink(value, terms),
+                (value, deleted) => isSourceMisprint(row, field, value) ? escapeHtml(value) : renderHistoricalCode(value, deleted))}
             </span>
           </div>
         `;
