@@ -351,7 +351,7 @@
 1582,0,胞嘧啶阿拉伯糖苷 - 现译名阿糖胞苷,"Cytosine arabinoside, Cytarabine",T45.1,X44.-,X64.-,Y14.-,Y43.1
 1582,0,保护药，皮肤NEC,"Protectant, skin NEC",T49.3,X44.-,X64.-,Y14.-,Y56.3
 1582,0,保棉磷(乙基)- 现译名 谷硫磷,Azinphos methyl (ethyl),T60.0,X48.-,X68.-,Y18.-,
-1582,0,保泰松[苯丁唑酮] (抗炎镇痛药),"(Di)phenylbutazone, Fenylbutazone",T39.2,X40.-,X60.-,Y10.-,Y45.3
+1582,0,保泰松[苯丁唑酮] (抗炎镇痛药),"(Di)phenylbutazone, Fenylbutazone",T39.2,X40.-,X60.-,Y10.0,Y45.3
 1582,0,北美黄连碱,Hydrastine,T48.2,X44.-,X64.-,Y14.-,Y55.2
 1582,0,北美金镂梅,Hamamelis,T49.2,X44.-,X64.-,Y14.-,Y56.2
 1582,0,贝凡洛尔(β-受体阻滞药),Bevantolol,T44.7,X43.-,X63.-,Y13.-,Y51.7
@@ -395,7 +395,7 @@
 1583,0,苯丙醇胺(升压药),Phenylpropanolamine,T44.9,X43.-,X63.-,Y13.-,Y51.9
 1583,0,苯丙砜(抗麻风药),"Solasulfone, Solapsone",T37.1,X44.-,X64.-,Y14.-,Y41.1
 1583,0,苯丙哌林(镇咳药),Benproperine,T48.3,X44.-,X64.-,Y14.-,Y55.3
-1583,0,苯丙哌酮-现译名依普拉酮,Eprazinone,T48.4,X44.-,X64.-,Y14.-,Y55.4
+1583,0,苯丙哌酮-现译名依普拉酮,Eprazinone,T48.4,X44.-,X64.-,Y14.-,Y55.
 1583,0,苯丙香豆素(抗凝血药),Phenprocoumon,T45.5,X44.-,X64.-,Y14.-,Y44.2
 1583,0,苯丙西林-现译名丙匹西林,Propicillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
 1583,0,苯并吡喃酮,Benzopyrone,T46.9,X44.-,X64.-,Y14.-,Y52.9
@@ -555,7 +555,7 @@
 1587,0,避孕药,Antifertility pill,T38.4,X44.-,X64.-,Y14.-,Y42.4
 1587,0,扁桃酸-现译名苦杏仁酸,Mandelic acid,T37.8,X44.-,X64.-,Y14.-,Y41.8
 1587,0,苄吡溴铵(抗胆碱酯酶药),Benzpyrinium bromide,T44.1,X43.-,X63.-,Y13.-,Y51.1
-1587,0,苄丙苯异丙胺(减肥药)(滥用),Benzphetamine,T50.5,X44.-,X64.-,Y14.-,Y57.0
+1587,0,苄丙苯异丙胺(减肥药)(滥用),Benzphetamine,T43.6,X41.-,X61.-,Y11.-,Y49.7
 1587,0,苄达明[炎痛静](抗炎镇痛药),Benzydamine,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1587,0,苄达酸(抗炎镇痛药),Bendazac,T39.3,X40.-,X60.-,Y10.-,Y45.3
 1587,0,苄二甲胍-现译名倍他尼定,Bethanidine,T46.5,X44.-,X64.-,Y14.-,Y52.5
@@ -1470,7 +1470,7 @@
 1611,0,氟乙烯醚(麻醉药),Fluroxene,T41.0,X44.-,X64.-,Y14.-,Y48.0
 1611,0,氟茚二酮(抗凝药),Fluindione,T45.5,X44.-,X64.-,Y14.-,Y44.2
 1611,0,福尔可定(镇咳药),Pholcodine,T48.3,X44.-,X64.-,Y14.-,Y55.3
-1611,0,福尔马林,Formalin,T59.2,X47.-,X67.-,Y17.-,Y56.0
+1611,0,福尔马林,Formalin,T49.0,X47.-,X67.-,Y17.-,Y56.0
 1611,1,蒸气,vapour,T59.2,X47.-,X67.-,Y17.-,
 1611,0,福来君(升压药),Pholedrine,T46.9,X44.-,X64.-,Y14.-,Y52.9
 1611,0,福诺二七〇-现译名锥虫胂胺,Tryparsamide,T37.3,X44.-,X64.-,Y14.-,Y41.3
@@ -2110,7 +2110,7 @@
 1628,1,亚铁氰化(钾)(药用),ferric hexacyanoferrate (medicinal),T50.6,X44.-,X64.-,Y14.-,Y57.2
 1628,2,非药用,nonmedicinal,T65.8,X49.-,X69.-,Y19.-,
 1628,1,重铬酸(钾),bichromate,T56.2,X49.-,X69.-,Y19.-,
-1628,1,重硫酸(钾),bisulfate,T47.3,X44.-,X64.-,Y14.-,Y53.3
+1628,1,重硫酸(钾),bisulfate,T47.3,X49.-,X69.-,Y19.-,Y53.3
 1628,0,钾碱(苛性的),Potash (caustic),T54.3,X49.-,X69.-,Y19.-,
 1628,0,假麻黄碱 - 现译名 伪麻黄碱,Pseudoephedrine,T44.9,X43.-,X63.-,Y13.-,Y51.9
 1628,0,间苯二酚[雷琐辛](非药用),"Resorcin, resorcinol (nonmedicinal)",T65.8,X49.-,X69.-,Y19.-,
@@ -2154,8 +2154,8 @@
 1629,0,酵母菌,Yeast,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1629,1,干的(助消化药),dried,T45.2,X44.-,X64.-,Y14.-,Y57.7
 1629,0,拮抗药,Antagonist,,,,,
-1629,1,α肾上腺素能受体NEC,Alpha-adrenoreceptor NEC,T44.6,X43.-,X63.-,Y13.-,Y51.6
-1629,1,β肾上腺素能受体NEC,Beta-adrenoreceptor NEC,T44.7,X43.-,X63.-,Y13.-,Y51.7
+1629,1,α肾上腺素能受体NEC,Alpha-adrenoreceptor NEC,T44.6,X44.-,X64.-,Y14.-,Y51.6
+1629,1,β肾上腺素能受体NEC,Beta-adrenoreceptor NEC,T44.7,X44.-,X64.-,Y14.-,Y51.7
 1629,1,阿片制剂,opiate,T50.7,X44.-,X64.-,Y14.-,Y50.1
 1629,1,抗凝血药,anticoagulant,T45.7,X44.-,X64.-,Y14.-,Y44.3
 1629,1,麻醉性镇痛药,narcotic Analgesic,T50.7,X44.-,X64.-,Y14.-,Y50.1
@@ -2281,7 +2281,7 @@
 1632,0,卡地阿唑-现译名戊四氮,"Leptazol, Pentylenetetrazole",T50.7,X44.-,X64.-,Y14.-,Y50.0
 1632,0,卡地姆碘(外科用药),Cadexomer iodine,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1632,0,卡非西林[羧苄青霉素苯酯](抗生素),Carfecillin,T36.0,X44.-,X64.-,Y14.-,Y40.0
-1632,0,卡奋乃静(抗精神病药),Carfenazine,T43.3,X43.-,X63.-,Y13.-,Y49.3
+1632,0,卡奋乃静(抗精神病药),Carfenazine,T43.3,X41.-,X61.-,Y11.-,Y49.3
 1632,0,卡介菌(菌苗),BCG (vaccine),T50.9,X44.-,X64.-,Y14.-,Y58.0
 1632,0,卡可基[四甲二胂][二甲胂酸],"Cacodyl, cacodylic acid",T57.0,X48.-,X68.-,Y18.-,
 1632,0,卡拉洛尔(β受体阻滞药),Carazolol,T44.7,X43.-,X63.-,Y13.-,Y51.7
@@ -2359,7 +2359,7 @@
 1634,0,抗幻觉剂,Antihallucinogen,T43.5,X41.-,X61.-,Y11.-,Y49.5
 1634,0,抗寄生虫药，全身性,"Antiparasitic drug, systemic",T37.9,X44.-,X64.-,Y14.-,Y41.9
 1634,1,局部NEC,local NEC,T49.0,X44.-,X64.-,Y14.-,Y56.0
-1634,1,特指的 NEC,specified NEC,T37.8,X44.-,X64.-,Y14.-,Y41.8
+1634,1,特指的 NEC,specified NEC,T37.8,X40.-,X60.-,Y10.-,Y41.8
 1634,0,抗甲状腺药NEC,Antithyroid drug NEC,T38.2,X44.-,X64.-,Y14.-,Y42.2
 1634,0,抗焦虑药NEC,Antianxiety drug NEC,T43.5,X41.-,X61.-,Y11.-,Y49.5
 1634,0,抗惊厥药 NEC,Anticonvulsant NEC,T42.6,X41.-,X61.-,Y11.-,Y46.6

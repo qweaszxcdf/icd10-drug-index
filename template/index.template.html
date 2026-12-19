@@ -1102,6 +1102,7 @@
 
       function renderCodeLink(value, terms = [], className = "") {
         if (!value) return "—";
+        if (!/^[TXY]\d{2}(?:\.(?:[0-9]|-))?$/u.test(value)) return highlight(value, terms);
 
         const classes = ["code-link", className].filter(Boolean).join(" ");
 

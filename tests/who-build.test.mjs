@@ -125,3 +125,15 @@ test("original carbolic acid is a cross-reference only; an attested misspelling 
    assert.equal(rows.find(r=>r.page===1638 && r.name_zh==="含磷的").name_en,"phophorated");
  }
 });
+
+test("Chinese scan pages 1574 to 1624 preserve code discrepancies rather than overwriting them", () => {
+ const o=build(["--original"]),m=build(),lookup=(rows,page,name)=>rows.find(r=>r.page===page&&r.name_en===name);
+ for(const [p,n,k,a,b] of [[1582,"(Di)phenylbutazone, Fenylbutazone","undetermined_intent","Y10.0","Y10.-"],
+ [1583,"Eprazinone","treatment_adverse_effect","Y55.","Y55.4"],[1587,"Benzphetamine","poisoning_chapter19","T43.6","T50.5"],
+ [1628,"bisulfate","accidental","X49.-","X44.-"],[1629,"Alpha-adrenoreceptor NEC","accidental","X44.-","X43.-"],
+ [1629,"Beta-adrenoreceptor NEC","undetermined_intent","Y14.-","Y13.-"],[1632,"Carfenazine","intentional_self_harm","X61.-","X63.-"]]) {
+  assert.equal(lookup(o,p,n)[k],a);assert.equal(lookup(m,p,n)[k],b);
+ }
+ const formalin=lookup(m,1611,"Formalin (vapour)");assert.equal(formalin.who.fieldDates.poisoning_chapter19,"2006-01");
+ assert.equal(formalin.who.previous.poisoning_chapter19,"T49.0");assert.equal(formalin.poisoning_chapter19,"T59.2");
+});

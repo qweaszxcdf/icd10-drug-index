@@ -106,5 +106,116 @@
     "effective": {
       "undetermined_intent": "Y14.-"
     }
+  },
+  {
+    "page": "1582",
+    "name_en": "(Di)phenylbutazone, Fenylbutazone",
+    "level": "0",
+    "name_zh": "保泰松[苯丁唑酮] (抗炎镇痛药)",
+    "whoPrintedPage": 758,
+    "source": {
+      "undetermined_intent": "Y10.0"
+    },
+    "effective": {
+      "undetermined_intent": "Y10.-"
+    }
+  },
+  {
+    "page": "1583",
+    "name_en": "Eprazinone",
+    "level": "0",
+    "name_zh": "苯丙哌酮-现译名依普拉酮",
+    "whoPrintedPage": 761,
+    "source": {
+      "treatment_adverse_effect": "Y55."
+    },
+    "effective": {
+      "treatment_adverse_effect": "Y55.4"
+    }
+  },
+  {
+    "page": "1628",
+    "name_en": "bisulfate",
+    "level": "1",
+    "name_zh": "重硫酸(钾)",
+    "whoPrintedPage": 810,
+    "source": {
+      "accidental": "X49.-",
+      "intentional_self_harm": "X69.-",
+      "undetermined_intent": "Y19.-"
+    },
+    "effective": {
+      "accidental": "X44.-",
+      "intentional_self_harm": "X64.-",
+      "undetermined_intent": "Y14.-"
+    }
+  },
+  {
+    "page": "1629",
+    "name_en": "Alpha-adrenoreceptor NEC",
+    "level": "1",
+    "name_zh": "α肾上腺素能受体NEC",
+    "whoPrintedPage": 726,
+    "source": {
+      "accidental": "X44.-",
+      "intentional_self_harm": "X64.-",
+      "undetermined_intent": "Y14.-"
+    },
+    "effective": {
+      "accidental": "X43.-",
+      "intentional_self_harm": "X63.-",
+      "undetermined_intent": "Y13.-"
+    }
+  },
+  {
+    "page": "1629",
+    "name_en": "Beta-adrenoreceptor NEC",
+    "level": "1",
+    "name_zh": "β肾上腺素能受体NEC",
+    "whoPrintedPage": 726,
+    "source": {
+      "accidental": "X44.-",
+      "intentional_self_harm": "X64.-",
+      "undetermined_intent": "Y14.-"
+    },
+    "effective": {
+      "accidental": "X43.-",
+      "intentional_self_harm": "X63.-",
+      "undetermined_intent": "Y13.-"
+    }
+  },
+  {
+    "page": "1632",
+    "name_en": "Carfenazine",
+    "level": "0",
+    "name_zh": "卡奋乃静(抗精神病药)",
+    "whoPrintedPage": 741,
+    "source": {
+      "accidental": "X41.-",
+      "intentional_self_harm": "X61.-",
+      "undetermined_intent": "Y11.-"
+    },
+    "effective": {
+      "accidental": "X43.-",
+      "intentional_self_harm": "X63.-",
+      "undetermined_intent": "Y13.-"
+    }
+  },
+  {
+    "page": "1634",
+    "name_en": "specified NEC",
+    "level": "1",
+    "name_zh": "特指的 NEC",
+    "whoPrintedPage": 729,
+    "source": {
+      "accidental": "X40.-",
+      "intentional_self_harm": "X60.-",
+      "undetermined_intent": "Y10.-"
+    },
+    "effective": {
+      "accidental": "X44.-",
+      "intentional_self_harm": "X64.-",
+      "undetermined_intent": "Y14.-"
+    }
   }
 ]

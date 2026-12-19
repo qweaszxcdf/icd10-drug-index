@@ -5,7 +5,7 @@
     "repository": "qweaszxcdf/icd10-drug-index",
     "commit": "072a750bad9b3fd21a7758d98cc40c23f59cae35",
     "file": "data/final_rechecked.csv",
-    "sha256": "c8af4894fa8b508c6c2656511fd8ca26b0a6cfec5152469931246e547f4fa942",
+    "sha256": "642fc204d9fdf61fc1b26624c1669fcea64cdc5a74beb040c9493c95b01ecdc2",
     "data_rows": 5564,
     "row_indexing": "zero-based, header excluded, logical CSV record",
     "corrected_from": "5307435becbbded7128b18b2461cf8a6fefedf93"
@@ -16,13 +16,14 @@
     "retired": 2,
     "operations": {
       "append": 18,
-      "replace": 189,
+      "replace": 190,
       "remove": 2
     }
   },
   "source": "https://www.who.int/publications/m/item/official-who-icd-10-updates-2019-package",
   "audit": "https://github.com/qweaszxcdf/icd10-index/blob/ca32f1828429988adfdd09b3098dbf4e41be9c9a/docs/who-2019-alignment.md",
   "operations": [
+    {"op":"replace","row_index":556,"path":["Benzphetamine"],"before":{"page":"1587","level":"0","name_zh":"苄丙苯异丙胺(减肥药)(滥用)","name_en":"Benzphetamine","poisoning_chapter19":"T43.6","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y49.7"},"after_fields":{"poisoning_chapter19":"T50.5","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y57.0"},"source":"cumulative:3:23","date":"1999-01"},
     {"op":"replace","row_index":3978,"path":["Chlorobutanol"],"before":{"page":"1675","level":"0","name_zh":"三氯叔丁醇[氯丁醇](局麻药，镇静催眠药)","name_en":"Chlorobutanol","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"poisoning_chapter19":"T42.6","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y47.2"},"source":"cumulative:3:30","date":"1999-01"},
     {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"清漆","name_en":"Varnish","poisoning_chapter19":"T65.4","accidental":"X49.-","intentional_self_harm":"X69.-","undetermined_intent":"Y19.-","treatment_adverse_effect":""},"edition":{"volume":3,"printed_page":836,"year":2016}},
     {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"二羟丙茶碱","name_en":"Glyphylline","poisoning_chapter19":"T48.6","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y55.6"},"edition":{"volume":3,"printed_page":772,"year":2016}},
@@ -115,7 +116,7 @@
     {"op":"replace","row_index":5434,"path":["Firedamp, Marsh gas"],"before":{"page":"1711","level":"0","name_zh":"沼气[甲烷]","name_en":"Firedamp, Marsh gas","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:155","date":"2019-01"},
     {"op":"replace","row_index":1392,"path":["Fluorine (gas)"],"before":{"page":"1609","level":"0","name_zh":"氟(气体)","name_en":"Fluorine (gas)","poisoning_chapter19":"T59.5","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:157","date":"2019-01"},
     {"op":"replace","row_index":2043,"path":["Formaldehyde (solution), gas or vapor"],"before":{"page":"1626","level":"0","name_zh":"甲醛(溶液)、气体或蒸气","name_en":"Formaldehyde (solution), gas or vapor","poisoning_chapter19":"T59.2","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:159","date":"2019-01"},
-    {"op":"replace","row_index":1471,"path":["Formalin"],"before":{"page":"1611","level":"0","name_zh":"福尔马林","name_en":"Formalin","poisoning_chapter19":"T59.2","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"name_en":"Formalin (vapour)","name_zh":"福尔马林（蒸气）","accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:160","date":"2019-01","fieldDates":{"name_en":"2006-01","name_zh":"2006-01"},"priorSource":"cumulative:3:41"},
+    {"op":"replace","row_index":1471,"path":["Formalin"],"before":{"page":"1611","level":"0","name_zh":"福尔马林","name_en":"Formalin","poisoning_chapter19":"T49.0","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"name_en":"Formalin (vapour)","name_zh":"福尔马林（蒸气）","accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8","poisoning_chapter19":"T59.2"},"source":"matrix:4:1:160","date":"2019-01","fieldDates":{"name_en":"2006-01","name_zh":"2006-01","poisoning_chapter19":"2006-01"},"priorSource":"cumulative:3:41"},
     {"op":"remove","row_index":1472,"path":["Formalin","vapour"],"before":{"page":"1611","level":"1","name_zh":"蒸气","name_en":"vapour","poisoning_chapter19":"T59.2","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"source":"cumulative:3:41","date":"2006-01"},
     {"op":"replace","row_index":5222,"path":["Formic acid","vapor"],"before":{"page":"1706","level":"1","name_zh":"蒸气","name_en":"vapor","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.8","intentional_self_harm":"X67.8","undetermined_intent":"Y17.8"},"source":"matrix:4:1:162","date":"2019-01"},
     {"op":"replace","row_index":3884,"path":["Fuel","automobile","exhaust gas, not in transit"],"before":{"page":"1672","level":"2","name_zh":"废气，非运输中","name_en":"exhaust gas, not in transit","poisoning_chapter19":"T58","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X47.0","intentional_self_harm":"X67.0","undetermined_intent":"Y17.0"},"source":"matrix:4:1:166","date":"2019-01"},
