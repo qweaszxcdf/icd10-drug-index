@@ -85,7 +85,7 @@
     "page": "1690",
     "name_en": "B NEC",
     "level": "1",
-    "name_zh": "维生素B NEC",
+    "name_zh": "B NEC",
     "whoPrintedPage": 837,
     "source": {
       "treatment_adverse_effect": "Y52.7"
@@ -216,6 +216,110 @@
       "accidental": "X44.-",
       "intentional_self_harm": "X64.-",
       "undetermined_intent": "Y14.-"
+    }
+  },
+  {
+    "page": "1656",
+    "name_en": "cyanide",
+    "level": "1",
+    "name_zh": "氰化(钠)",
+    "whoPrintedPage": 820,
+    "source": {
+      "poisoning_chapter19": "T57.3",
+      "accidental": "X48.-",
+      "intentional_self_harm": "X68.-",
+      "undetermined_intent": "Y18.-"
+    },
+    "effective": {
+      "poisoning_chapter19": "T65.0",
+      "accidental": "X49.-",
+      "intentional_self_harm": "X69.-",
+      "undetermined_intent": "Y19.-"
+    }
+  },
+  {
+    "page": "1674",
+    "name_en": "Tamoxifen",
+    "level": "0",
+    "name_zh": "三苯氧胺 - 现译名 他莫昔芬",
+    "whoPrintedPage": 826,
+    "source": {
+      "poisoning_chapter19": "",
+      "accidental": "",
+      "intentional_self_harm": "",
+      "undetermined_intent": "",
+      "treatment_adverse_effect": ""
+    },
+    "effective": {
+      "poisoning_chapter19": "T38.6",
+      "accidental": "X44.-",
+      "intentional_self_harm": "X64.-",
+      "undetermined_intent": "Y14.-",
+      "treatment_adverse_effect": "Y42.6"
+    }
+  },
+  {
+    "page": "1698",
+    "name_en": "Iminostilbene",
+    "level": "0",
+    "name_zh": "亚氨基二苯乙烯",
+    "whoPrintedPage": 778,
+    "source": {
+      "accidental": "X44.-",
+      "intentional_self_harm": "X64.-",
+      "undetermined_intent": "Y14.-"
+    },
+    "effective": {
+      "accidental": "X41.-",
+      "intentional_self_harm": "X61.-",
+      "undetermined_intent": "Y11.-"
+    }
+  },
+  {
+    "page": "1702",
+    "name_en": "Etersalate, Eterylate",
+    "level": "0",
+    "name_zh": "依特柳酯(抗炎镇痛药)",
+    "whoPrintedPage": 762,
+    "source": {
+      "intentional_self_harm": "Y60.-"
+    },
+    "effective": {
+      "intentional_self_harm": "X60.-"
+    }
+  },
+  {
+    "page": "1707",
+    "name_en": "Amobarbital (sodium), Amylobarbitone, Pentymal",
+    "level": "0",
+    "name_zh": "异戊巴比妥(钠)(镇静催眠药)",
+    "whoPrintedPage": 724,
+    "source": {
+      "undetermined_intent": "Y111.-"
+    },
+    "effective": {
+      "undetermined_intent": "Y11.-"
+    }
+  },
+  {
+    "page": "1703",
+    "name_en": "carbonate",
+    "level": "1",
+    "name_zh": "碳酸(乙酯)",
+    "whoPrintedPage": 763,
+    "source": {
+      "poisoning_chapter19": "T45.1",
+      "accidental": "X44.-",
+      "intentional_self_harm": "X64.-",
+      "undetermined_intent": "Y14.-",
+      "treatment_adverse_effect": "Y43.3"
+    },
+    "effective": {
+      "poisoning_chapter19": "T52.8",
+      "accidental": "X46.-",
+      "intentional_self_harm": "X66.-",
+      "undetermined_intent": "Y16.-",
+      "treatment_adverse_effect": ""
     }
   }
 ]

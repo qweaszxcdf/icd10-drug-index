@@ -114,6 +114,21 @@ function presentPrintedDrugRows(rows, original) {
   return rows.filter(r=>original || !drop.has(r)).map(r=>r===row ? annotated : r);
 }
 
+function showTopicalEdition(rows, original) {
+  // The Chinese print (p. 1623) goes straight to Hesperidin; WHO fifth p. 830 has four children.
+  const root=rows.findIndex(r=>r.page==="1631" && r.level==="0" && r.name_zh==="局部皮肤作用药NEC" &&
+    r.name_en==="Topical action drug NEC" && !r.who && r.poisoning_chapter19==="T49.9" && r.treatment_adverse_effect==="Y56.9");
+  if(root<0 || rows[root-1]?.name_en!=="Local action drug NEC" || rows[root+1]?.name_en!=="Hesperidin")
+    throw Error("Topical action drug printed-page adjacency mismatch");
+  if(original) return rows;
+  const parent=rows[root], editionNote="WHO 英文第 5 版（2016）第 830 页分列的子项；中文版第 1623 页未列。";
+  const added=[["耳、鼻或咽喉","ear, nose or throat","T49.6","Y56.6"],["眼","eye","T49.5","Y56.5"],
+    ["皮肤","skin","T49.4","Y56.4"],["特指的 NEC","specified NEC","T49.8","Y56.8"]].map(([name_zh,name_en,poisoning_chapter19,treatment_adverse_effect])=>({
+      page:null,level:"1",name_en,name_zh,poisoning_chapter19,treatment_adverse_effect,
+      accidental:"X44.-",intentional_self_harm:"X64.-",undetermined_intent:"Y14.-",editionNote}));
+  return [...rows.slice(0,root+1),...added,...rows.slice(root+1)];
+}
+
 function normalizeRows(rows) {
   return rows.map((row, position) => ({
     index: position,
@@ -179,6 +194,18 @@ function serializeForInlineScript(value) {
     .replace(/\u2029/g, "\\u2029");
 }
 
+function showLevomepromazineEdition(rows, original) {
+  const title="Levomepromazine, Levopromazine, Methotrimeprazine";
+  const hits=rows.filter(r=>r.page==="1713" && r.level==="0" && r.name_zh==="左美丙嗪(抗精神病药)" && r.name_en===title && !r.who);
+  if (hits.length!==1 || [hits[0].poisoning_chapter19,hits[0].accidental,hits[0].intentional_self_harm,
+      hits[0].undetermined_intent,hits[0].treatment_adverse_effect].join("/")!=="T43.3/X41.-/X61.-/Y11.-/Y49.3")
+    throw new Error("Levomepromazine printed source identity mismatch");
+  const note="中文版第 1705 页列作一条；WHO 英文第 5 版（2016）第 786、792 页将三个英文名称分别列出，编码相同。";
+  return rows.flatMap(r=>r!==hits[0] ? [r] : original ? [{...r,editionNote:note}] :
+    title.split(", ").map((name_en,i)=>({...r,name_en, page:i===0?r.page:null,
+      name_zh:i===0?r.name_zh:"",editionNote:note})));
+}
+
 async function build() {
   const [template, csvText] = await Promise.all([
     fs.readFile(templatePath, "utf8"),
@@ -201,8 +228,9 @@ async function build() {
   const manifest = JSON.parse(await fs.readFile(overlayPath, "utf8"));
   const rows = original ? parsedRows : applyWho2019(parsedRows, csvText, manifest, "drug");
   const differences = JSON.parse(await fs.readFile(path.join(root, "data/fifth-edition-cells.json"), "utf8"));
-  const editionRows = presentPrintedDrugRows(applyEditionCells(rows, differences, original), original);
-  const records = buildHierarchy(normalizeRows(original ? editionRows : applyPesticideEdition(editionRows.map(supplementFifthEdition))));
+  const editionRows = showLevomepromazineEdition(presentPrintedDrugRows(applyEditionCells(rows, differences, original), original), original);
+  const projected = original ? editionRows : applyPesticideEdition(editionRows.map(supplementFifthEdition));
+  const records = buildHierarchy(normalizeRows(showTopicalEdition(projected, original)));
   if (!original && records.length !== manifest.counts.active + manifest.counts.retired) throw new Error("Merged display count mismatch");
   const serializedData = serializeForInlineScript(records);
   const output = template.replace(

@@ -802,9 +802,9 @@
         { source: [1609, "盐-见 氟化物", "salt-see Fluoride(s)", "", "Fluorine (gas)"],
           target: [1610, "氟化物(非药用)(杀虫药)(钠) NEC", "Fluoride (nonmedicinal) (pesticide)(sodium) NEC", "T60.8", null],
           labels: ["氟化物", "Fluoride(s)"] },
-        { source: [1645, "苏打—另见次氯酸钠", "soda-see also Sodium, hypochlorite", "", "Chlorinated"],
+        { source: [1645, "碳酸钠[苏打] - 另见 钠，次氯酸", "soda - see also Sodium, hypochlorite", "", "Chlorinated"],
           target: [1655, "次氯酸(钠)(漂白剂)NEC", "hypochlorite (bleach) NEC", "T54.3", "Sodium"],
-          labels: ["次氯酸钠", "Sodium, hypochlorite"] },
+          labels: ["钠，次氯酸", "Sodium, hypochlorite"] },
         { source: [1623, "季铵 - 现译名 四价铵", "Quarternary ammonium", "", null],
           target: [1675, "四价铵[季铵]", "Quarternary ammonium", "", null],
           labels: ["四价铵", ""] },
@@ -958,7 +958,20 @@
             const canonical = en === "Quarternary ammonium" && item.parent === null &&
               ((item.page === 1623 && zh === "季铵 - 现译名 四价铵") ||
                (item.page === 1675 && zh === "四价铵[季铵]")) ? " quaternary ammonium" : "";
-            return normalize([zh, en].join(" ") + canonical);
+            let aliases="";
+            if (item.page===1622 && DATA[item.parent]?.name_en==="predominantly" &&
+                DATA[DATA[item.parent]?.parent]?.name_en==="Agonist") {
+              if (en==="α-adrenoreceptor") aliases+=" alpha-adrenoreceptor";
+              if (en==="β-adrenoreceptor") aliases+=" beta-adrenoreceptor";
+            }
+            if (item.page===1690 && DATA[item.parent]?.name_en==="Vitamin NEC") {
+              const short=normalize(en);
+              if (["a","b nec","c","d","e","k nec","pp"].includes(short)) {
+                const suffix=short.split(" ")[0];
+                aliases+=" 维生素"+suffix+" vitamin"+suffix;
+              }
+            }
+            return normalize([zh, en].join(" ") + canonical + aliases);
           };
           // Keep the established spelling searchable without a duplicate source row.
           const antiD = row.page === 1634 && row.parent === null &&
@@ -1186,7 +1199,7 @@
           <div class="code-cell">
             <span class="code-label">${label}</span>
             <span class="code-value">
-              ${renderField(row, field, (value) => row.name_en === "protozoal" && row.page === 1708 && field === "undetermined_intent" && value === "X64.-" ? highlight(value, terms) : renderCodeLink(value, terms), renderHistoricalCode)}
+              ${renderField(row, field, (value) => ((row.name_en === "protozoal" && row.page === 1708 && field === "undetermined_intent" && value === "X64.-") || (row.page === 1702 && row.name_en === "Etersalate, Eterylate" && field === "intentional_self_harm" && value === "Y60.-")) ? highlight(value, terms) : renderCodeLink(value, terms), renderHistoricalCode)}
             </span>
           </div>
         `;

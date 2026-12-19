@@ -5,19 +5,20 @@
     "repository": "qweaszxcdf/icd10-drug-index",
     "commit": "072a750bad9b3fd21a7758d98cc40c23f59cae35",
     "file": "data/final_rechecked.csv",
-    "sha256": "b47ef5caa380dd428b0dc62b1fb03e84cfd80ed0aa075b20b98b19d7cedd8a58",
-    "data_rows": 5562,
+    "sha256": "52d56025889500c610fa9dd506be1032581131a96c861d25e1b73f7052da9ee0",
+    "data_rows": 5560,
     "row_indexing": "zero-based, header excluded, logical CSV record",
     "corrected_from": "5307435becbbded7128b18b2461cf8a6fefedf93"
   },
   "counts": {
-    "original": 5562,
-    "active": 5578,
+    "original": 5560,
+    "active": 5582,
+    "additional_edition_rows": 6,
     "merged_print_duplicates": 2,
     "retired": 2,
     "operations": {
       "append": 18,
-      "replace": 189,
+      "replace": 190,
       "remove": 2
     }
   },
@@ -25,6 +26,7 @@
   "audit": "https://github.com/qweaszxcdf/icd10-index/blob/ca32f1828429988adfdd09b3098dbf4e41be9c9a/docs/who-2019-alignment.md",
   "chineseInhibitorProjection": 1,
   "operations": [
+    {"op":"replace","row_index":4497,"path":["Thallium (compounds) (dust) NEC"],"before":{"page":"1688","level":"0","name_zh":"铊(化合物)(粉尘)NEC","name_en":"Thallium (compounds) (dust) NEC","poisoning_chapter19":"T60.4","accidental":"X48.-","intentional_self_harm":"X68.-","undetermined_intent":"Y18.-","treatment_adverse_effect":""},"after_fields":{"poisoning_chapter19":"T56.8","accidental":"X49.-","intentional_self_harm":"X69.-","undetermined_intent":"Y19.-"},"source":"cumulative:3:82","date":"2010-01"},
     {"op":"replace","row_index":557,"path":["Benzphetamine"],"before":{"page":"1587","level":"0","name_zh":"苄丙苯异丙胺(减肥药)(滥用)","name_en":"Benzphetamine","poisoning_chapter19":"T43.6","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y49.7"},"after_fields":{"poisoning_chapter19":"T50.5","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y57.0"},"source":"cumulative:3:23","date":"1999-01"},
     {"op":"replace","row_index":3978,"path":["Chlorobutanol"],"before":{"page":"1675","level":"0","name_zh":"三氯叔丁醇[氯丁醇](局麻药，镇静催眠药)","name_en":"Chlorobutanol","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"poisoning_chapter19":"T42.6","accidental":"X41.-","intentional_self_harm":"X61.-","undetermined_intent":"Y11.-","treatment_adverse_effect":"Y47.2"},"source":"cumulative:3:30","date":"1999-01"},
     {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"清漆","name_en":"Varnish","poisoning_chapter19":"T65.4","accidental":"X49.-","intentional_self_harm":"X69.-","undetermined_intent":"Y19.-","treatment_adverse_effect":""},"edition":{"volume":3,"printed_page":836,"year":2016}},
@@ -47,8 +49,8 @@
     {"op":"append","parent":null,"after_fields":{"page":null,"level":0,"name_zh":"艾司西酞普兰","name_en":"Escitalopram","poisoning_chapter19":"T43.2","accidental":"X41","intentional_self_harm":"X61","undetermined_intent":"Y11","treatment_adverse_effect":"Y49.2"},"source":"cumulative:3:12","date":"2016-01"},
     {"op":"replace","row_index":3980,"path":["Trichloroethane"],"before":{"page":"1675","level":"0","name_zh":"三氯乙烷","name_en":"Trichloroethane","poisoning_chapter19":"T53.2","accidental":"X46.-","intentional_self_harm":"X66.-","undetermined_intent":"Y16.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X46","intentional_self_harm":"X66","undetermined_intent":"Y16"},"source":"cumulative:3:85","date":"2010-01"},
     {"op":"remove","row_index":4917,"path":["Smoke NEC"],"before":{"page":"1699","level":"0","name_zh":"烟 NEC","name_en":"Smoke NEC","poisoning_chapter19":"T59.8","accidental":"X47.-","intentional_self_harm":"X67.-","undetermined_intent":"Y17.-","treatment_adverse_effect":""},"source":"cumulative:3:79","date":"2016-01"},
-    {"op":"replace","row_index":3981,"path":["Trichloroethylene, Trichlorethylene"],"before":{"page":"1675","level":"0","name_zh":"三氯乙烯","name_en":"Trichloroethylene, Trichlorethylene","poisoning_chapter19":"T53.2","accidental":"X46.-","intentional_self_harm":"X66.-","undetermined_intent":"Y16.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X46","intentional_self_harm":"X66","undetermined_intent":"Y16"},"source":"cumulative:3:86","date":"2010-01"},
-    {"op":"replace","row_index":3982,"path":["Trichloroethylene, Trichlorethylene","vapor NEC"],"before":{"page":"1675","level":"1","name_zh":"蒸气NEC","name_en":"vapor NEC","poisoning_chapter19":"T41.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":""},"after_fields":{"accidental":"X44","intentional_self_harm":"X64","undetermined_intent":"Y14"},"source":"cumulative:3:86","date":"2010-01"},
+    {"op":"replace","row_index":3981,"path":["Trichloroethylene, Trichlorethylene"],"before":{"page":"1675","level":"0","name_zh":"三氯乙烯","name_en":"Trichloroethylene, Trichlorethylene","poisoning_chapter19":"T41.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y48.0"},"after_fields":{"poisoning_chapter19":"T53.2","accidental":"X46","intentional_self_harm":"X66","undetermined_intent":"Y16","treatment_adverse_effect":""},"source":"cumulative:3:86","date":"2010-01"},
+    {"op":"replace","row_index":3982,"path":["Trichloroethylene, Trichlorethylene","vapor NEC"],"before":{"page":"1675","level":"1","name_zh":"蒸气NEC","name_en":"vapor NEC","poisoning_chapter19":"T53.2","accidental":"X46.-","intentional_self_harm":"X66.-","undetermined_intent":"Y16.-","treatment_adverse_effect":""},"after_fields":{"poisoning_chapter19":"T41.0","accidental":"X44","intentional_self_harm":"X64","undetermined_intent":"Y14"},"source":"cumulative:3:86","date":"2010-01"},
     {"op":"replace","row_index":4608,"path":["Glutaral (medicinal), Glutaraldehyde"],"before":{"page":"1691","level":"0","name_zh":"戊二醛(药用)","name_en":"Glutaral (medicinal), Glutaraldehyde","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"},"after_fields":{"name_en":"Glutaraldehyde (nonmedicinal)","name_zh":"戊二醛（非药用；消毒防腐剂）","poisoning_chapter19":"T65.8","accidental":"X49.-","intentional_self_harm":"X69.-","undetermined_intent":"Y19.-","treatment_adverse_effect":""},"source":"cumulative:3:46","date":"1999-01"},
     {"op":"replace","row_index":4609,"path":["Glutaral (medicinal), Glutaraldehyde","nonmedicinal"],"before":{"page":"1691","level":"1","name_zh":"非药用(消毒防腐剂，薄组织切片固定剂)","name_en":"nonmedicinal","poisoning_chapter19":"T65.8","accidental":"X49.-","intentional_self_harm":"X69.-","undetermined_intent":"Y19.-","treatment_adverse_effect":""},"after_fields":{"name_en":"medicinal","name_zh":"药用","poisoning_chapter19":"T49.0","accidental":"X44.-","intentional_self_harm":"X64.-","undetermined_intent":"Y14.-","treatment_adverse_effect":"Y56.0"},"source":"cumulative:3:46","date":"1999-01"},
     {"op":"replace","row_index":4074,"path":["Insecticide, Pesticide (dust) (fumes)(vapor) NEC"],"before":{"page":"1677","level":"0","name_zh":"杀虫药(粉尘)(烟雾)(蒸气)NEC","name_en":"Insecticide, Pesticide (dust) (fumes)(vapor) NEC","poisoning_chapter19":"T60.9","accidental":"X48.-","intentional_self_harm":"X68.-","undetermined_intent":"Y18.-","treatment_adverse_effect":""},"after_fields":{"poisoning_chapter19":"T60.2"},"source":"cumulative:3:56","date":"2017-01"},

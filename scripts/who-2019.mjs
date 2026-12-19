@@ -155,7 +155,7 @@ export function applyWho2019(rows, csvText, manifest, section) {
   if (section === 'drug' && manifest.chineseInhibitorProjection === 1) projectInhibitor(output);
   hierarchy(output, name);
   const retired = output.filter((row) => row.who?.action === "delete").length;
-  if (retired !== manifest.counts.retired || output.length - retired !== manifest.counts.active + (manifest.counts.merged_print_duplicates ?? 0)) {
+  if (retired !== manifest.counts.retired || output.length - retired !== manifest.counts.active + (manifest.counts.merged_print_duplicates ?? 0) - (manifest.counts.additional_edition_rows ?? 0)) {
     throw new Error("WHO projection count mismatch");
   }
   return output;

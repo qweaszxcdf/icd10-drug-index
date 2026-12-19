@@ -123,7 +123,7 @@ test("guarded Chinese and English references target the same exact records", () 
   const rows = JSON.parse(script.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
   for (const [query, page, en, label] of [
     ["salt-see Fluoride(s)", 1610, "Fluoride (nonmedicinal) (pesticide)(sodium) NEC", "氟化物"],
-    ["soda-see also Sodium, hypochlorite", 1655, "hypochlorite (bleach) NEC", "次氯酸钠"],
+    ["soda - see also Sodium, hypochlorite", 1655, "hypochlorite (bleach) NEC", "钠，次氯酸"],
   ]) {
     const tab = open(query);
     const target = rows.find(r => r.page === page && r.name_en === en);
@@ -600,4 +600,10 @@ test("printed Quarternary preserves just the actual Chinese renamed-term link", 
     assert.match(open(spelling+" ammonium anti-infective").html(), /anti-infective/u);
     assert.ok([...open(spelling+" ammonium").html().matchAll(/data-feedback-position="(\d+)"/gu)].some(x => Number(x[1]) === target.index));
   }
+});
+
+test("compact vitamin and transliterated agonist aliases preserve the source wording", () => {
+ for(const [q,code] of [["维生素A T45.2","T45.2"],["VitaminPP T45.2","T45.2"],["beta-adrenoreceptor T44.5","T44.5"],["alpha-adrenoreceptor T44.4","T44.4"]])
+  assert.match(open(q).html(),new RegExp("code="+code.replace(".","\\."),"u"));
+ assert.equal(open("β-adrenoreceptor T44.4").count(),"找到 0 条");
 });
