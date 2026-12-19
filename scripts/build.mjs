@@ -32,6 +32,10 @@ const IVERMECTIN_EDITION_ROWS = new Map([
 ]);
 
 function supplementFifthEdition(row) {
+  if (row.page === "1679" && row.level === "0" && row.name_en === "Carbolic acid (see Phenol)" &&
+      ["poisoning_chapter19","accidental","intentional_self_harm","undetermined_intent","treatment_adverse_effect"].every(k => row[k] === "") && !row.who) {
+    return { ...row, poisoning_chapter19: "T54.0", accidental: "X49.-", intentional_self_harm: "X69.-", undetermined_intent: "Y19.-" };
+  }
   if (!row.who && row.page === "1709" && row.level === "0" && row.name_en === "Paint, Varnish NEC" && row.poisoning_chapter19 === "T65.4") {
     return { ...row, name_en: "Paint NEC", poisoning_chapter19: "T65.6", editionSupplement: "varnish-fifth" };
   }
@@ -77,10 +81,10 @@ function applyEditionCells(rows, differences, original) {
         typeof d.effective[k] !== "string" || d.effective[k] === d.source[k])) {
       throw new Error("Unmatched source-edition correction: "+d.name_en);
     }
-    const describe = cells => Object.entries(cells).map(([k,v]) => labels[k]+"栏"+(v ? " "+v : "空白")).join("、");
+    const describe = (cells, who=false) => Object.entries(cells).map(([k,v]) => labels[k]+"栏"+(v ? " "+(who ? v.replace(/\.-$/u, "") : v) : "空白")).join("、");
     Object.assign(hits[0], original ? {} : d.effective, {
       editionNote: "版次差异：中文版第 "+(Number(d.page)-8)+" 页"+describe(d.source)+
-        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective)+"。"
+        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective,true)+"。"
     });
   }
   return rows;

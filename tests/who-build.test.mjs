@@ -115,3 +115,13 @@ test("combined printed entries are separated in the fifth-edition view; both chl
  }
  assert.equal(lookup(o,"Chlorbutol",1675).poisoning_chapter19,"T42.6");
 });
+
+test("original carbolic acid is a cross-reference only; an attested misspelling is not silently modernised", () => {
+ const o=build(["--original"]),m=build();
+ for (const [rows,expect] of [[o,["","","","",""]],[m,["T54.0","X49.-","X69.-","Y19.-",""]]]) {
+   const r=rows.find(r=>r.page===1679 && r.name_en==="Carbolic acid (see Phenol)");
+   assert.deepEqual(["poisoning_chapter19","accidental","intentional_self_harm","undetermined_intent","treatment_adverse_effect"].map(k=>r[k]),expect);
+   assert.equal(r.who,undefined);
+   assert.equal(rows.find(r=>r.page===1638 && r.name_zh==="含磷的").name_en,"phophorated");
+ }
+});

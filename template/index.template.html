@@ -953,7 +953,7 @@
             value(row, "name_en") === "Anti-D immunoglobulin (human)" &&
             value(row, "poisoning_chapter19") === "T50.9";
           return {
-            text: name(row) + (antiD ? " 抗d免疫球蛋白" : ""),
+            text: name(row) + (antiD ? " 抗d免疫球蛋白" : "") + (row.page === 1638 && row.name_en === "phophorated" ? " phosphorated" : ""),
             labels: ["name_zh", "name_en"].map((key) => normalize(value(row, key))),
             path: ancestors.map(name),
             fields: fields.map((key) => normalize(value(row, key))),
@@ -1291,7 +1291,7 @@
           return '<p class="edition-note">版次差异：中文版治疗中使用的有害效应栏空白；Y41.4 见于 WHO 英文第 5 版（2016）。</p>';
         }
         if (row.page === 1679 && row.name_en === "Carbolic acid (see Phenol)") {
-          return '<p class="edition-note">版次差异：中文版第 1671 页仅作转见，五栏空白；下列编码见于 WHO 英文第 5 版（2016）。</p>';
+          return '<p class="edition-note">版次差异：中文版第 1671 页仅作转见，五栏空白；WHO 英文第 5 版（2016）第 740 页列 T54.0、X49、X69、Y19。</p>';
         }
         return "";
       }

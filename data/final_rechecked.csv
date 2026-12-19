@@ -2533,7 +2533,7 @@
 1638,0,六氢甲酚,Hexahydrocresol(s),T51.8,X45.-,X65.-,Y15.-,
 1638,1,氟化物(液体),fluoride (liquid),T57.8,X49.-,X69.-,Y19.-,
 1638,2,蒸气,vapor,T59.8,X47.-,X67.-,Y17.-,
-1638,1,含磷的,phosphorated,T60.0,X48.-,X68.-,Y18.-,
+1638,1,含磷的,phophorated,T60.0,X48.-,X68.-,Y18.-,
 1638,1,含硫的,sulfurated,T57.8,X49.-,X69.-,Y19.-,
 1638,1,含砷的,arseniurated,T57.0,X49.-,X69.-,Y19.-,
 1638,1,硫化物(气体),sulfide (gas),T59.6,X47.-,X67.-,Y17.-,
@@ -4135,7 +4135,7 @@
 1679,0,石脑油(油漆匠)(石油),Naphtha (painters') (petroleum),T52.0,X46.-,X66.-,Y16.-,
 1679,1,溶剂,solvent,T52.0,X46.-,X66.-,Y16.-,
 1679,1,蒸气,vapor,T52.0,X46.-,X66.-,Y16.-,
-1679,0,石炭酸（见苯酚）,Carbolic acid (see Phenol),T54.0,X49.-,X69.-,Y19.-,
+1679,0,石炭酸（见苯酚）,Carbolic acid (see Phenol),,,,,
 1679,0,石炭酸品红,Carbol fuchsin,T49.0,X44.-,X64.-,Y14.-,Y56.0
 1679,0,石油(产品)NEC,Petroleum (products) NEC,T52.0,X46.-,X66.-,Y16.-,
 1679,1,凝胶-见凡士林油,jelly-see Petrolatum,,,,,
