@@ -377,3 +377,12 @@ test("smart apostrophes find and highlight printed English names without changin
   assert.equal(search("Dakins solution").summary, "找到 0 条");
   assert.equal(search("氦(非药用) T59.8 X47.− X67.8").summary, "找到 0 条");
 });
+
+test("highlight pasted fullwidth qualifiers while keeping the printed glyphs", () => {
+  const printed = "苯甲醇（局部抗菌药，防腐剂，局麻药）（非药用的）";
+  for (const q of [printed, printed.normalize("NFKC")]) {
+    const tab = openPage("https://index.invalid/?q=" + encodeURIComponent(q));
+    assert.match(tab.summary, /找到 [1-9]/);
+    assert.ok(tab.element("results").innerHTML.includes("<mark>" + printed + "</mark>"));
+  }
+});

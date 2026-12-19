@@ -533,10 +533,11 @@
           .sort((a, b) => b.length - a.length).map(escapeRegex).join("|");
         if (!pattern) return escapeHtml(source);
         let output = "", cursor = 0;
-        // Fold only one-unit digits and typography here so original offsets
+        // Fold only one-unit digits and fullwidth ASCII here so original offsets
         // and printed characters stay intact.
         const searchable = foldNameTypography(source
-          .replace(/[⁰¹²³⁴-⁹₀-₉０-９]/gu, (digit) => digit.normalize("NFKC")));
+          .replace(/[⁰¹²³⁴-⁹₀-₉！-～]/gu, (glyph) => glyph.normalize("NFKC"))
+          .replace(/[、;]/gu, ","));
         for (const match of searchable.matchAll(new RegExp(pattern, "giu"))) {
           output += escapeHtml(source.slice(cursor, match.index)) +
             "<mark>" + escapeHtml(source.slice(match.index, match.index + match[0].length)) + "</mark>";
