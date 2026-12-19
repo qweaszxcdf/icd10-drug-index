@@ -124,7 +124,6 @@ test("guarded Chinese and English references target the same exact records", () 
   for (const [query, page, en, label] of [
     ["salt-see Fluoride(s)", 1610, "Fluoride (nonmedicinal) (pesticide)(sodium) NEC", "氟化物"],
     ["soda-see also Sodium, hypochlorite", 1655, "hypochlorite (bleach) NEC", "次氯酸钠"],
-    ["季铵 - 见 四价铵", 1675, "Quaternary ammonium", "四价铵"],
   ]) {
     const tab = open(query);
     const target = rows.find(r => r.page === page && r.name_en === en);
@@ -586,4 +585,19 @@ test("compact Chinese polymyxin E sulfate only matches the ophthalmic sulfate", 
   assert.match(q.html(), /T49.5/u);
   assert.equal(open("多粘菌素E硫酸盐 T36.8").count(), "找到 0 条");
   assert.equal(open("多粘菌素C硫酸盐").count(), "找到 0 条");
+});
+
+test("printed Quarternary preserves just the actual Chinese renamed-term link", () => {
+  const rows = JSON.parse(script.match(/const DATA = (\[.*\]);/u)[1]);
+  const target = rows.find(r => r.page === 1675 && r.name_zh === "四价铵[季铵]");
+  assert.equal(target.name_en, "Quarternary ammonium");
+  const q = open("季铵 - 现译名 四价铵");
+  const links = [...q.html().matchAll(/class="crumb see-link" type="button" data-focus-position="(\d+)">([\s\S]*?)<\/button>/gu)];
+  assert.deepEqual(links.map(x => Number(x[1])), [target.index]);
+  assert.match(q.html(), /Quarternary ammonium/u);
+  assert.doesNotMatch(q.html(), /see Quaternary/u);
+  for (const spelling of ["Quaternary", "Quarternary"]) {
+    assert.match(open(spelling+" ammonium anti-infective").html(), /anti-infective/u);
+    assert.ok([...open(spelling+" ammonium").html().matchAll(/data-feedback-position="(\d+)"/gu)].some(x => Number(x[1]) === target.index));
+  }
 });

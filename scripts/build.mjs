@@ -90,6 +90,30 @@ function applyEditionCells(rows, differences, original) {
   return rows;
 }
 
+// The Chinese edition repeats these particular printed lines. Never deduplicate by drug name alone.
+function presentPrintedDrugRows(rows, original) {
+  const fields = ["poisoning_chapter19","accidental","intentional_self_harm","undetermined_intent","treatment_adverse_effect"];
+  const proven = [
+    {pages:["1627","1627"], zh:"甲氧萘二甲戊酸(合成雌激素)", en:"Methallenoestril", values:["T38.5","X44.-","X64.-","Y14.-","Y42.5"]},
+    {pages:["1639","1640"], zh:"丽托德林-现译名利托君", en:"Ritodrine", values:["T44.5","X43.-","X63.-","Y13.-","Y51.5"]},
+  ];
+  const drop = new Set();
+  for (const {pages,zh,en,values} of proven) {
+    const hits = rows.filter(r => pages.includes(r.page) && r.level === "0" && r.name_zh===zh && r.name_en===en && !r.who &&
+      fields.every((k,i) => r[k]===values[i]));
+    if (hits.length!==2 || hits.some((r,i)=>r.page!==pages[i])) throw new Error("Printed duplicate identity mismatch: "+en);
+    drop.add(hits[1]);
+  }
+  const pi=rows.findIndex(r=>r.page==="1586" && r.level==="0" && r.name_en==="Pirarubicin" && r.name_zh==="吡柔比星[吡柔阿霉素](抗生素)");
+  const row=rows[pi], next=rows[pi+1], values=["T45.1","X44.-","X64.-","Y14.-","Y43.3"];
+  if (!row || !next || fields.some((k,i)=>row[k]!=="" || next[k]!==values[i]) || row.who || next.who ||
+      next.page!=="1586" || next.level!=="0" || next.name_en!=="Pirarubicin" || next.name_zh!=="吡柔阿霉素-现译名吡柔比星")
+    throw new Error("Pirarubicin original pair mismatch");
+  const annotated={...row, editionNote:"中文版第 1578 页本条五栏空白，下一条同药异名列出编码；WHO 英文第 5 版（2016）第 809 页 Pirarubicin 列 T45.1、X44、X64、Y14、Y43.3。"};
+  if (!original) fields.forEach((k,i)=>{annotated[k]=values[i]});
+  return rows.filter(r=>original || !drop.has(r)).map(r=>r===row ? annotated : r);
+}
+
 function normalizeRows(rows) {
   return rows.map((row, position) => ({
     index: position,
@@ -174,10 +198,12 @@ async function build() {
     trim: true,
   });
 
-  const rows = original ? parsedRows : applyWho2019(parsedRows, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "drug");
+  const manifest = JSON.parse(await fs.readFile(overlayPath, "utf8"));
+  const rows = original ? parsedRows : applyWho2019(parsedRows, csvText, manifest, "drug");
   const differences = JSON.parse(await fs.readFile(path.join(root, "data/fifth-edition-cells.json"), "utf8"));
-  const editionRows = applyEditionCells(rows, differences, original);
+  const editionRows = presentPrintedDrugRows(applyEditionCells(rows, differences, original), original);
   const records = buildHierarchy(normalizeRows(original ? editionRows : applyPesticideEdition(editionRows.map(supplementFifthEdition))));
+  if (!original && records.length !== manifest.counts.active + manifest.counts.retired) throw new Error("Merged display count mismatch");
   const serializedData = serializeForInlineScript(records);
   const output = template.replace(
     DATA_PLACEHOLDER,

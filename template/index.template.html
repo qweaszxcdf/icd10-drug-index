@@ -805,9 +805,9 @@
         { source: [1645, "苏打—另见次氯酸钠", "soda-see also Sodium, hypochlorite", "", "Chlorinated"],
           target: [1655, "次氯酸(钠)(漂白剂)NEC", "hypochlorite (bleach) NEC", "T54.3", "Sodium"],
           labels: ["次氯酸钠", "Sodium, hypochlorite"] },
-        { source: [1623, "季铵 - 见 四价铵", "Quaternary ammonium - see Quaternary ammonium", "", null],
-          target: [1675, "四价铵[季铵]", "Quaternary ammonium", "", null],
-          labels: ["四价铵", "Quaternary ammonium"] },
+        { source: [1623, "季铵 - 现译名 四价铵", "Quarternary ammonium", "", null],
+          target: [1675, "四价铵[季铵]", "Quarternary ammonium", "", null],
+          labels: ["四价铵", ""] },
       ];
 
       function matchesReferenceIdentity(row, [page, zh, en, code, parent]) {
@@ -828,6 +828,13 @@
       function extractReferenceRanges(value, language, row) {
         const text = String(value ?? "");
         const ranges = [];
+        // This source has a Chinese renamed-term pointer, not an English see.
+        if (language === "zh" && row && matchesReferenceIdentity(row,
+            [1623, "季铵 - 现译名 四价铵", "Quarternary ammonium", "", null]) && text === row.name_zh) {
+          const target = "四价铵", start = text.lastIndexOf(target);
+          const position = correctedReferencePosition(row, target, "zh");
+          if (position >= 0) return [{start, end: start + target.length, target, position}];
+        }
         const markerPattern =
           language === "en"
             ? /\bsee(?:\s+also)?\b/giu
@@ -946,7 +953,13 @@
             return middle && middle.date < before && Object.hasOwn(middle.fields, key)
               ? middle.fields[key] : who.previous[key];
           }
-          const name = (item) => normalize([value(item, "name_zh"), value(item, "name_en")].join(" "));
+          const name = (item) => {
+            const en = value(item, "name_en"), zh = value(item, "name_zh");
+            const canonical = en === "Quarternary ammonium" && item.parent === null &&
+              ((item.page === 1623 && zh === "季铵 - 现译名 四价铵") ||
+               (item.page === 1675 && zh === "四价铵[季铵]")) ? " quaternary ammonium" : "";
+            return normalize([zh, en].join(" ") + canonical);
+          };
           // Keep the established spelling searchable without a duplicate source row.
           const antiD = row.page === 1634 && row.parent === null &&
             value(row, "name_zh") === "抗(人)免疫球蛋白D" &&
