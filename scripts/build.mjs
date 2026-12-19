@@ -1,3 +1,6 @@
+import { embedInlineData } from "./embed-inline.mjs";
+import { projectReferences } from "./project-references.mjs";
+import { projectSearch } from "./project-search.mjs";
 import { projectGlucose } from "./project-glucose.mjs";
 import { applyWho2019 } from "./who-2019.mjs";
 import fs from "node:fs/promises";
@@ -18,7 +21,9 @@ const csvPath = path.join(root, "data", "final_rechecked.csv");
 const outputDirectory = path.join(root, "dist");
 const outputPath = path.join(outputDirectory, "index.html");
 
-const DATA_PLACEHOLDER = "__ICD10_DATA__";
+// This scan has eight front-matter pages before the printed page numbering.
+const PDF_TO_PRINT_OFFSET = 8;
+
 
 function toNumber(value, fallback = 0) {
   const numericValue = Number(value);
@@ -91,7 +96,7 @@ function applyEditionCells(rows, differences, original) {
           !d.source[keys[0]] || d.source[keys[0]] === d.effective[keys[0]] || row[keys[0]] !== d.effective[keys[0]])
         throw new Error("Unmatched bottom-table erratum: "+d.name_en);
       const key = keys[0];
-      row.editionNote = "勘误：中文版第 "+(Number(d.page)-8)+" 页"+labels[key]+"栏误印 "+d.source[key]+
+      row.editionNote = "勘误：中文版第 "+(Number(d.page)-PDF_TO_PRINT_OFFSET)+" 页"+labels[key]+"栏误印 "+d.source[key]+
         "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页为 "+d.effective[key].replace(/\.-$/u,"")+"。"+(d.formal?.note ?? "");
       continue;
     }
@@ -112,7 +117,7 @@ function applyEditionCells(rows, differences, original) {
     const describe = (cells, who=false) => Object.entries(cells).map(([k,v]) => labels[k]+"栏"+(v ? " "+(who ? v.replace(/\.-$/u, "") : v) : "空白")).join("、");
     Object.assign(hits[0], original || projectedFormal ? {} : d.effective, {
       ...(!original && isFormalAddition ? {who: {action:"append", date:d.formal.date, source:d.formal.source}} : {}),
-      editionNote: "版次差异：中文版第 "+(Number(d.page)-8)+" 页"+describe(d.source)+
+      editionNote: "版次差异：中文版第 "+(Number(d.page)-PDF_TO_PRINT_OFFSET)+" 页"+describe(d.source)+
         "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective,true)+"。"+(d.formal?.note ?? "")+(d.conflictNote ?? "")
     });
   }
@@ -158,6 +163,25 @@ function showTopicalEdition(rows, original) {
   return [...rows.slice(0,root+1),...added,...rows.slice(root+1)];
 }
 
+// Edition labels are undated editorial evidence, not cumulative WHO amendments.
+function applyEditionNotes(rows, notes, original) {
+  const carbolic = rows.filter(r => r.page === "1679" && r.level === "0" &&
+    r.name_zh === "石炭酸（见苯酚）" && r.name_en === "Carbolic acid (see Phenol)" && !r.who);
+  const fields = ["poisoning_chapter19", "accidental", "intentional_self_harm", "undetermined_intent", "treatment_adverse_effect"];
+  const expected = original ? ["","","","",""] : ["T54.0","X49.-","X69.-","Y19.-",""];
+  if (carbolic.length !== 1 || !fields.every((f,i) => carbolic[0][f] === expected[i]))
+    throw new Error("Carbolic acid edition note source mismatch");
+  carbolic[0].editionSupplement = "carbolic-fifth";
+  for (const row of rows) {
+    if (!row.editionSupplement) continue;
+    const key = row.editionSupplement === "insecticide-fifth" ? "pesticide-fifth" : row.editionSupplement;
+    if (!Object.hasOwn(notes, key) || typeof notes[key] !== "string" || !notes[key])
+      throw new Error("Unknown edition note: " + key);
+    row.editionNote ??= notes[key];
+  }
+  return rows;
+}
+
 function normalizeRows(rows) {
   return rows.map((row, position) => ({
     index: position,
@@ -176,7 +200,6 @@ function normalizeRows(rows) {
     children: [],
     ...(row.who ? { who: row.who } : {}),
     ...(row.editionNote ? { editionNote: row.editionNote } : {}),
-    ...(row.editionSupplement ? { editionSupplement: row.editionSupplement } : {}),
   }));
 }
 
@@ -216,13 +239,6 @@ function buildHierarchy(records) {
   return records;
 }
 
-function serializeForInlineScript(value) {
-  return JSON.stringify(value)
-    .replace(/</g, "\\u003c")
-    .replace(/\u2028/g, "\\u2028")
-    .replace(/\u2029/g, "\\u2029");
-}
-
 function showLevomepromazineEdition(rows, original) {
   const title="Levomepromazine, Levopromazine, Methotrimeprazine";
   const hits=rows.filter(r=>r.page==="1713" && r.level==="0" && r.name_zh==="左美丙嗪(抗精神病药)" && r.name_en===title && !r.who);
@@ -241,12 +257,6 @@ async function build() {
     fs.readFile(csvPath, "utf8"),
   ]);
 
-  if (!template.includes(DATA_PLACEHOLDER)) {
-    throw new Error(
-      `模板中未找到占位符：${DATA_PLACEHOLDER}`,
-    );
-  }
-
   const parsedRows = parse(csvText, {
     columns: true,
     bom: true,
@@ -259,13 +269,17 @@ async function build() {
   const differences = JSON.parse(await fs.readFile(path.join(root, "data/fifth-edition-cells.json"), "utf8"));
   const editionRows = showLevomepromazineEdition(presentPrintedDrugRows(applyEditionCells(rows, differences, original), original), original);
   const projected = original ? editionRows : applyPesticideEdition(editionRows.map(supplementFifthEdition));
-  const records = buildHierarchy(normalizeRows(showTopicalEdition(projectGlucose(projected, original), original)));
+  const noteText = JSON.parse(await fs.readFile(path.join(root, "data/edition-notes.json"), "utf8"));
+  const records = buildHierarchy(normalizeRows(applyEditionNotes(showTopicalEdition(projectGlucose(projected, original), original), noteText, original)));
+  const referenceRules = JSON.parse(await fs.readFile(path.join(root, "data/reference-rules.json"), "utf8"));
+  projectReferences(records, referenceRules);
+  const searchRules = projectSearch(records);
   if (!original && records.length !== manifest.counts.active + manifest.counts.retired) throw new Error("Merged display count mismatch");
-  const serializedData = serializeForInlineScript(records);
-  const output = template.replace(
-    DATA_PLACEHOLDER,
-    serializedData,
-  );
+  const output = embedInlineData(template, {
+    __ICD10_DATA__: records,
+    "/*__SEARCH_RULES__*/": searchRules,
+    __PRINTED_PAGE_OFFSET__: PDF_TO_PRINT_OFFSET,
+  });
 
   await fs.mkdir(outputDirectory, { recursive: true });
   await fs.writeFile(outputPath, output, "utf8");

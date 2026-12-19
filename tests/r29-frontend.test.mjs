@@ -673,3 +673,21 @@ test("Topical means local application, not skin alone; match the named anatomica
     if (count) assert.match(tab.html(), /局部用药NEC/u);
   }
 });
+
+test("built renderer honors projected metadata on unrelated synthetic row names", () => {
+  const rows = [
+    {index:0, page:100, level:0, parent:null, children:[], name_zh:"称谓甲", name_en:"Alpha",
+      directSearchAliases:["fixturetoken"], editionNote:"<i>仅为版次差异</i>",
+      references:{zh:[{start:2,end:3,target:"甲",position:1}]}},
+    {index:1, page:101, level:0, parent:null, children:[], name_zh:"目标乙", name_en:"Beta",
+      poisoning_chapter19:"T39.0"},
+  ];
+  const fixture = script.replace(/const DATA = \[.*\];/u, () => "const DATA = " + JSON.stringify(rows) + ";");
+  const tab = open("fixturetoken", fixture);
+  assert.match(tab.count(), /找到 1 条/u);
+  assert.match(tab.html(), /&lt;i&gt;仅为版次差异&lt;\/i&gt;/u);
+  assert.match(tab.html(), /data-focus-position="1">甲<\/button>/u);
+  tab.click(1, "data-focus-position");
+  assert.match(tab.count(), /精准定位/u);
+  assert.match(tab.html(), /目标乙/u);
+});

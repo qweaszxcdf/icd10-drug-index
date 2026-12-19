@@ -1,0 +1,157 @@
+{
+  "aliases": [
+    {
+      "identity": [
+        [1623, "季铵 - 现译名 四价铵", "Quaternary ammonium", ""]
+      ],
+      "terms": ["quarternary ammonium"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1675, "四价铵[季铵]", "Quaternary ammonium", ""]
+      ],
+      "terms": ["quarternary ammonium"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1622, "激动药(剂)[显效药(剂)]", "Agonist", ""],
+        [1622, "主要为", "predominantly", ""],
+        [1622, "α肾上腺素能受体", "α-adrenoreceptor", "T44.4"]
+      ],
+      "terms": ["alpha-adrenoreceptor"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1622, "激动药(剂)[显效药(剂)]", "Agonist", ""],
+        [1622, "主要为", "predominantly", ""],
+        [1622, "β肾上腺素能受体", "β-adrenoreceptor", "T44.5"]
+      ],
+      "terms": ["beta-adrenoreceptor"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1634, "抗(人)免疫球蛋白D", "Anti-D immunoglobulin (human)", "T50.9"]
+      ],
+      "terms": ["抗d免疫球蛋白"],
+      "scope": "row"
+    },
+    {
+      "identity": [
+        [1638, "六氢甲酚", "Hexahydrocresol(s)", "T51.8"],
+        [1638, "含磷的", "phosphorated", "T60.0"]
+      ],
+      "terms": ["phophorated"],
+      "scope": "row"
+    },
+    {
+      "identity": [
+        [1690, "维生素 NEC", "Vitamin NEC", "T45.2"],
+        [1690, "A", "A", "T45.2"]
+      ],
+      "terms": ["维生素a", "vitamina"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1690, "维生素 NEC", "Vitamin NEC", "T45.2"],
+        [1690, "B NEC", "B NEC", "T45.2"]
+      ],
+      "terms": ["维生素b", "vitaminb"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1690, "维生素 NEC", "Vitamin NEC", "T45.2"],
+        [1690, "C", "C", "T45.2"]
+      ],
+      "terms": ["维生素c", "vitaminc"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1690, "维生素 NEC", "Vitamin NEC", "T45.2"],
+        [1690, "D", "D", "T45.2"]
+      ],
+      "terms": ["维生素d", "vitamind"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1690, "维生素 NEC", "Vitamin NEC", "T45.2"],
+        [1690, "E", "E", "T45.2"]
+      ],
+      "terms": ["维生素e", "vitamine"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1690, "维生素 NEC", "Vitamin NEC", "T45.2"],
+        [1690, "K NEC", "K NEC", "T45.7"]
+      ],
+      "terms": ["维生素k", "vitamink"],
+      "scope": "path"
+    },
+    {
+      "identity": [
+        [1690, "维生素 NEC", "Vitamin NEC", "T45.2"],
+        [1690, "烟酸[抗糙皮病维生素]", "PP", "T45.2"]
+      ],
+      "terms": ["维生素pp", "vitaminpp"],
+      "scope": "path"
+    }
+  ],
+  "queryRules": {
+    "joinedTerms": [
+      {
+        "prefixes": ["多粘菌素"],
+        "suffixes": ["e硫酸盐"]
+      },
+      {
+        "prefixes": ["维生素", "vitamin"],
+        "suffixes": ["b1", "b12", "b15", "b2", "b6", "d2", "d3", "k1", "k2", "k3"]
+      }
+    ],
+    "numericTerms": [
+      {
+        "labels": ["碘", "iodine"],
+        "numbers": ["125", "131"],
+        "reverse": false
+      },
+      {
+        "labels": ["氙", "xenon", "xe"],
+        "numbers": ["127", "133"],
+        "reverse": true
+      }
+    ],
+    "exclusiveTerms": [
+      {
+        "id": "isotope-125",
+        "labels": ["碘", "iodine", "i"],
+        "number": "125",
+        "queryLabelAliases": {
+          "i": "iodine"
+        },
+        "identity": [
+          [1597, "碘(抗菌剂，外用的)(酊)NEC", "Iodine (antiseptic, external) (tincture) NEC", "T49.0"],
+          [1597, "125", "125", "T50.8"]
+        ]
+      },
+      {
+        "id": "isotope-131",
+        "labels": ["碘", "iodine", "i"],
+        "number": "131",
+        "queryLabelAliases": {
+          "i": "iodine"
+        },
+        "identity": [
+          [1597, "碘(抗菌剂，外用的)(酊)NEC", "Iodine (antiseptic, external) (tincture) NEC", "T49.0"],
+          [1597, "131", "131", "T50.8"]
+        ]
+      }
+    ]
+  }
+}

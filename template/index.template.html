@@ -435,7 +435,7 @@
           type="search"
           autocomplete="off"
           autofocus
-          placeholder="输入药物名、化学制剂名或编码，例如：阿司匹林 / aspirin / T39.0"
+          placeholder="输入药物名、化学制剂名或编码"
         />
         <button id="search" class="primary-btn" type="button">检索</button>
         <button id="clear" class="clear-btn" type="button">清空</button>
@@ -461,7 +461,7 @@
           <option>层级错误</option><option>缺少词条</option><option>其他</option>
         </select>
       </label>
-      <label class="field"><span>建议修改为</span><input id="feedback-proposed-value" maxlength="500" placeholder="可选，例如：X85" /></label>
+      <label class="field"><span>建议修改为</span><input id="feedback-proposed-value" maxlength="500" placeholder="可选" /></label>
       <label class="field"><span>问题说明</span><textarea id="feedback-message" maxlength="2000" rows="6" required placeholder="请说明依据、原表位置或建议修改内容"></textarea></label>
       <label class="field"><span>联系方式</span><input id="feedback-contact" maxlength="200" placeholder="可选，邮箱或其他联系方式" /></label>
       <div id="feedback-status" class="feedback-status" role="status"></div>
@@ -559,7 +559,7 @@
       }
 
       // Chinese index names may contain optional characters within the
-      // searchable headword, e.g. 二甲(基). Limit expansion to the initial
+      // searchable headword. Limit expansion to the initial
       // parenthetical groups and keep the printed spelling as a candidate.
       function referenceNameForms(value) {
         const name = normalizeReferencePhrase(value);
@@ -794,47 +794,12 @@
         return /[\s\-—–(（；;，,:：]/u.test(text[index - 1]);
       }
 
-      const SOURCE_REFERENCE_CORRECTIONS = [
-        { source: [1699, "金属——见金属，或特指的金属", "metal - see Metals, or the specified metal", "", "Fumes (from)"],
-          target: [1630, "金属(重的)(非药用)", "Metals (heavy)(nonmedicinal)", "T56.9", null],
-          labels: ["金属", "Metals"],
-          plainRemainders: ["，或特指的金属", ", or the specified metal"] },
-        { source: [1609, "盐-见 氟化物", "salt-see Fluoride(s)", "", "Fluorine (gas)"],
-          target: [1610, "氟化物(非药用)(杀虫药)(钠) NEC", "Fluoride (nonmedicinal) (pesticide)(sodium) NEC", "T60.8", null],
-          labels: ["氟化物", "Fluoride(s)"] },
-        { source: [1645, "碳酸钠[苏打] - 另见 钠，次氯酸", "soda - see also Sodium, hypochlorite", "", "Chlorinated"],
-          target: [1655, "次氯酸(钠)(漂白剂)NEC", "hypochlorite (bleach) NEC", "T54.3", "Sodium"],
-          labels: ["钠，次氯酸", "Sodium, hypochlorite"] },
-        { source: [1623, "季铵 - 现译名 四价铵", "Quaternary ammonium", "", null],
-          target: [1675, "四价铵[季铵]", "Quaternary ammonium", "", null],
-          labels: ["四价铵", ""] },
-      ];
-
-      function matchesReferenceIdentity(row, [page, zh, en, code, parent]) {
-        return row && !isDeleted(row) && row.page === page &&
-          row.name_zh === zh && row.name_en === en && row.poisoning_chapter19 === code &&
-          (parent === null ? row.parent === null : DATA[row.parent]?.name_en === parent);
-      }
-
-      function correctedReferencePosition(row, label, language) {
-        if (!row) return -1;
-        const correction = SOURCE_REFERENCE_CORRECTIONS.find(({ source, labels }) =>
-          labels[language === "zh" ? 0 : 1] === label && matchesReferenceIdentity(row, source));
-        if (!correction) return -1;
-        const candidates = DATA.filter((candidate) => matchesReferenceIdentity(candidate, correction.target));
-        return candidates.length === 1 ? candidates[0].index : -1;
-      }
-
       function extractReferenceRanges(value, language, row) {
         const text = String(value ?? "");
-        const ranges = [];
-        // This source has a Chinese renamed-term pointer, not an English see.
-        if (language === "zh" && row && matchesReferenceIdentity(row,
-            [1623, "季铵 - 现译名 四价铵", "Quaternary ammonium", "", null]) && text === row.name_zh) {
-          const target = "四价铵", start = text.lastIndexOf(target);
-          const position = correctedReferencePosition(row, target, "zh");
-          if (position >= 0) return [{start, end: start + target.length, target, position}];
+        if (row && text === row[`name_${language}`] && row.references?.[language]) {
+          return row.references[language];
         }
+        const ranges = [];
         const markerPattern =
           language === "en"
             ? /\bsee(?:\s+also)?\b/giu
@@ -856,11 +821,7 @@
           }
           if (start >= text.length) continue;
 
-          const languageIndex = language === "zh" ? 0 : 1;
-          const scoped = row && SOURCE_REFERENCE_CORRECTIONS.find(({ source, labels, plainRemainders }) =>
-            plainRemainders && text.slice(start) === labels[languageIndex] + plainRemainders[languageIndex] &&
-            matchesReferenceIdentity(row, source));
-          let rangeEnd = scoped ? start + scoped.labels[languageIndex].length : referenceTargetEnd(text, start);
+          let rangeEnd = referenceTargetEnd(text, start);
           while (
             rangeEnd > start &&
             /[\s\]】。，、；;,.:：*]/u.test(text[rangeEnd - 1])
@@ -874,10 +835,7 @@
             start,
             end: rangeEnd,
             target,
-            position: (() => {
-              const corrected = correctedReferencePosition(row, target, language);
-              return corrected >= 0 ? corrected : locateReferenceTarget(target);
-            })(),
+            position: locateReferenceTarget(target),
           });
         }
 
@@ -929,14 +887,7 @@
       // Literal misprints are evidence, not assigned codes. Scope by printed identity +
       // field + exact value: another field of the same row may legitimately use that code.
       function isSourceMisprint(row, field, value) {
-        if (row.page === 1702 && row.name_en === "Etersalate, Eterylate")
-          return field === "intentional_self_harm" && value === "Y60.-";
-        if (row.page === 1583 && row.name_en === "Eprazinone")
-          return field === "treatment_adverse_effect" && value === "Y55.";
-        if (row.page === 1707 && row.name_en === "Amobarbital (sodium), Amylobarbitone, Pentymal")
-          return field === "undetermined_intent" && value === "Y111.-";
-        return row.page === 1708 && row.name_en === "protozoal" &&
-          field === "undetermined_intent" && value === "X64.-";
+        return row.sourceMisprints?.[field] === value && value !== undefined;
       }
 
       // A name, its ancestor labels and all requested codes must coexist.
@@ -966,33 +917,11 @@
             return middle && middle.date < before && Object.hasOwn(middle.fields, key)
               ? middle.fields[key] : who.previous[key];
           }
-          const name = (item) => {
-            const en = value(item, "name_en"), zh = value(item, "name_zh");
-            const canonical = en === "Quaternary ammonium" && item.parent === null &&
-              ((item.page === 1623 && zh === "季铵 - 现译名 四价铵") ||
-               (item.page === 1675 && zh === "四价铵[季铵]")) ? " quarternary ammonium" : "";
-            let aliases="";
-            if (item.page===1622 && DATA[item.parent]?.name_en==="predominantly" &&
-                DATA[DATA[item.parent]?.parent]?.name_en==="Agonist") {
-              if (en==="α-adrenoreceptor") aliases+=" alpha-adrenoreceptor";
-              if (en==="β-adrenoreceptor") aliases+=" beta-adrenoreceptor";
-            }
-            if (item.page===1690 && DATA[item.parent]?.name_en==="Vitamin NEC") {
-              const short=normalize(en);
-              if (["a","b nec","c","d","e","k nec","pp"].includes(short)) {
-                const suffix=short.split(" ")[0];
-                aliases+=" 维生素"+suffix+" vitamin"+suffix;
-              }
-            }
-            return normalize([zh, en].join(" ") + canonical + aliases);
-          };
-          // Keep the established spelling searchable without a duplicate source row.
-          const antiD = row.page === 1634 && row.parent === null &&
-            value(row, "name_zh") === "抗(人)免疫球蛋白D" &&
-            value(row, "name_en") === "Anti-D immunoglobulin (human)" &&
-            value(row, "poisoning_chapter19") === "T50.9";
+          const name = (item) => normalize([
+            value(item, "name_zh"), value(item, "name_en"), ...(item.searchAliases || []),
+          ].join(" "));
           return {
-            text: name(row) + (antiD ? " 抗d免疫球蛋白" : "") + (row.page === 1638 && row.name_en === "phosphorated" ? " phophorated" : ""),
+            text: normalize([name(row), ...(row.directSearchAliases || [])].join(" ")),
             labels: ["name_zh", "name_en"].map((key) => normalize(value(row, key))),
             path: ancestors.map(name),
             fields: fields.map((key) => {
@@ -1046,24 +975,36 @@
       const GREEK_ENGLISH_PREFIXES = { α: "alpha", β: "beta", γ: "gamma" };
       const ENGLISH_GREEK_PREFIXES = { alpha: "α", beta: "β", gamma: "γ" };
 
+      const SEARCH_RULES = /*__SEARCH_RULES__*/;
+      const alternation = (values) => values.map(escapeRegex).join("|");
+      const numericSeparator = String.raw`(?:\s*[-‐‑–—−]\s*)?`;
+      const exclusiveSeparator = String.raw`\s*[-‐‑–—−]?\s*`;
+      const joinedRewrites = SEARCH_RULES.joinedTerms.map(({ prefixes, suffixes }) =>
+        new RegExp(`(^| )(${alternation(prefixes)})(${alternation(suffixes)})(?= |$)`, "gu"));
+      const numericRewrites = SEARCH_RULES.numericTerms.flatMap(({ labels, numbers, reverse }) => {
+        const make = (left, right) => new RegExp(
+          String.raw`(?<![\p{L}\p{N}])(${alternation(left)})${numericSeparator}(${alternation(right)})(?![\p{L}\p{N}])`, "gu");
+        return [make(labels, numbers), ...(reverse ? [make(numbers, labels)] : [])];
+      });
+      const exclusiveQueries = SEARCH_RULES.exclusiveQueries.map(({ labels, number, ...rule }) => ({
+        ...rule, number,
+        pattern: new RegExp(`^(?:${escapeRegex(number)}${exclusiveSeparator}(${alternation(labels)})|(${alternation(labels)})${exclusiveSeparator}${escapeRegex(number)})$`, "u"),
+      }));
+
       function parseSearch(raw) {
         const words = [], codes = [];
-        // Accept the Greek symbol before a hyphenated English name, as in
-        // β-galactosidase, and the inverse convention before a Chinese name.
+        // Accept Greek symbols before hyphenated English names and the
+        // inverse convention before Chinese names.
         // Fold query spelling only; the printed names and versions stay intact.
         const normalized = normalize(raw)
           .replace(/(?<![\p{L}\p{N}])([αβγ])-(?=[a-z])/gu,
             (_, letter) => GREEK_ENGLISH_PREFIXES[letter] + "-")
           .replace(/(?<![\p{L}\p{N}])(alpha|beta|gamma)-(?=\p{Script=Han})/gu,
             (_, letter) => ENGLISH_GREEK_PREFIXES[letter] + "-");
-        const query = normalized
-          // Split only the attested parent/child ophthalmic sulfate name.
-          .replace(/(^| )(多粘菌素)(e硫酸盐)(?= |$)/gu, "$1$2 $3")
-          // Numbered subentries of Vitamin NEC; do not split a longer name such as B12a.
-          .replace(/(^| )(维生素|vitamin)(b(?:1[25]?|2|6)|d[23]|k[123])(?= |$)/gu, "$1$2 $3")
-          .replace(/(?<![\p{L}\p{N}])(碘|iodine)(?:\s*[-‐‑–—−]\s*)?(125|131)(?![\p{L}\p{N}])/gu, "$1 $2")
-          .replace(/(?<![\p{L}\p{N}])(氙|xenon|xe)(?:\s*[-‐‑–—−]\s*)?(127|133)(?![\p{L}\p{N}])/gu, "$1 $2")
-          .replace(/(?<![\p{L}\p{N}])(127|133)(?:\s*[-‐‑–—−]\s*)?(氙|xenon|xe)(?![\p{L}\p{N}])/gu, "$1 $2")
+        let query = normalized;
+        for (const rewrite of joinedRewrites) query = query.replace(rewrite, "$1$2 $3");
+        for (const rewrite of numericRewrites) query = query.replace(rewrite, "$1 $2");
+        query = query
           // Match category dashes copied from formatted text, but only inside a standalone ICD code.
           .replace(/(?<![^ ,;+/])([txy]\d{2})\.\s*[-‐‑–—−](?=$|[ ,;+/])/gu, "$1.-")
           .replace(CODE_DELIMITER, "$1$2");
@@ -1075,24 +1016,22 @@
             words.push(term);
           }
         }
-        // Normalize only a standalone isotope (plus optional codes). A mass
-        // inside a named preparation, e.g. Ethiodized oil (¹³¹I), is literal.
+        // Exclusive rules apply only to a complete standalone label, with
+        // optional code filters. Longer preparation names remain literal.
         const label = words.join(" ");
-        const massFirst = /^(125|131)\s*[-‐‑–—−]?\s*(碘|iodine|i)$/u.exec(label);
-        const elementFirst = /^(碘|iodine|i)\s*[-‐‑–—−]?\s*(125|131)$/u.exec(label);
-        const isotope = massFirst?.[1] ?? elementFirst?.[2];
-        if (isotope) {
-          const element = massFirst?.[2] ?? elementFirst[1];
-          const names = [element === "i" ? "iodine" : element, isotope];
-          return { normalized, words: names, codes, isotope, terms: [...names, ...codes] };
+        for (const rule of exclusiveQueries) {
+          const match = rule.pattern.exec(label);
+          if (!match) continue;
+          const name = match[1] ?? match[2];
+          const names = [rule.queryLabelAliases[name] ?? name, rule.number];
+          return { normalized, words: names, codes, exclusiveGroup: rule.id, terms: [...names, ...codes] };
         }
-        return { normalized, words, codes, isotope, terms: [...words, ...codes] };
+        return { normalized, words, codes, terms: [...words, ...codes] };
       }
 
-      function searchScore(row, { normalized, words, codes, isotope }, prioritizeExact = false) {
+      function searchScore(row, { normalized, words, codes, exclusiveGroup }, prioritizeExact = false) {
         if (isDeleted(row)) return 0;
-        if (isotope && !(row.page === 1597 && row.name_zh === isotope && row.name_en === isotope &&
-            row.poisoning_chapter19 === "T50.8" && DATA[row.parent]?.name_en === "Iodine (antiseptic, external) (tincture) NEC")) return 0;
+        if (exclusiveGroup && row.exclusiveSearchGroup !== exclusiveGroup) return 0;
         let best = 0;
         const exactLabel = prioritizeExact ? (codes.length ? words.join(" ") : normalized) : "";
         for (const version of row._searchVersions) {
@@ -1326,19 +1265,7 @@
       }
 
       function renderEditionNote(row) {
-        if (row.editionSupplement === "varnish-fifth") return '<p class="edition-note">版次差异：中文版第 1701 页将 Paint、Varnish 合列为 T65.4。WHO 英文第 5 版第 804、836 页分别列为 T65.6 和 T65.4。</p>';
-        if (row.editionSupplement === "glyphylline-fifth") return '<p class="edition-note">版次差异：中文版第 1596 页合列为 T48.6／Y55.6；WHO 英文第 5 版第 756、758 页列 T50.2／Y54.5，第 772 页 Glyphylline 列 T48.6／Y55.6。</p>';
-        if (row.editionNote) return '<p class="edition-note">' + escapeHtml(row.editionNote) + "</p>";
-        if (row.editionSupplement === "pesticide-fifth" || row.editionSupplement === "insecticide-fifth") {
-          return '<p class="edition-note">WHO 英文第 5 版（2016）已分列杀虫药与农药。2017 年 1 月修订仅将杀虫药及其“混合的”子项改为 T60.2。</p>';
-        }
-        if (row.editionSupplement === "ivermectin-adverse-effect") {
-          return '<p class="edition-note">版次差异：中文版治疗中使用的有害效应栏空白；Y41.4 见于 WHO 英文第 5 版（2016）。</p>';
-        }
-        if (row.page === 1679 && row.name_en === "Carbolic acid (see Phenol)") {
-          return '<p class="edition-note">版次差异：中文版第 1671 页仅作转见，五栏空白；WHO 英文第 5 版（2016）第 740 页列 T54.0、X49、X69、Y19。</p>';
-        }
-        return "";
+        return row.editionNote ? '<p class="edition-note">' + escapeHtml(row.editionNote) + "</p>" : "";
       }
 
       function renderCard(position, terms) {
@@ -1354,7 +1281,7 @@
                 ${renderRowDate(row)}
               </div>
               <div class="page">
-                ${row.page ? `页${row.page - 8}` : ""}
+                ${row.page ? `页${row.page - __PRINTED_PAGE_OFFSET__}` : ""}
               </div>
               ${isDeleted(row) ? "" : `<button class="card-feedback" type="button" data-feedback-position="${position}">Report</button>`}
             </div>

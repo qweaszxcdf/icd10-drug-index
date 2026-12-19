@@ -1,0 +1,108 @@
+[
+  {
+    "id": "fumes-metal",
+    "source": {
+      "page": 1699,
+      "name_zh": "金属——见金属，或特指的金属",
+      "name_en": "metal - see Metals, or the specified metal",
+      "poisoning_chapter19": "",
+      "parent_name_en": "Fumes (from)"
+    },
+    "target": {
+      "page": 1630,
+      "name_zh": "金属(重的)(非药用)",
+      "name_en": "Metals (heavy)(nonmedicinal)",
+      "poisoning_chapter19": "T56.9",
+      "parent_name_en": null
+    },
+    "labels": {
+      "zh": {
+        "prefix": "金属——见",
+        "label": "金属",
+        "suffix": "，或特指的金属"
+      },
+      "en": {
+        "prefix": "metal - see ",
+        "label": "Metals",
+        "suffix": ", or the specified metal"
+      }
+    }
+  },
+  {
+    "id": "fluorine-salt",
+    "source": {
+      "page": 1609,
+      "name_zh": "盐-见 氟化物",
+      "name_en": "salt-see Fluoride(s)",
+      "poisoning_chapter19": "",
+      "parent_name_en": "Fluorine (gas)"
+    },
+    "target": {
+      "page": 1610,
+      "name_zh": "氟化物(非药用)(杀虫药)(钠) NEC",
+      "name_en": "Fluoride (nonmedicinal) (pesticide)(sodium) NEC",
+      "poisoning_chapter19": "T60.8",
+      "parent_name_en": null
+    },
+    "labels": {
+      "zh": {
+        "prefix": "盐-见 ",
+        "label": "氟化物"
+      },
+      "en": {
+        "prefix": "salt-see ",
+        "label": "Fluoride(s)"
+      }
+    }
+  },
+  {
+    "id": "chlorinated-soda",
+    "source": {
+      "page": 1645,
+      "name_zh": "碳酸钠[苏打] - 另见 钠，次氯酸",
+      "name_en": "soda - see also Sodium, hypochlorite",
+      "poisoning_chapter19": "",
+      "parent_name_en": "Chlorinated"
+    },
+    "target": {
+      "page": 1655,
+      "name_zh": "次氯酸(钠)(漂白剂)NEC",
+      "name_en": "hypochlorite (bleach) NEC",
+      "poisoning_chapter19": "T54.3",
+      "parent_name_en": "Sodium"
+    },
+    "labels": {
+      "zh": {
+        "prefix": "碳酸钠[苏打] - 另见 ",
+        "label": "钠，次氯酸"
+      },
+      "en": {
+        "prefix": "soda - see also ",
+        "label": "Sodium, hypochlorite"
+      }
+    }
+  },
+  {
+    "id": "renamed-quaternary-ammonium",
+    "source": {
+      "page": 1623,
+      "name_zh": "季铵 - 现译名 四价铵",
+      "name_en": "Quaternary ammonium",
+      "poisoning_chapter19": "",
+      "parent_name_en": null
+    },
+    "target": {
+      "page": 1675,
+      "name_zh": "四价铵[季铵]",
+      "name_en": "Quaternary ammonium",
+      "poisoning_chapter19": "",
+      "parent_name_en": null
+    },
+    "labels": {
+      "zh": {
+        "prefix": "季铵 - 现译名 ",
+        "label": "四价铵"
+      }
+    }
+  }
+]
