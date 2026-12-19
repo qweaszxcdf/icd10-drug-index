@@ -32,6 +32,14 @@ const IVERMECTIN_EDITION_ROWS = new Map([
 ]);
 
 function supplementFifthEdition(row) {
+  // Chinese print p1671 supplies codes. WHO fifth edition p733 instead redirects to Ligroin (p786).
+  if (row.page === "1679" && row.level === "0" && row.name_zh === "石油精" && row.name_en === "Benzin(e)") {
+    if (row.who || row.poisoning_chapter19 !== "T52.0" || row.accidental !== "X46.-" ||
+        row.intentional_self_harm !== "X66.-" || row.undetermined_intent !== "Y16.-" || row.treatment_adverse_effect !== "")
+      throw new Error("Benzin(e) source values differ from printed p1671");
+    return { ...row, name_en: "Benzin(e) – see Ligroin", poisoning_chapter19: "", accidental: "",
+      intentional_self_harm: "", undetermined_intent: "", editionNote: "版次差异：中文版第 1671 页列 T52.0、X46.-、X66.-、Y16.-；WHO 英文第 5 版（2016）第 733 页转见 Ligroin。" };
+  }
   if (row.page === "1679" && row.level === "0" && row.name_en === "Carbolic acid (see Phenol)" &&
       ["poisoning_chapter19","accidental","intentional_self_harm","undetermined_intent","treatment_adverse_effect"].every(k => row[k] === "") && !row.who) {
     return { ...row, poisoning_chapter19: "T54.0", accidental: "X49.-", intentional_self_harm: "X69.-", undetermined_intent: "Y19.-" };
@@ -75,16 +83,23 @@ function applyEditionCells(rows, differences, original) {
     undetermined_intent: "意图不明", treatment_adverse_effect: "不良反应" };
   for (const d of differences) {
     const hits = rows.filter(r => r.page === d.page && r.name_en === d.name_en && r.name_zh === d.name_zh && r.level === d.level);
-    if (hits.length !== 1 || hits[0].who || !Number.isInteger(d.whoPrintedPage) ||
+    const projectedFormal = !original && !!d.formal;
+    const who = hits[0]?.who;
+    const validProvenance = projectedFormal
+      ? who?.action === "revise" && who.date === d.formal.date && who.source === d.formal.source &&
+        Object.keys(who.previous).length === Object.keys(d.source).length &&
+        Object.entries(d.source).every(([key,value]) => who.previous[key] === value)
+      : !who;
+    if (hits.length !== 1 || !validProvenance || !Number.isInteger(d.whoPrintedPage) ||
         Object.keys(d.effective).length !== Object.keys(d.source).length ||
-        Object.keys(d.source).some(k => !Object.hasOwn(labels,k) || hits[0][k] !== d.source[k] ||
+        Object.keys(d.source).some(k => !Object.hasOwn(labels,k) || hits[0][k] !== (projectedFormal ? d.effective[k] : d.source[k]) ||
         typeof d.effective[k] !== "string" || d.effective[k] === d.source[k])) {
       throw new Error("Unmatched source-edition correction: "+d.name_en);
     }
     const describe = (cells, who=false) => Object.entries(cells).map(([k,v]) => labels[k]+"栏"+(v ? " "+(who ? v.replace(/\.-$/u, "") : v) : "空白")).join("、");
-    Object.assign(hits[0], original ? {} : d.effective, {
+    Object.assign(hits[0], original || projectedFormal ? {} : d.effective, {
       editionNote: "版次差异：中文版第 "+(Number(d.page)-8)+" 页"+describe(d.source)+
-        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective,true)+"。"
+        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective,true)+"。"+(d.formal?.note ?? "")
     });
   }
   return rows;

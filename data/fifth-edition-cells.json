@@ -273,6 +273,11 @@
       "accidental": "X41.-",
       "intentional_self_harm": "X61.-",
       "undetermined_intent": "Y11.-"
+    },
+    "formal": {
+      "date": "2000-01",
+      "source": "cumulative:3:51",
+      "note": "WHO 正式修订于 2000-01 新增此条（中文版原已收录同名条目）。"
     }
   },
   {
@@ -286,6 +291,11 @@
     },
     "effective": {
       "intentional_self_harm": "X60.-"
+    },
+    "formal": {
+      "date": "2006-01",
+      "source": "cumulative:3:38",
+      "note": "WHO 正式修订于 2006-01 修正自害栏。"
     }
   },
   {
@@ -320,6 +330,27 @@
       "intentional_self_harm": "X66.-",
       "undetermined_intent": "Y16.-",
       "treatment_adverse_effect": ""
+    }
+  },
+  {
+    "page": "1666",
+    "name_en": "Phenprobamate",
+    "level": "0",
+    "name_zh": "强筋松 - 现译名 苯丙氨酯",
+    "whoPrintedPage": 807,
+    "source": {
+      "poisoning_chapter19": "",
+      "accidental": "",
+      "intentional_self_harm": "",
+      "undetermined_intent": "",
+      "treatment_adverse_effect": ""
+    },
+    "effective": {
+      "poisoning_chapter19": "T42.8",
+      "accidental": "X41.-",
+      "intentional_self_harm": "X61.-",
+      "undetermined_intent": "Y11.-",
+      "treatment_adverse_effect": "Y46.8"
     }
   }
 ]

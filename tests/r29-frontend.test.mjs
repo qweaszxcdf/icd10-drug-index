@@ -607,3 +607,30 @@ test("compact vitamin and transliterated agonist aliases preserve the source wor
   assert.match(open(q).html(),new RegExp("code="+code.replace(".","\\."),"u"));
  assert.equal(open("β-adrenoreceptor T44.4").count(),"找到 0 条");
 });
+test("printed Benzin(e) has its own codes; WHO redirects only this headword to the coded Ligroin target", async () => {
+  const root = new URL("../", import.meta.url);
+  const readRows = inline => JSON.parse(inline.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
+  const build = (...args) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], { cwd: root });
+  try {
+    for (const original of [false, true]) {
+      build(...(original ? ["--original"] : []));
+      const html = await readFile(new URL("dist/index.html",root),"utf8");
+      const inline = html.match(/<script>\s*([\s\S]+?)<\/script>/u)[1];
+      const rows=readRows(inline), r=rows.find(x=>x.page===1679 && x.level===0 && x.name_zh==="石油精");
+      const target=rows.find(x=>x.page===1679 && x.name_en==="Ligroin(e)(solvent)");
+      const codes=x=>[x.poisoning_chapter19,x.accidental,x.intentional_self_harm,x.undetermined_intent,x.treatment_adverse_effect];
+      const printed=["T52.0","X46.-","X66.-","Y16.-",""];
+      assert.deepEqual(codes(target), printed);
+      assert.deepEqual(codes(r),original ? printed : ["","","","",""]);
+      assert.equal(r.name_en,original ? "Benzin(e)" : "Benzin(e) – see Ligroin");
+      assert.equal(r.who,undefined);
+      const tab=open("Benzin(e)",inline); const markup=tab.html();
+      assert.ok(markup.includes("石油精"));
+      if (!original) {
+        assert.ok(markup.includes('data-focus-position="'+target.index+'"'),"WHO cross-reference must resolve to Ligroin");
+        tab.click(target.index,"data-focus-position"); assert.match(tab.count(), /精准定位/u);
+        assert.match(tab.html(),/code=T52\.0/u);
+      } else {assert.match(markup,/code=T52\.0/u);}
+    }
+  } finally { build(); }
+});

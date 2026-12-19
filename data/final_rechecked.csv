@@ -3671,7 +3671,7 @@
 1666,1,F2α,F2alpha,T48.0,X44.-,X64.-,Y14.-,Y55.0
 1666,0,茜素-现译名二羟基蒽醌,Dihydroxyanthraquinone,T47.2,X44.-,X64.-,Y14.-,Y53.2
 1666,0,强的松-现译名泼尼松,Prednisone,T38.0,X44.-,X64.-,Y14.-,Y42.0
-1666,0,强筋松 - 现译名 苯丙氨酯,Phenprobamate,T42.8,X41.-,X61.-,Y11.-,Y46.8
+1666,0,强筋松 - 现译名 苯丙氨酯,Phenprobamate,,,,,
 1666,0,强力霉素-现译名多西环素,Doxycycline,T36.4,X44.-,X64.-,Y14.-,Y40.4
 1666,0,强心苷,"Glycoside, cardiac-stimulant",T46.0,X44.-,X64.-,Y14.-,Y52.0
 1666,0,强心药NEC,Cardiotonic (glycoside) NEC,T46.0,X44.-,X64.-,Y14.-,Y52.0
@@ -4143,7 +4143,7 @@
 1679,1,石油精-见石油英,"benzine(s), naphtha-see Ligroin",,,,,
 1679,1,乙醚-见石油英,ether-see Ligroin,,,,,
 1679,1,蒸气,vapor,T52.0,X46.-,X66.-,Y16.-,
-1679,0,石油精,Benzin(e) – see Ligroin,,,,,
+1679,0,石油精,Benzin(e),T52.0,X46.-,X66.-,Y16.-,
 1679,0,石油英(溶剂),Ligroin(e)(solvent),T52.0,X46.-,X66.-,Y16.-,
 1679,1,蒸气,vapor,T59.8,X47.-,X67.-,Y17.-,
 1679,0,食入物质NEC,Ingested substance NEC,T65.9,X49.-,X69.-,Y19.-,
