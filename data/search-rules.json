@@ -2,6 +2,20 @@
   "aliases": [
     {
       "identity": [
+        [1573, "2甲4氯丙酸", "Mecoprop", "T60.3"]
+      ],
+      "terms": ["2-甲-4氯丙酸", "2-甲-4-氯丙酸"],
+      "scope": "row"
+    },
+    {
+      "identity": [
+        [1573, "2-甲氧基乙醇", "2-Methoxyethanol", "T52.3"]
+      ],
+      "terms": ["2-甲氧乙醇"],
+      "scope": "row"
+    },
+    {
+      "identity": [
         [1623, "季铵 - 现译名 四价铵", "Quaternary ammonium", ""]
       ],
       "terms": ["quarternary ammonium"],

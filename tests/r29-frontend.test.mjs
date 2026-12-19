@@ -36,6 +36,37 @@ function open(query = "", inline = script, url = "https://index.invalid/?" + new
   };
 }
 
+test("p1565 standardized names and source spelling aliases find one precise drug", async () => {
+  const compile = (...args) => execFileSync(process.execPath, ["scripts/build.mjs", ...args], {
+    cwd: new URL("../", import.meta.url),
+  });
+  const read = async () => (await readFile(new URL("../dist/index.html", import.meta.url), "utf8"))
+    .match(/<script>\s*([\s\S]+?)<\/script>/u)[1];
+  let original;
+  try {
+    compile("--original");
+    original = await read();
+  } finally {
+    compile();
+  }
+  for (const js of [original, script]) {
+    for (const [queries, label, name, code] of [
+      [["2甲4氯丙酸", "2-甲-4氯丙酸", "2-甲-4-氯丙酸"], "2甲4氯丙酸", "Mecoprop", "T60.3"],
+      [["2-甲氧基乙醇", "2-甲氧乙醇"], "2-甲氧基乙醇", "2-Methoxyethanol", "T52.3"],
+      [["丁基羟基茴香醚", "BHA"], "丁基羟基茴香醚", "BHA", "T50.9"],
+    ]) {
+      for (const query of queries) {
+        const app = open(query + " " + code, js);
+        assert.equal(app.count(), "找到 1 条", query);
+        const html = app.html().replace(/<\/?mark>/gu, "");
+        assert.ok(html.includes(label) && html.includes(name) && html.includes("code=" + code), query);
+      }
+    }
+    assert.equal(open("2-甲-4氯丙酸 T52.3", js).count(), "找到 0 条");
+    assert.equal(open("2-甲氧基乙醇 T50.9", js).count(), "找到 0 条");
+  }
+});
+
 test("drug search width-folds, treats B12 as text and ranks assigned category codes over prefixes", () => {
   assert.equal(open("Ｘ４６").html(), open("X46").html());
   assert.match(open("X46").html().split("</article>", 1)[0], /refrigerant/u);

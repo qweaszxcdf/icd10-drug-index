@@ -1,12 +1,12 @@
 ﻿page,level,name_zh,name_en,poisoning_chapter19,accidental,intentional_self_harm,undetermined_intent,treatment_adverse_effect
 1573,0,1-丙醇,1-Propanol,T51.3,X45.-,X65.-,Y15.-,
-1573,0,1-二氨基-8-二-精氨酸-加压素,DDAVP,T38.8,X44.-,X64.-,Y14.-,Y42.8
+1573,0,去氨加压素[1-脱氨基-8-D-精氨酸血管加压素],DDAVP,T38.8,X44.-,X64.-,Y14.-,Y42.8
 1573,0,1605(农药)-现译名 对硫磷,Thiofos,T60.0,X48.-,X68.-,Y18.-,
-1573,0,2-甲-4氯丙酸,Mecoprop,T60.3,X48.-,X68.-,Y18.-,
-1573,0,2-甲氧乙醇,2-Methoxyethanol,T52.3,X46.-,X66.-,Y16.-,
+1573,0,2甲4氯丙酸,Mecoprop,T60.3,X48.-,X68.-,Y18.-,
+1573,0,2-甲氧基乙醇,2-Methoxyethanol,T52.3,X46.-,X66.-,Y16.-,
 1573,0,2-脱氧-5-氟尿苷,2-Deoxy-5-fluorouridine,T45.1,X44.-,X64.-,Y14.-,Y43.1
-1573,0,2-氧基乙醇,2-Ethoxyethanol,T52.3,X46.-,X66.-,Y16.-,
-1573,0,"2,3-丁基-4-羟基茴香醚",BHA,T50.9,X44.-,X64.-,Y14.-,Y57.4
+1573,0,2-乙氧基乙醇,2-Ethoxyethanol,T52.3,X46.-,X66.-,Y16.-,
+1573,0,丁基羟基茴香醚,BHA,T50.9,X44.-,X64.-,Y14.-,Y57.4
 1573,0,"2,3,7,8-四氯化二苯-对二噁英","2,3,7,8-Tetrachlorodibenzo-p-dioxin",T53.7,X46.-,X66.-,Y16.-,
 1573,0,"2,4-二氯苯氧乙酸","2,4-Dichlorophenoxyacetic acid",T60.3,X48.-,X68.-,Y18.-,
 1573,0,"2,4,5-三氯苯氧乙酸","2,4,5-T",T60.3,X48.-,X68.-,Y18.-,
@@ -1753,7 +1753,7 @@
 1618,0,环巴比妥(镇静安眠药),Hexemal,T42.3,X41.-,X61.-,Y11.-,Y47.0
 1618,0,环巴比妥-氨基比林,Cyclopyrabital,T39.8,X40.-,X60.-,Y10.-,Y45.8
 1618,0,环孢素(免疫抑制药),"Ciclosporin, Cyclosporin",T45.1,X44.-,X64.-,Y14.-,Y43.4
-1618,0,环苯扎林(抗抑郁药),Cyclobenzaprine,T43.0,X41.-,X61.-,Y11.-,Y49.0
+1618,0,环苯扎林(骨骼肌松弛药),Cyclobenzaprine,T43.0,X41.-,X61.-,Y11.-,Y49.0
 1618,0,环吡司胺-现译名环吡酮胺,Ciclopirox (olamine),T49.0,X44.-,X64.-,Y14.-,Y56.0
 1618,0,环吡酮胺[环吡司胺],Ciclopirox (olamine),T49.0,X44.-,X64.-,Y14.-,Y56.0
 1618,0,环扁桃酯(周围血管扩张药),Cyclandelate,T46.7,X44.-,X64.-,Y14.-,Y52.7

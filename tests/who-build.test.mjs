@@ -63,6 +63,37 @@ test("original drug codes and their dated WHO amendments are distinct", () => {
   }
 });
 
+test("Chinese name errata appear in both views without altering WHO code history", () => {
+  const original = build(["--original"]), merged = build();
+  const names = [
+    [1573, "DDAVP", "去氨加压素[1-脱氨基-8-D-精氨酸血管加压素]", "T38.8"],
+    [1573, "Mecoprop", "2甲4氯丙酸", "T60.3"],
+    [1573, "2-Ethoxyethanol", "2-乙氧基乙醇", "T52.3"],
+    [1618, "Cyclobenzaprine", "环苯扎林(骨骼肌松弛药)", "T43.0"],
+  ];
+  for (const [page, en, zh, code] of names) {
+    const locate = rows => {
+      const matches = rows.filter(row => row.page === page && row.name_en === en);
+      assert.equal(matches.length, 1);
+      assert.equal(matches[0].name_zh, zh);
+      return matches[0];
+    };
+    const a = locate(original), b = locate(merged);
+    assert.equal(a.poisoning_chapter19, code);
+    assert.equal(a.who, undefined);
+    if (en === "Cyclobenzaprine") {
+      assert.equal(b.poisoning_chapter19, "T48.1");
+      assert.equal(b.who.source, "cumulative:3:34");
+      assert.equal(b.who.date, "2010-01");
+      assert.equal(b.who.previous.poisoning_chapter19, "T43.0");
+      assert.equal(b.who.previous.name_zh, undefined);
+    } else {
+      assert.equal(b.poisoning_chapter19, code);
+      assert.equal(b.who, undefined);
+    }
+  }
+});
+
 test("the fifth-edition pesticide branch predates the 2017 insecticide code update", () => {
   const original = build(["--original"]), merged = build();
   const head = original.find(r => r.page === 1677 && r.name_en.startsWith("Insecticide, Pesticide"));
