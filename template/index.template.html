@@ -1015,6 +1015,8 @@
           .replace(/(?<![\p{L}\p{N}])(alpha|beta|gamma)-(?=\p{Script=Han})/gu,
             (_, letter) => ENGLISH_GREEK_PREFIXES[letter] + "-");
         const query = normalized
+          // Split only the attested parent/child ophthalmic sulfate name.
+          .replace(/(^| )(多粘菌素)(e硫酸盐)(?= |$)/gu, "$1$2 $3")
           // Numbered subentries of Vitamin NEC; do not split a longer name such as B12a.
           .replace(/(^| )(维生素|vitamin)(b(?:1[25]?|2|6)|d[23]|k[123])(?= |$)/gu, "$1$2 $3")
           .replace(/(?<![\p{L}\p{N}])(碘|iodine)(?:\s*[-‐‑–—−]\s*)?(125|131)(?![\p{L}\p{N}])/gu, "$1 $2")

@@ -579,3 +579,11 @@ test("both builds match Greek-symbol and spelled-out hyphen prefixes in source d
     check(original.match(/<script>\s*([\s\S]+?)<\/script>/u)[1]);
   } finally { build(); }
 });
+
+test("compact Chinese polymyxin E sulfate only matches the ophthalmic sulfate", () => {
+  const q = open("多粘菌素E硫酸盐");
+  assert.equal(q.count(), "找到 1 条");
+  assert.match(q.html(), /T49.5/u);
+  assert.equal(open("多粘菌素E硫酸盐 T36.8").count(), "找到 0 条");
+  assert.equal(open("多粘菌素C硫酸盐").count(), "找到 0 条");
+});
