@@ -42,6 +42,22 @@ function supplementFifthEdition(row) {
   return row;
 }
 
+// WHO fifth-edition pp. 779/806 already separates the two headwords.
+ // The 2017 update 2179 changed only the two Insecticide codes, not Pesticide.
+function applyPesticideEdition(rows) {
+  const index = rows.findIndex(r => r.who?.source === "cumulative:3:56" && r.name_en === "Insecticide, Pesticide (dust) (fumes)(vapor) NEC");
+  const destination = rows.find(r => r.editionSupplement === "pesticide-fifth");
+  const child = rows[index + 3];
+  if (index < 0 || !destination || child.level !== "1" || child.name_en !== "chlorinated" ||
+      child.page !== "1677" || child.poisoning_chapter19 !== "T60.1" || child.who) {
+    throw new Error("Cannot identify original Insecticide/Pesticide rows");
+  }
+  rows[index] = { ...rows[index], name_zh: "杀虫药 NEC", name_en: "Insecticide NEC", editionSupplement: "insecticide-fifth" };
+  rows.splice(index + 3, 1);
+  rows.splice(rows.indexOf(destination) + 1, 0, { ...child, editionSupplement: "pesticide-fifth" });
+  return rows;
+}
+
 function normalizeRows(rows) {
   return rows.map((row, position) => ({
     index: position,
@@ -126,7 +142,7 @@ async function build() {
   });
 
   const rows = original ? parsedRows : applyWho2019(parsedRows, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "drug");
-  const records = buildHierarchy(normalizeRows(original ? rows : rows.map(supplementFifthEdition)));
+  const records = buildHierarchy(normalizeRows(original ? rows : applyPesticideEdition(rows.map(supplementFifthEdition))));
   const serializedData = serializeForInlineScript(records);
   const output = template.replace(
     DATA_PLACEHOLDER,

@@ -65,7 +65,12 @@ export function applyWho2019(rows, csvText, manifest, section) {
   };
 
   for (const op of manifest.operations) {
-    if (!isDate(op.date) || !isSource(op.source)) {
+    // Only this explicitly identified WHO fifth-edition addition is undated.
+    const editionOnly = op.op === "append" && op.edition?.volume === 3 &&
+      op.edition?.printed_page === 806 && op.edition?.year === 2016 &&
+      op.parent === null && !op.descendants && !op.date && !op.source &&
+      op.after_fields.name_en === "Pesticide (dust) (fumes) (vapor) NEC";
+    if (!editionOnly && (!isDate(op.date) || !isSource(op.source))) {
       throw new Error("WHO operation lacks provenance");
     }
     const who = { action: "append", date: op.date, source: op.source };
@@ -79,7 +84,7 @@ export function applyWho2019(rows, csvText, manifest, section) {
       hierarchy(pack.map((r) => ({ ...r, level: Number(r.level) - baseLevel })), name);
       const groups = appended.get(end) || [];
       groups.push({ parent, baseLevel, pack: pack.map((row, i) => ({
-        ...row, who: i === 0 ? who : { action: "append", source: who.source },
+        ...row, ...(editionOnly ? { editionSupplement: "pesticide-fifth" } : { who: i === 0 ? who : { action: "append", source: who.source } }),
       })) });
       appended.set(end, groups);
       continue;

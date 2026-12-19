@@ -1279,6 +1279,9 @@
       }
 
       function renderEditionNote(row) {
+        if (row.editionSupplement === "pesticide-fifth" || row.editionSupplement === "insecticide-fifth") {
+          return '<p class="edition-note">WHO 英文第 5 版（2016）已分列杀虫药与农药。2017 年 1 月修订仅将杀虫药及其“混合的”子项改为 T60.2。</p>';
+        }
         if (row.editionSupplement === "ivermectin-adverse-effect") {
           return '<p class="edition-note">版次差异：中文版治疗中使用的有害效应栏空白；Y41.4 见于 WHO 英文第 5 版（2016）。</p>';
         }

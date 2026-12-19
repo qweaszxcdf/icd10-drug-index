@@ -62,3 +62,17 @@ test("original drug codes and their dated WHO amendments are distinct", () => {
     assert.equal(b.who.date,date);
   }
 });
+
+test("the fifth-edition pesticide branch predates the 2017 insecticide code update", () => {
+  const original = build(["--original"]), merged = build();
+  const head = original.find(r => r.page === 1677 && r.name_en.startsWith("Insecticide, Pesticide"));
+  assert.deepEqual(head.children.map(i => original[i].name_en),["carbamate","mixed","chlorinated","organophosphorus","organochlorine"]);
+  const insect = merged.find(r => r.name_en === "Insecticide NEC" && r.page === 1677);
+  const pesticide = merged.find(r => r.name_en === "Pesticide (dust) (fumes) (vapor) NEC");
+  assert.deepEqual([insect.poisoning_chapter19,insect.who.date,insect.who.previous.poisoning_chapter19],["T60.2","2017-01","T60.9"]);
+  assert.deepEqual(insect.children.map(i => merged[i].name_en).sort(),["carbamate","mixed","organochlorine","organophosphorus"]);
+  assert.equal(merged[insect.children.find(i => merged[i].name_en === "mixed")].who.date,"2017-01");
+  assert.deepEqual(pesticide.children.map(i => [merged[i].name_en,merged[i].poisoning_chapter19]),[["chlorinated","T60.1"]]);
+  assert.equal(pesticide.who, undefined);
+  assert.equal(pesticide.poisoning_chapter19,"T60.9");
+});
