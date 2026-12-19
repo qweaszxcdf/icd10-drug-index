@@ -88,7 +88,7 @@ test("source-only edition discrepancies preserve original cells without inventin
     [1658,"Parasympathomimetic drug NEC","poisoning_chapter19","T44.3","T44.1"],
     [1658,"Parasympathomimetic drug NEC","treatment_adverse_effect","Y51.3","Y51.1"],
     [1690,"B NEC","treatment_adverse_effect","Y52.7","Y57.7"],
-    [1708,"protozoal","undetermined_intent","X64.-","Y14.-"]];
+    [1708,"protozoal","undetermined_intent","Y14.-","Y14.-"]];
   for (const [p,n,k,a,b] of expected) {
     const find = rows => rows.find(r=>r.name_en===n && r.page===p);
     assert.equal(find(original)[k],a);
@@ -122,14 +122,14 @@ test("original carbolic acid is a cross-reference only; an attested misspelling 
    const r=rows.find(r=>r.page===1679 && r.name_en==="Carbolic acid (see Phenol)");
    assert.deepEqual(["poisoning_chapter19","accidental","intentional_self_harm","undetermined_intent","treatment_adverse_effect"].map(k=>r[k]),expect);
    assert.equal(r.who,undefined);
-   assert.equal(rows.find(r=>r.page===1638 && r.name_zh==="含磷的").name_en,"phophorated");
+   assert.equal(rows.find(r=>r.page===1638 && r.name_zh==="含磷的").name_en,"phosphorated");
  }
 });
 
 test("Chinese scan pages 1574 to 1624 preserve code discrepancies rather than overwriting them", () => {
  const o=build(["--original"]),m=build(),lookup=(rows,page,name)=>rows.find(r=>r.page===page&&r.name_en===name);
  for(const [p,n,k,a,b] of [[1582,"(Di)phenylbutazone, Fenylbutazone","undetermined_intent","Y10.0","Y10.-"],
- [1583,"Eprazinone","treatment_adverse_effect","Y55.","Y55.4"],[1587,"Benzphetamine","poisoning_chapter19","T43.6","T50.5"],
+ [1583,"Eprazinone","treatment_adverse_effect","Y55.4","Y55.4"],[1587,"Benzphetamine","poisoning_chapter19","T43.6","T50.5"],
  [1628,"bisulfate","accidental","X49.-","X44.-"],[1629,"Alpha-adrenoreceptor NEC","accidental","X44.-","X43.-"],
  [1629,"Beta-adrenoreceptor NEC","undetermined_intent","Y14.-","Y13.-"],[1632,"Carfenazine","intentional_self_harm","X61.-","X63.-"]]) {
   assert.equal(lookup(o,p,n)[k],a);assert.equal(lookup(m,p,n)[k],b);

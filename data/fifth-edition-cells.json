@@ -105,7 +105,8 @@
     },
     "effective": {
       "undetermined_intent": "Y14.-"
-    }
+    },
+    "printErratum": true
   },
   {
     "page": "1582",
@@ -131,7 +132,8 @@
     },
     "effective": {
       "treatment_adverse_effect": "Y55.4"
-    }
+    },
+    "printErratum": true
   },
   {
     "page": "1628",
@@ -199,7 +201,8 @@
       "accidental": "X43.-",
       "intentional_self_harm": "X63.-",
       "undetermined_intent": "Y13.-"
-    }
+    },
+    "conflictNote": "来源冲突：上述 WHO 药物索引三栏与卷一类目含义不一致。T43.3、Y49.3 指吩噻嗪类抗精神病药，X41/X61/Y11 包括精神药物，X43/X63/Y13 指作用于自主神经系统的药物。未核实正式勘误。"
   },
   {
     "page": "1634",
@@ -277,7 +280,8 @@
     "formal": {
       "date": "2000-01",
       "source": "cumulative:3:51",
-      "note": "WHO 正式修订于 2000-01 新增此条（中文版原已收录同名条目）。"
+      "note": "WHO 于 2000-01 新增全条；上述中文版三栏不是 WHO 修订前旧码。",
+      "action": "append"
     }
   },
   {
@@ -296,7 +300,8 @@
       "date": "2006-01",
       "source": "cumulative:3:38",
       "note": "WHO 正式修订于 2006-01 修正自害栏。"
-    }
+    },
+    "printErratum": true
   },
   {
     "page": "1707",
@@ -309,7 +314,8 @@
     },
     "effective": {
       "undetermined_intent": "Y11.-"
-    }
+    },
+    "printErratum": true
   },
   {
     "page": "1703",

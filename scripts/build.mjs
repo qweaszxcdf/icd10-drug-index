@@ -84,7 +84,19 @@ function applyEditionCells(rows, differences, original) {
     undetermined_intent: "意图不明", treatment_adverse_effect: "不良反应" };
   for (const d of differences) {
     const hits = rows.filter(r => r.page === d.page && r.name_en === d.name_en && r.name_zh === d.name_zh && r.level === d.level);
-    const projectedFormal = !original && !!d.formal;
+    if (d.printErratum) {
+      const keys = Object.keys(d.effective), row = hits[0];
+      if (hits.length !== 1 || row.who || keys.length !== 1 || !Number.isInteger(d.whoPrintedPage) ||
+          !Object.hasOwn(labels,keys[0]) || Object.keys(d.source).length !== 1 || !Object.hasOwn(d.source,keys[0]) ||
+          !d.source[keys[0]] || d.source[keys[0]] === d.effective[keys[0]] || row[keys[0]] !== d.effective[keys[0]])
+        throw new Error("Unmatched bottom-table erratum: "+d.name_en);
+      const key = keys[0];
+      row.editionNote = "勘误：中文版第 "+(Number(d.page)-8)+" 页"+labels[key]+"栏误印 "+d.source[key]+
+        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页为 "+d.effective[key].replace(/\.-$/u,"")+"。"+(d.formal?.note ?? "");
+      continue;
+    }
+    const isFormalAddition = d.formal?.action === "append";
+    const projectedFormal = !original && !!d.formal && !isFormalAddition;
     const who = hits[0]?.who;
     const validProvenance = projectedFormal
       ? who?.action === "revise" && who.date === d.formal.date && who.source === d.formal.source &&
@@ -99,8 +111,9 @@ function applyEditionCells(rows, differences, original) {
     }
     const describe = (cells, who=false) => Object.entries(cells).map(([k,v]) => labels[k]+"栏"+(v ? " "+(who ? v.replace(/\.-$/u, "") : v) : "空白")).join("、");
     Object.assign(hits[0], original || projectedFormal ? {} : d.effective, {
+      ...(!original && isFormalAddition ? {who: {action:"append", date:d.formal.date, source:d.formal.source}} : {}),
       editionNote: "版次差异：中文版第 "+(Number(d.page)-8)+" 页"+describe(d.source)+
-        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective,true)+"。"+(d.formal?.note ?? "")
+        "；WHO 英文第 5 版（2016）第 "+d.whoPrintedPage+" 页"+describe(d.effective,true)+"。"+(d.formal?.note ?? "")+(d.conflictNote ?? "")
     });
   }
   return rows;
@@ -132,7 +145,7 @@ function presentPrintedDrugRows(rows, original) {
 
 function showTopicalEdition(rows, original) {
   // The Chinese print (p. 1623) goes straight to Hesperidin; WHO fifth p. 830 has four children.
-  const root=rows.findIndex(r=>r.page==="1631" && r.level==="0" && r.name_zh==="局部皮肤作用药NEC" &&
+  const root=rows.findIndex(r=>r.page==="1631" && r.level==="0" && r.name_zh==="局部用药NEC" &&
     r.name_en==="Topical action drug NEC" && !r.who && r.poisoning_chapter19==="T49.9" && r.treatment_adverse_effect==="Y56.9");
   if(root<0 || rows[root-1]?.name_en!=="Local action drug NEC" || rows[root+1]?.name_en!=="Hesperidin")
     throw Error("Topical action drug printed-page adjacency mismatch");

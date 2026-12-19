@@ -805,8 +805,8 @@
         { source: [1645, "碳酸钠[苏打] - 另见 钠，次氯酸", "soda - see also Sodium, hypochlorite", "", "Chlorinated"],
           target: [1655, "次氯酸(钠)(漂白剂)NEC", "hypochlorite (bleach) NEC", "T54.3", "Sodium"],
           labels: ["钠，次氯酸", "Sodium, hypochlorite"] },
-        { source: [1623, "季铵 - 现译名 四价铵", "Quarternary ammonium", "", null],
-          target: [1675, "四价铵[季铵]", "Quarternary ammonium", "", null],
+        { source: [1623, "季铵 - 现译名 四价铵", "Quaternary ammonium", "", null],
+          target: [1675, "四价铵[季铵]", "Quaternary ammonium", "", null],
           labels: ["四价铵", ""] },
       ];
 
@@ -830,7 +830,7 @@
         const ranges = [];
         // This source has a Chinese renamed-term pointer, not an English see.
         if (language === "zh" && row && matchesReferenceIdentity(row,
-            [1623, "季铵 - 现译名 四价铵", "Quarternary ammonium", "", null]) && text === row.name_zh) {
+            [1623, "季铵 - 现译名 四价铵", "Quaternary ammonium", "", null]) && text === row.name_zh) {
           const target = "四价铵", start = text.lastIndexOf(target);
           const position = correctedReferencePosition(row, target, "zh");
           if (position >= 0) return [{start, end: start + target.length, target, position}];
@@ -968,9 +968,9 @@
           }
           const name = (item) => {
             const en = value(item, "name_en"), zh = value(item, "name_zh");
-            const canonical = en === "Quarternary ammonium" && item.parent === null &&
+            const canonical = en === "Quaternary ammonium" && item.parent === null &&
               ((item.page === 1623 && zh === "季铵 - 现译名 四价铵") ||
-               (item.page === 1675 && zh === "四价铵[季铵]")) ? " quaternary ammonium" : "";
+               (item.page === 1675 && zh === "四价铵[季铵]")) ? " quarternary ammonium" : "";
             let aliases="";
             if (item.page===1622 && DATA[item.parent]?.name_en==="predominantly" &&
                 DATA[DATA[item.parent]?.parent]?.name_en==="Agonist") {
@@ -992,7 +992,7 @@
             value(row, "name_en") === "Anti-D immunoglobulin (human)" &&
             value(row, "poisoning_chapter19") === "T50.9";
           return {
-            text: name(row) + (antiD ? " 抗d免疫球蛋白" : "") + (row.page === 1638 && row.name_en === "phophorated" ? " phosphorated" : ""),
+            text: name(row) + (antiD ? " 抗d免疫球蛋白" : "") + (row.page === 1638 && row.name_en === "phosphorated" ? " phophorated" : ""),
             labels: ["name_zh", "name_en"].map((key) => normalize(value(row, key))),
             path: ancestors.map(name),
             fields: fields.map((key) => {

@@ -16,6 +16,12 @@ test("three English aliases on one original line; the fifth edition lists all th
   assert(o.find(r=>r.page===1715 && r.name_en===en).name_zh.includes(zh));
  assert.equal(o.find(r=>r.page===1690 && r.name_en==='B NEC').name_zh,'B NEC');
  const parent=list=>list.find(r=>r.page===1631&&r.name_en==='Topical action drug NEC');
+ for(const list of [o,m]){
+   assert.equal(parent(list).name_zh,'局部用药NEC');
+   assert.equal(parent(list).poisoning_chapter19,'T49.9');
+   const adjacent=list[parent(list).index-1];
+   assert.deepEqual([adjacent.name_zh,adjacent.name_en,adjacent.poisoning_chapter19],['局部作用药NEC','Local action drug NEC','T49.8']);
+ }
  assert.equal(parent(o).children.length,0);
  assert.deepEqual(parent(m).children.map(i=>[m[i].name_en,m[i].poisoning_chapter19,m[i].treatment_adverse_effect,m[i].page,m[i].who]),
  [['ear, nose or throat','T49.6','Y56.6',null,undefined],['eye','T49.5','Y56.5',null,undefined],['skin','T49.4','Y56.4',null,undefined],['specified NEC','T49.8','Y56.8',null,undefined]]);

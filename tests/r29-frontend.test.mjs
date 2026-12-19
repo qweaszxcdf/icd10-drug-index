@@ -590,11 +590,11 @@ test("compact Chinese polymyxin E sulfate only matches the ophthalmic sulfate", 
 test("printed Quarternary preserves just the actual Chinese renamed-term link", () => {
   const rows = JSON.parse(script.match(/const DATA = (\[.*\]);/u)[1]);
   const target = rows.find(r => r.page === 1675 && r.name_zh === "四价铵[季铵]");
-  assert.equal(target.name_en, "Quarternary ammonium");
+  assert.equal(target.name_en, "Quaternary ammonium");
   const q = open("季铵 - 现译名 四价铵");
   const links = [...q.html().matchAll(/class="crumb see-link" type="button" data-focus-position="(\d+)">([\s\S]*?)<\/button>/gu)];
   assert.deepEqual(links.map(x => Number(x[1])), [target.index]);
-  assert.match(q.html(), /Quarternary ammonium/u);
+  assert.match(q.html(), /Quaternary ammonium/u);
   assert.doesNotMatch(q.html(), /see Quaternary/u);
   for (const spelling of ["Quaternary", "Quarternary"]) {
     assert.match(open(spelling+" ammonium anti-infective").html(), /anti-infective/u);
@@ -647,17 +647,29 @@ test("printed source anomalies never become code links or assigned historical se
         assert.equal(open(name+" "+code,inline).count(),"找到 0 条");
         assert.doesNotMatch(open(code,inline).html(),new RegExp(name));
       }
+      assert.match(open("Amobarbital Y11",inline).html(),/code=Y11"/);
+      const iy=open("Iminostilbene Y14",inline);
+      if(original) assert.match(iy.html(), /code=Y14"/); else assert.equal(iy.count(),"找到 0 条");
+      if(!original) assert.match(open("Iminostilbene Y11",inline).html(), /code=Y11"/);
       const et=open("Etersalate",inline).html();
       assert.match(et,/Y60\.-/);assert.doesNotMatch(et,/href="[^"]*code=Y60"/);
-      if (!original) {assert.match(et,/2006-01/);assert.match(open("Etersalate X60",inline).html(),/code=X60"/);}
+      {assert.match(et,/2006-01/);assert.match(open("Etersalate X60",inline).html(),/code=X60"/);}
       const first=open("苯丙哌酮-现译名依普拉酮 Y55",inline);
-      if(original)assert.equal(first.count(),"找到 0 条");
+      assert.notEqual(first.count(),"找到 0 条");
       assert.match(open("Eprazinone Y55.4",inline).html(),/code=Y55\.4/);
       const vaccine=open("protozoal X64",inline).html();
       assert.match(vaccine,/code=X64"/); // legitimate self-harm in this same row
-      if(original)assert.match(vaccine,/<span class="code-label">意图不明<\/span>\s*<span class="code-value">\s*(?:<mark>)?X64(?:<\/mark>)?\.-/u);
-      else assert.match(open("protozoal Y14",inline).html(),/code=Y14"/);
+      assert.match(open("protozoal Y14",inline).html(),/code=Y14"/);
       if(!original)assert.match(open("Formalin X47.-",inline).html(),/historical-code-link" href="[^"]*code=X47"/);
     }
   } finally{build();}
+});
+
+test("Topical means local application, not skin alone; match the named anatomical child", () => {
+  for (const [query, count] of [["局部用药 眼 T49.5", 1], ["局部用药 眼 T49.4", 0],
+    ["局部用药 皮肤 T49.4", 1], ["局部皮肤作用药 眼 T49.5", 0]]) {
+    const tab = open(query);
+    assert.match(tab.count(), new RegExp("找到 " + count + " 条"), query);
+    if (count) assert.match(tab.html(), /局部用药NEC/u);
+  }
 });
